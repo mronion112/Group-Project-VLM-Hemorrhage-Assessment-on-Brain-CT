@@ -1,0 +1,69 @@
+name: blocks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blocks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover:
+    name: discover block environments
+    runs-on: ubuntu-latest
+    outputs:
+      blocks: ${{ steps.scan.outputs.blocks }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: List blocks that ship a CI environment
+        id: scan
+        run: |
+          set -euo pipefail
+          blocks=$(python3 scripts/discover_block_ci.py)
+          echo "blocks=$blocks" >> "$GITHUB_OUTPUT"
+
+  block-python:
+    name: block python (${{ matrix.block }})
+    needs: discover
+    if: needs.discover.outputs.blocks != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        block: ${{ fromJSON(needs.discover.outputs.blocks) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: blocks/${{ matrix.block }}/requirements-ci.txt
+      - name: Install block CI dependencies
+        env:
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+        run: python3 -m pip install -r "blocks/${{ matrix.block }}/requirements-ci.txt"
+      - name: Lint block Python
+        run: ruff check "blocks/${{ matrix.block }}"
+      - name: Run block tests
+        run: python3 -m pytest "blocks/${{ matrix.block }}" -q
+      - name: Check generated notebook is current
+        run: |
+          set -euo pipefail
+          generator="blocks/${{ matrix.block }}/scripts/build_colab_notebook.py"
+          if [ -f "$generator" ]; then
+            python3 "$generator"
+            if ! git diff --quiet -- "blocks/${{ matrix.block }}"; then
+              git diff --stat -- "blocks/${{ matrix.block }}"
+              echo "::error::generated files are out of date; regenerate and commit the output"
+              exit 1
+            fi
+          fi

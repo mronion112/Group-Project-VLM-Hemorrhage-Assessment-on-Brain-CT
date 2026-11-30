@@ -11,3 +11,12 @@
 
 **CI/CD xuyên suốt:** Nguyễn Quang Vũ Hoàng — phụ trách, cố vấn và giám sát tích hợp; không thay owner kỹ thuật của các block.
 
+## Gate CI cho code của block
+
+Workflow `blocks` chỉ chạy cho block có `blocks/<block>/requirements-ci.txt`. File này chứa dependency tối thiểu để lint và test, gồm `pytest` và `ruff`; dependency huấn luyện hoặc dữ liệu thật không đặt ở đây. Gate gồm:
+
+- `ruff check blocks/<block>` với cấu hình chung `ruff.toml` ở gốc repo.
+- `pytest blocks/<block>`.
+- `python3 blocks/<block>/scripts/build_colab_notebook.py` rồi từ chối diff trong `blocks/<block>/` nếu block có script sinh notebook.
+
+Quy trình benchmark và run report ở [docs/BENCHMARK.md](../docs/BENCHMARK.md).

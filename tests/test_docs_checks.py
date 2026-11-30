@@ -8,27 +8,10 @@ import check_structure
 
 def build_valid_tree(root):
     """Create the minimal documentation tree the structure check accepts."""
-    (root / "docs").mkdir()
-    (root / "blocks").mkdir()
-    (root / "blocks" / "block-06-feedback-ledger").mkdir()
-    for name in ("README.md", "docs/INTERFACE_CONTRACT.md", "docs/OWNERSHIP.md",
-                 "docs/CI.md", "docs/INTEGRATION_STATUS.md", "blocks/README.md",
-                 "blocks/block-06-feedback-ledger/README.md",
-                 "contract-cases/README.md"):
+    for name in check_structure.REQUIRED_PATHS:
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"# {name}\n", encoding="utf-8")
-    for name in (
-        "block-01-dataset-split",
-        "block-02-preprocessing",
-        "block-03-deep-learning",
-        "block-04-volume",
-        "block-05-vlm",
-    ):
-        block_dir = root / "blocks" / name
-        block_dir.mkdir(parents=True, exist_ok=True)
-        (block_dir / "Guide.md").write_text(f"# Guide {name}\n", encoding="utf-8")
-        (block_dir / "Report.md").write_text(f"# Report {name}\n", encoding="utf-8")
 
 
 def test_valid_tree_passes(tmp_path):

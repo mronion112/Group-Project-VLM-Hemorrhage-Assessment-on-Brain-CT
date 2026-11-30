@@ -39,7 +39,7 @@ Hợp đồng dữ liệu chung chi tiết ở [docs/INTERFACE_CONTRACT.md](docs
 | Block 4 — Volume | Nguyễn Văn Đức, Nguyễn Hoàng Anh | Tính mL từ mask/spacing và kiểm chứng sai số |
 | Block 5 — VLM | Nguyễn Hoàng Minh | Sinh giải thích từ evidence có cấu trúc và đánh giá factuality |
 | Block 6 — Feedback ledger | Nguyễn Tùng Sơn | Thiết kế phần lưu feedback/model version; hiện để placeholder |
-| CI/CD | Nguyễn Quang Vũ Hoàng | Điều phối CI/CD, tư vấn quy trình và theo dõi tích hợp/benchmark giữa các block; gate và cách chạy ở [docs/CI.md](docs/CI.md), trạng thái tích hợp ở [docs/INTEGRATION_STATUS.md](docs/INTEGRATION_STATUS.md) |
+| CI/CD | Nguyễn Quang Vũ Hoàng | Điều phối CI/CD, tư vấn quy trình và theo dõi tích hợp/benchmark giữa các block; gate và cách chạy ở [docs/CI.md](docs/CI.md), quy trình benchmark ở [docs/BENCHMARK.md](docs/BENCHMARK.md), trạng thái tích hợp ở [docs/INTEGRATION_STATUS.md](docs/INTEGRATION_STATUS.md) |
 
 Chi tiết phạm vi và bàn giao theo người phụ trách: [docs/OWNERSHIP.md](docs/OWNERSHIP.md). Phân công CI/CD không làm thay đổi owner kỹ thuật của từng block.
 

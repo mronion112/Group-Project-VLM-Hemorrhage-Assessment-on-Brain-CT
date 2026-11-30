@@ -1,6 +1,6 @@
 # CI/CD và quy ước tích hợp
 
-Phạm vi hiện tại: kiểm tra tài liệu, hợp đồng artifact và workflow. Gate cho code Python của từng block sẽ bổ sung khi block có code và môi trường riêng; block tự pin dependency trong môi trường của mình, không dùng chung `requirements-ci.txt`.
+Phạm vi hiện tại: kiểm tra tài liệu, hợp đồng artifact, run benchmark, workflow và code Python của từng block. Mỗi block tự pin dependency trong `blocks/<block>/requirements-ci.txt`; file này chỉ dùng cho CI, không dùng chung `requirements-ci.txt` ở gốc repo.
 
 ## Các gate
 
@@ -14,10 +14,31 @@ Phạm vi hiện tại: kiểm tra tài liệu, hợp đồng artifact và workf
 | Artifact ca tham chiếu | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 scripts/check_case_artifacts.py --case-dir tests/contract/fixtures/case-ok` |
 | Test Python | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 -m pytest tests -q` |
 | ruff cho `scripts/` và `tests/` | Bắt buộc | Mọi push vào `main` và mọi pull request | `ruff check scripts tests` |
+| Code Python của block | Bắt buộc khi block có `requirements-ci.txt` | Mọi push vào `main` và mọi pull request | `python3 scripts/discover_block_ci.py`, sau đó `ruff check` và `pytest` cho từng block |
+| Run benchmark và registry | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 scripts/check_benchmark_reports.py --verify-git` |
+| Bất biến run benchmark | Bắt buộc | Mọi pull request | CI so sánh với nhánh đích; không có lệnh local tương đương |
 | actionlint | Bắt buộc | Mọi push vào `main` và mọi pull request | `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12` |
 | Tiêu đề PR theo Conventional Commits | Cảnh báo | Mọi pull request | Không có; chỉ chạy trên GitHub |
+| Phát hành release | Thủ công | Tag `contract-v*` hoặc `workflow_dispatch` | Không có; chỉ chạy trên GitHub |
 
 Không workflow nào lọc `paths`: một gate bắt buộc mà bị lọc theo path sẽ để pull request ở trạng thái chờ check vô hạn. Gate cảnh báo không chặn merge; gate bắt buộc phải xanh trước khi merge vào `main`.
+
+## Gate code Python của block
+
+- Workflow `blocks` tự tìm block có `blocks/<block>/requirements-ci.txt`, sau đó chạy `ruff check blocks/<block>`, `pytest blocks/<block>` và kiểm tra notebook sinh tự động nếu block có `scripts/build_colab_notebook.py`.
+- File `requirements-ci.txt` của block phải chứa đủ dependency để chạy lint và test, gồm `pytest` và `ruff`. Dependency chỉ dùng cho huấn luyện hoặc dữ liệu thật không đặt ở đây.
+- Nếu block cần wheel từ index riêng, ghi index đó ngay trong `requirements-ci.txt` để runner không cần bước cài riêng.
+- Mọi file Python dùng chung `ruff.toml` ở gốc repo; không thêm cấu hình ruff riêng trong block.
+- Script sinh notebook phải deterministic. CI chạy lại script và từ chối nếu có file thay đổi trong `blocks/<block>/`; notebook và artifact sinh tự động phải được commit cùng thay đổi.
+- Khi chưa có block nào, job `discover` vẫn chạy và xanh; job matrix chỉ xuất hiện sau khi block đầu tiên thêm `requirements-ci.txt`. Đưa check của từng block vào danh sách bắt buộc sau khi block đó merge.
+
+## Benchmark
+
+- Run report nằm trong `benchmarks/runs/`, registry đối chiếu bên ngoài ở `benchmarks/baselines/`; quy trình và ngưỡng nghiệm thu ở [BENCHMARK.md](BENCHMARK.md).
+- `scripts/check_benchmark_reports.py` kiểm tra schema, ràng buộc chéo (split, đơn vị đánh giá, threshold đã khóa, provenance, tham chiếu ngoài) và tính hợp lệ của registry.
+- Trên pull request, CI từ chối sửa hoặc xoá run đã công bố. Run thay thế dùng `supersedes`.
+- CI không chặn theo ngưỡng chất lượng; ngưỡng nghiệm thu do owner block ký nhận.
+- Workflow `release` chạy lại toàn bộ gate rồi phát hành `checksums.sha256` cho artifact và run đã kiểm tra.
 
 ## Phạm vi kiểm tra hợp đồng
 
@@ -43,7 +64,7 @@ Không workflow nào lọc `paths`: một gate bắt buộc mà bị lọc theo 
 - `schema_version` trong artifact theo dạng `MAJOR.MINOR`.
 - Thêm field tùy chọn: tăng MINOR.
 - Đổi ý nghĩa field, đổi đơn vị, đổi enum hoặc thêm field bắt buộc: tăng MAJOR và tag `contract-v2.0` (hiện tại là dòng `contract-v1.x`).
-- Tag `contract-v1.x` đánh dấu mốc schema và fixture đã chốt để đối chiếu khi tích hợp. Chưa tạo tag; chỉ tạo khi block đầu tiên bàn giao artifact đạt schema trong `contract-cases/`.
+- Tag `contract-v1.x` đánh dấu mốc schema và fixture đã chốt để đối chiếu khi tích hợp. Chưa tạo tag; workflow `release` chỉ phát hành tag sau khi toàn bộ gate xanh và artifact ca thật đạt schema trong `contract-cases/`.
 
 ## Artifact ca thật
 
@@ -57,8 +78,10 @@ Các check cần bật cho `main`:
 - `docs / markdownlint`
 - `contract / schemas, artifacts and tests`
 - `workflow-lint / actionlint`
+- `benchmarks / runs and baselines`
+- `blocks / discover block environments`
 
-Check `pr-title / conventional PR title (advisory)` không đưa vào danh sách bắt buộc.
+Check `pr-title / conventional PR title (advisory)` không đưa vào danh sách bắt buộc. Check matrix của block chỉ xuất hiện sau khi block thêm `requirements-ci.txt`; bật các check đó khi block merge.
 
 ## Checklist branch protection (thủ công trên GitHub)
 
@@ -77,8 +100,10 @@ python3 scripts/check_links.py
 python3 scripts/validate_contract.py
 python3 scripts/check_case_artifacts.py --cases-root contract-cases
 python3 scripts/check_case_artifacts.py --case-dir tests/contract/fixtures/case-ok
+python3 scripts/check_benchmark_reports.py --verify-git
+python3 scripts/discover_block_ci.py
 python3 -m pytest tests -q
 ruff check scripts tests
 ~~~
 
-Không cần cài dependency mạng cho các lệnh trên nếu máy đã có `jsonschema`, `pytest` và `ruff`. Bản pin trong `requirements-ci.txt` chỉ dùng cho CI.
+Không cần cài dependency mạng cho các lệnh trên nếu máy đã có `jsonschema`, `pytest` và `ruff`. Bản pin trong `requirements-ci.txt` chỉ dùng cho CI. Với block, cài `blocks/<block>/requirements-ci.txt` vào môi trường riêng rồi chạy `ruff check blocks/<block>` và `pytest blocks/<block>`.

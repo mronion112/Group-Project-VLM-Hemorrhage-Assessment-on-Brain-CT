@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/benchmark_report.schema.json",
+  "title": "benchmark run report",
+  "description": "One evaluation run for one block. Field rules that JSON Schema cannot express are enforced by scripts/check_benchmark_reports.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "block",
+    "status",
+    "created_at_utc",
+    "source_artifact_ids",
+    "model",
+    "preprocessing",
+    "dataset",
+    "split",
+    "evaluation",
+    "tasks",
+    "provenance",
+    "external_comparison",
+    "limitations",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^block[1-6]-[0-9]{8}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "block": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "status": {
+      "enum": ["ok", "partial", "failed"]
+    },
+    "created_at_utc": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^block[1-6]-[0-9]{8}-[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "source_artifact_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "weights_hash", "config_hash"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "weights_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "config_hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "parameters": {"type": "integer", "minimum": 0}
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "space_id"],
+      "properties": {
+        "profile": {"type": "string", "minLength": 1},
+        "space_id": {"type": "string", "minLength": 1},
+        "resolution": {"type": "string", "minLength": 1},
+        "windowing": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_id", "release", "split", "case_count", "excluded_cases", "label_scope", "prevalence"],
+      "properties": {
+        "dataset_id": {"type": "string", "minLength": 1},
+        "release": {"type": "string", "minLength": 1},
+        "split": {"enum": ["train", "validation", "test"]},
+        "case_count": {"type": "integer", "minimum": 1},
+        "excluded_cases": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "label_scope": {"enum": ["case", "slice", "voxel"]},
+        "prevalence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ICH"],
+          "properties": {
+            "ICH": {"type": "number", "minimum": 0, "maximum": 1},
+            "EDH": {"type": "number", "minimum": 0, "maximum": 1},
+            "SDH": {"type": "number", "minimum": 0, "maximum": 1},
+            "SAH": {"type": "number", "minimum": 0, "maximum": 1},
+            "IPH": {"type": "number", "minimum": 0, "maximum": 1},
+            "IVH": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patient_level", "seed", "config_ref"],
+      "properties": {
+        "patient_level": {"type": "boolean"},
+        "seed": {"type": "integer"},
+        "config_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "aggregation", "thresholds_selected_on", "thresholds_locked", "development"],
+      "properties": {
+        "unit": {
+          "description": "Evaluation unit for presence and subtype scores.",
+          "enum": ["case", "slice", "voxel"]
+        },
+        "aggregation": {"enum": ["max", "mean", "any", "none"]},
+        "thresholds_selected_on": {"enum": ["validation", "test", "none"]},
+        "thresholds_locked": {"type": "boolean"},
+        "development": {"type": "boolean"}
+      }
+    },
+    "tasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["presence", "subtype", "segmentation", "detection", "calibration", "latency"],
+      "properties": {
+        "presence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["auroc", "auprc", "sensitivity", "specificity", "threshold", "n_pos", "n_neg"],
+          "properties": {
+            "auroc": {"type": "number", "minimum": 0, "maximum": 1},
+            "auprc": {"type": "number", "minimum": 0, "maximum": 1},
+            "sensitivity": {"type": "number", "minimum": 0, "maximum": 1},
+            "specificity": {"type": "number", "minimum": 0, "maximum": 1},
+            "threshold": {"type": "number", "minimum": 0, "maximum": 1},
+            "n_pos": {"type": "integer", "minimum": 0},
+            "n_neg": {"type": "integer", "minimum": 0},
+            "ci95": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["metric", "lower", "upper"],
+              "properties": {
+                "metric": {"enum": ["auroc", "auprc", "sensitivity", "specificity"]},
+                "lower": {"type": "number", "minimum": 0, "maximum": 1},
+                "upper": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          }
+        },
+        "subtype": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["macro_f1", "per_class"],
+          "properties": {
+            "macro_f1": {"type": "number", "minimum": 0, "maximum": 1},
+            "per_class": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["EDH", "SDH", "SAH", "IPH", "IVH"],
+              "properties": {
+                "EDH": {"$ref": "#/$defs/subtype_metrics"},
+                "SDH": {"$ref": "#/$defs/subtype_metrics"},
+                "SAH": {"$ref": "#/$defs/subtype_metrics"},
+                "IPH": {"$ref": "#/$defs/subtype_metrics"},
+                "IVH": {"$ref": "#/$defs/subtype_metrics"}
+              }
+            }
+          }
+        },
+        "segmentation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dice", "hd95_mm", "lesion_sensitivity", "threshold", "n_positive_cases", "postprocessing"],
+          "properties": {
+            "dice": {"type": "number", "minimum": 0, "maximum": 1},
+            "hd95_mm": {"type": "number", "minimum": 0},
+            "lesion_sensitivity": {"type": "number", "minimum": 0, "maximum": 1},
+            "threshold": {"type": "number", "minimum": 0, "maximum": 1},
+            "n_positive_cases": {"type": "integer", "minimum": 0},
+            "postprocessing": {"type": "string", "minLength": 1}
+          }
+        },
+        "detection": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["applicable", "reason"],
+              "properties": {
+                "applicable": {"const": false},
+                "reason": {"type": "string", "minLength": 1}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["applicable", "lesion_sensitivity", "precision"],
+              "properties": {
+                "applicable": {"const": true},
+                "lesion_sensitivity": {"type": "number", "minimum": 0, "maximum": 1},
+                "precision": {"type": "number", "minimum": 0, "maximum": 1},
+                "froc": {"type": "number", "minimum": 0},
+                "map": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            }
+          ]
+        },
+        "calibration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ece", "brier", "n_bins"],
+          "properties": {
+            "ece": {"type": "number", "minimum": 0, "maximum": 1},
+            "brier": {"type": "number", "minimum": 0, "maximum": 1},
+            "n_bins": {"type": "integer", "minimum": 1}
+          }
+        },
+        "latency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["device", "hardware", "batch_size", "s_per_volume", "s_per_slice"],
+          "properties": {
+            "device": {"enum": ["cpu", "gpu"]},
+            "hardware": {"type": "string", "minLength": 1},
+            "batch_size": {"type": "integer", "minimum": 1},
+            "s_per_volume": {"type": "number", "exclusiveMinimum": 0},
+            "s_per_slice": {"type": "number", "exclusiveMinimum": 0},
+            "peak_vram_gb": {"type": "number", "exclusiveMinimum": 0}
+          },
+          "allOf": [
+            {
+              "if": {"properties": {"device": {"const": "gpu"}}},
+              "then": {"required": ["peak_vram_gb"]}
+            }
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["git_commit", "environment", "command"],
+      "properties": {
+        "git_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "environment": {"type": "string", "minLength": 1},
+        "command": {"type": "string", "minLength": 1},
+        "evaluated_at_utc": {"type": "string"}
+      }
+    },
+    "external_comparison": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["baseline_id", "metric"],
+        "properties": {
+          "baseline_id": {"type": "string", "minLength": 1},
+          "metric": {"type": "string", "minLength": 1},
+          "note": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "partial"}}},
+      "then": {"properties": {"warnings": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "failed"}}},
+      "then": {"properties": {"errors": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "subtype_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sensitivity", "specificity", "f1", "n_pos", "n_neg"],
+      "properties": {
+        "sensitivity": {"type": "number", "minimum": 0, "maximum": 1},
+        "specificity": {"type": "number", "minimum": 0, "maximum": 1},
+        "f1": {"type": "number", "minimum": 0, "maximum": 1},
+        "n_pos": {"type": "integer", "minimum": 0},
+        "n_neg": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}
