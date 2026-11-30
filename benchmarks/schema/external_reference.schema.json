@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/external_reference.schema.json",
+  "title": "external baseline registry",
+  "description": "Published numbers from other groups. Entries are comparison material and never project results.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "entries"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "citation_key", "work", "year", "task", "dataset", "values", "protocol_differences", "source_url"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "citation_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "work": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": "integer",
+            "minimum": 1900,
+            "maximum": 2100
+          },
+          "task": {
+            "enum": ["presence", "subtype", "detection", "segmentation"]
+          },
+          "dataset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "values": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["metric", "value"],
+              "properties": {
+                "metric": {
+                  "enum": ["auc", "auprc", "sensitivity", "specificity", "dice", "hd95_mm", "macro_f1", "f1", "precision", "froc"]
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "protocol_differences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

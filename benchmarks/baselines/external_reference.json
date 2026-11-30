@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "qure-ai-lancet-2018",
+      "citation_key": "chilamkurthy2018deep",
+      "work": "Deep learning algorithms for detection of critical findings in head CT scans: a retrospective study",
+      "year": 2018,
+      "task": "presence",
+      "dataset": "Internal cohort (313,318 head CT scans) plus CQ500",
+      "values": [
+        {
+          "metric": "auc",
+          "value": 0.92
+        }
+      ],
+      "protocol_differences": [
+        "Reported values are lower bounds across hemorrhage types, not one harmonized case-level table.",
+        "No voxel masks are released, so segmentation and volume agreement cannot be compared.",
+        "Split, threshold and calibration protocol cannot be reproduced from the publication."
+      ],
+      "source_url": "https://arxiv.org/abs/1803.05854",
+      "note": "Recorded as the reported lower bound of AUROC across hemorrhage subtypes."
+    },
+    {
+      "id": "rsna-2019-seutao",
+      "citation_key": "seutao2019",
+      "work": "RSNA Intracranial Hemorrhage Detection challenge, first place solution",
+      "year": 2019,
+      "task": "subtype",
+      "dataset": "RSNA Intracranial Hemorrhage Detection (stage 2)",
+      "values": [],
+      "protocol_differences": [
+        "Ranking is taken from a hidden leaderboard with label rules specific to the challenge.",
+        "Only exam-level labels are released; no spatial annotation for detection or segmentation.",
+        "No per-subtype sensitivity, threshold or calibration table is published."
+      ],
+      "source_url": "https://github.com/SeuTao/RSNA2019_Intracranial-Hemorrhage-Detection",
+      "note": "Public ranking only. No leaderboard number is copied here because the protocol differs from the project split."
+    },
+    {
+      "id": "instance-2022-champion",
+      "citation_key": "li2023instance",
+      "work": "MICCAI INSTANCE 2022 challenge, champion team",
+      "year": 2022,
+      "task": "segmentation",
+      "dataset": "INSTANCE 2022 (200 non-contrast head CT volumes, hidden test set)",
+      "values": [
+        {
+          "metric": "dice",
+          "value": 0.6925
+        }
+      ],
+      "protocol_differences": [
+        "Score is the challenge mean Dice on a hidden test set, not the project cohort.",
+        "Lesion-wise sensitivity, small-lesion strata and HD95 are reported with a different definition.",
+        "Preprocessing, augmentation and postprocessing differ from the project pipeline."
+      ],
+      "source_url": "https://arxiv.org/abs/2301.03281",
+      "note": "Value as summarized in the literature review maintained by this repository."
+    },
+    {
+      "id": "instance-2022-nvidia",
+      "citation_key": "li2023instance",
+      "work": "MICCAI INSTANCE 2022 challenge, NVIDIA team",
+      "year": 2022,
+      "task": "segmentation",
+      "dataset": "INSTANCE 2022 (200 non-contrast head CT volumes, hidden test set)",
+      "values": [
+        {
+          "metric": "dice",
+          "value": 0.721
+        }
+      ],
+      "protocol_differences": [
+        "Score is the challenge mean Dice on a hidden test set, not the project cohort.",
+        "Lesion-wise sensitivity, small-lesion strata and HD95 are reported with a different definition.",
+        "Preprocessing, augmentation and postprocessing differ from the project pipeline."
+      ],
+      "source_url": "https://arxiv.org/abs/2301.03281",
+      "note": "Value as summarized in the literature review maintained by this repository."
+    }
+  ]
+}

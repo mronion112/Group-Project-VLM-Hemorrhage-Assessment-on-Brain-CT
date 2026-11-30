@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "run_id": "block3-20261130-champion-test",
+  "block": 3,
+  "status": "ok",
+  "created_at_utc": "2026-11-30T08:30:00Z",
+  "source_artifact_ids": [
+    "bhsd:ID_db89259c_ID_2c20aff0f9"
+  ],
+  "model": {
+    "name": "resnet34_bigru_classifier+scse_unet_focaltversky",
+    "version": "v2.0-champion",
+    "weights_hash": "sha256:4eb43cee4ebb0a12b9a37fc42b703f47fc921dab8c0451c75031a4c47d0bb300",
+    "config_hash": "sha256:8430a100b1cc1284f80b19a2ec7366dfe4a881b88865ed2862baf2da5bc66f32",
+    "parameters": 24500000
+  },
+  "preprocessing": {
+    "profile": "block2:multi-window:v1",
+    "space_id": "ID_db89259c_ID_2c20aff0f9:block2:v1",
+    "resolution": "512x512xZ",
+    "windowing": ["brain:40/80", "subdural:80/200", "bone:600/2800"]
+  },
+  "dataset": {
+    "dataset_id": "bhsd",
+    "release": "2025",
+    "split": "test",
+    "case_count": 30,
+    "excluded_cases": [],
+    "label_scope": "case",
+    "prevalence": {
+      "ICH": 0.6,
+      "EDH": 0.1,
+      "SDH": 0.1667,
+      "SAH": 0.3333,
+      "IPH": 0.4,
+      "IVH": 0.2333
+    }
+  },
+  "split": {
+    "patient_level": true,
+    "seed": 2026,
+    "config_ref": "blocks/block-03-deep-learning/block3/manifests/splits/split_config.json"
+  },
+  "evaluation": {
+    "unit": "case",
+    "aggregation": "max",
+    "thresholds_selected_on": "validation",
+    "thresholds_locked": true,
+    "development": false
+  },
+  "tasks": {
+    "presence": {
+      "auroc": 0.88,
+      "auprc": 0.91,
+      "sensitivity": 0.9,
+      "specificity": 0.85,
+      "threshold": 0.35,
+      "n_pos": 18,
+      "n_neg": 12,
+      "ci95": {
+        "metric": "auroc",
+        "lower": 0.78,
+        "upper": 0.95
+      }
+    },
+    "subtype": {
+      "macro_f1": 0.76,
+      "per_class": {
+        "EDH": {"sensitivity": 0.67, "specificity": 0.93, "f1": 0.71, "n_pos": 3, "n_neg": 27},
+        "SDH": {"sensitivity": 0.8, "specificity": 0.88, "f1": 0.73, "n_pos": 5, "n_neg": 25},
+        "SAH": {"sensitivity": 0.8, "specificity": 0.85, "f1": 0.8, "n_pos": 10, "n_neg": 20},
+        "IPH": {"sensitivity": 0.92, "specificity": 0.83, "f1": 0.88, "n_pos": 12, "n_neg": 18},
+        "IVH": {"sensitivity": 0.86, "specificity": 0.91, "f1": 0.8, "n_pos": 7, "n_neg": 23}
+      }
+    },
+    "segmentation": {
+      "dice": 0.66,
+      "hd95_mm": 8.4,
+      "lesion_sensitivity": 0.72,
+      "threshold": 0.35,
+      "n_positive_cases": 18,
+      "postprocessing": "3d connected components, minimum 15 voxels"
+    },
+    "detection": {
+      "applicable": false,
+      "reason": "Cohort has case-level labels only; no bounding boxes or spatial ground truth."
+    },
+    "calibration": {
+      "ece": 0.08,
+      "brier": 0.12,
+      "n_bins": 10
+    },
+    "latency": {
+      "device": "cpu",
+      "hardware": "4 vCPU, 16 GB RAM",
+      "batch_size": 1,
+      "s_per_volume": 3.4,
+      "s_per_slice": 0.08
+    }
+  },
+  "provenance": {
+    "git_commit": "0123456789abcdef0123456789abcdef01234567",
+    "environment": "GitHub Actions ubuntu-latest",
+    "command": "python block3/src/smoke_test.py --synthetic",
+    "evaluated_at_utc": "2026-11-30T08:25:00Z"
+  },
+  "external_comparison": [
+    {
+      "baseline_id": "instance-2022-champion",
+      "metric": "dice",
+      "note": "Different cohort and postprocessing."
+    }
+  ],
+  "limitations": [
+    "Single-site cohort with small per-subtype counts."
+  ],
+  "warnings": [],
+  "errors": []
+}
