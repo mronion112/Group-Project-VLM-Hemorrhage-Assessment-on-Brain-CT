@@ -1,8 +1,8 @@
 # 📚 Danh Mục Tài Liệu Tham Khảo & Trích Dẫn Khoa Học (Citations & References)
 
-### Dự án: A VLM-Based System for Intracranial Hemorrhage Assessment on Brain CT
+**Dự án:** A VLM-Based System for Intracranial Hemorrhage Assessment on Brain CT
 
-### Phân hệ: Block 3 — Deep Learning (Phân loại Đa nhãn & Phân đoạn Tổn thương 3D)
+**Phân hệ:** Block 3 — Deep Learning (Phân loại Đa nhãn & Phân đoạn Tổn thương 3D)
 
 Tài liệu này tổng hợp toàn bộ các công trình nghiên cứu khoa học gốc (peer-reviewed papers), mã nguồn từ các đội vô địch quốc tế (RSNA, MICCAI), và định dạng trích dẫn chuẩn (BibTeX & APA) phục vụ viết báo cáo khoa học, slide thuyết trình, và phản biện trước hội đồng.
 

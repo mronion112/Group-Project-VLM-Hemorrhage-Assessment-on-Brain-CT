@@ -1,4 +1,5 @@
 # 📊 BẢNG SO SÁNH ĐỐI CHỨNG CÁC ĐỘI ĐỈNH CAO & BẢNG THEO DÕI TIẾN ĐỘ BLOCK 3
+
 > **Dự án:** A VLM-Based System for Intracranial Hemorrhage Assessment on Brain CT  
 > **Phân hệ:** Block 3: Deep Learning (Phân loại Đa nhãn & Phân đoạn Tổn thương 3D)  
 > **Người thực hiện:** Vũ Minh Hoàng & Nguyễn Đình Hữu Minh  
@@ -7,6 +8,7 @@
 ---
 
 ## 📑 MỤC LỤC
+
 1. [Ma trận So sánh Đối chứng 3 Đội Đỉnh cao Thế giới vs Block 3](#1-ma-trận-so-sánh-đối-chứng-3-đội-đỉnh-cao-thế-giới-vs-block-3)
 2. [Bảng Phân tích Chi tiết Kỹ thuật Từng Đội](#2-bảng-phân-tích-chi-tiết-kỹ-thuật-từng-đội)
 3. [Bảng Kiểm tra Tiến độ Chi tiết (Checklist Nghiên cứu & Triển khai)](#3-bảng-kiểm-tra-tiến-độ-chi-tiết-checklist-nghiên-cứu--triển-khai)
@@ -39,35 +41,39 @@ Dưới đây là ma trận đối chiếu giữa 3 công trình học thuật /
 ## 2. BẢNG PHÂN TÍCH CHI TIẾT KỸ THUẬT TỪNG ĐỘI
 
 ### 2.1. Đội 1: Qure.ai (Chilamkurthy et al., *The Lancet* 2018, arXiv:1803.05854)
-* **Điểm mạnh cốt lõi:**
-  * Công trình nền tảng chứng minh AI đạt độ chính xác tương đương bác sĩ X-quang thần kinh (AUROC $>0.92$ cho tất cả các loại xuất huyết).
-  * Đặt ra bộ dữ liệu đối chứng nổi tiếng **CQ500**.
-  * Chứng minh việc học chung biểu diễn giữa các subtype và `Any_ICH` (Multi-task Joint Learning) giúp các đặc trưng nhỏ hỗ trợ ngược lại cho bài toán sàng lọc chung.
-* **Điểm hạn chế so với thời điểm hiện tại:**
-  * Bài báo xuất bản năm 2018, chưa có các kiến trúc phân đoạn hiện đại như Attention U-Net hay Focal Tversky Loss.
-  * Chưa cung cấp mặt nạ voxel 3D để đo thể tích chính xác mà chỉ dừng lại ở mức phát hiện và phân loại lát cắt.
+
+- **Điểm mạnh cốt lõi:**
+  - Công trình nền tảng chứng minh AI đạt độ chính xác tương đương bác sĩ X-quang thần kinh (AUROC $>0.92$ cho tất cả các loại xuất huyết).
+  - Đặt ra bộ dữ liệu đối chứng nổi tiếng **CQ500**.
+  - Chứng minh việc học chung biểu diễn giữa các subtype và `Any_ICH` (Multi-task Joint Learning) giúp các đặc trưng nhỏ hỗ trợ ngược lại cho bài toán sàng lọc chung.
+- **Điểm hạn chế so với thời điểm hiện tại:**
+  - Bài báo xuất bản năm 2018, chưa có các kiến trúc phân đoạn hiện đại như Attention U-Net hay Focal Tversky Loss.
+  - Chưa cung cấp mặt nạ voxel 3D để đo thể tích chính xác mà chỉ dừng lại ở mức phát hiện và phân loại lát cắt.
 
 ### 2.2. Đội 2: Quán quân RSNA 2019 (SeuTao, Tao Sheng: Top 1 / 1.345 đội quốc tế)
-* **Điểm mạnh cốt lõi:**
-  * Giải quyết xuất sắc tính liên tục giải phẫu của não bộ: Dùng ResNet-34 trích xuất đặc trưng từng lát 2D, sau đó dùng **Bidirectional GRU** quét dọc trục $Z$. Bác sĩ cuộn phim từ trên xuống dưới thế nào thì GRU quét 2 chiều y như vậy.
-  * Đưa ra chuẩn phối màu **3 Cửa sổ CT (Brain, Subdural, Bone)** thành ảnh màu 3 kênh RGB kinh điển.
-* **Điểm hạn chế:**
-  * Vì thi đấu trong thời gian ngắn và dữ liệu RSNA lúc đó chỉ có nhãn nhị phân từng lát cắt chứ không có ground truth mask voxel 3D, nên mô hình này chỉ dừng ở phân loại, không có nhánh phân đoạn tổn thương.
+
+- **Điểm mạnh cốt lõi:**
+  - Giải quyết xuất sắc tính liên tục giải phẫu của não bộ: Dùng ResNet-34 trích xuất đặc trưng từng lát 2D, sau đó dùng **Bidirectional GRU** quét dọc trục $Z$. Bác sĩ cuộn phim từ trên xuống dưới thế nào thì GRU quét 2 chiều y như vậy.
+  - Đưa ra chuẩn phối màu **3 Cửa sổ CT (Brain, Subdural, Bone)** thành ảnh màu 3 kênh RGB kinh điển.
+- **Điểm hạn chế:**
+  - Vì thi đấu trong thời gian ngắn và dữ liệu RSNA lúc đó chỉ có nhãn nhị phân từng lát cắt chứ không có ground truth mask voxel 3D, nên mô hình này chỉ dừng ở phân loại, không có nhánh phân đoạn tổn thương.
 
 ### 2.3. Đội 3: Quán quân MICCAI INSTANCE 2022 (Team Vegetable & NVIDIA)
-* **Điểm mạnh cốt lõi:**
-  * Giải đấu quốc tế chuyên sâu đầu tiên về phân đoạn voxel xuất huyết não 3D trên CT không cản quang.
-  * Chỉ ra rằng CT sọ não có tính chất dị hướng rất cao (khoảng cách trục $Z$ là $5\text{ mm}$, trong khi trục $X, Y$ là $0.5\text{ mm}$). Việc dùng mạng lát cắt sâu kết hợp cơ chế chú ý (Attention) và lọc liên thông 3D vượt trội hoàn toàn so với các mạng 3D nguyên khối nặng nề.
-  * Đội vô địch đạt Dice trung bình $\approx 0.6925$, đội NVIDIA đạt $\approx 0.721$.
-* **Điểm kế thừa vào Block 3:**
-  * Áp dụng trực tiếp cơ chế **scSE Attention Gates** (Spatial & Channel Squeeze-and-Excitation) để tự động triệt tiêu tín hiệu xương sọ và viền bản sọ.
-  * Áp dụng **3D Spatial Consistency** để xóa sạch nốt giả trên lát âm tính.
+
+- **Điểm mạnh cốt lõi:**
+  - Giải đấu quốc tế chuyên sâu đầu tiên về phân đoạn voxel xuất huyết não 3D trên CT không cản quang.
+  - Chỉ ra rằng CT sọ não có tính chất dị hướng rất cao (khoảng cách trục $Z$ là $5\text{ mm}$, trong khi trục $X, Y$ là $0.5\text{ mm}$). Việc dùng mạng lát cắt sâu kết hợp cơ chế chú ý (Attention) và lọc liên thông 3D vượt trội hoàn toàn so với các mạng 3D nguyên khối nặng nề.
+  - Đội vô địch đạt Dice trung bình $\approx 0.6925$, đội NVIDIA đạt $\approx 0.721$.
+- **Điểm kế thừa vào Block 3:**
+  - Áp dụng trực tiếp cơ chế **scSE Attention Gates** (Spatial & Channel Squeeze-and-Excitation) để tự động triệt tiêu tín hiệu xương sọ và viền bản sọ.
+  - Áp dụng **3D Spatial Consistency** để xóa sạch nốt giả trên lát âm tính.
 
 ---
 
 ## 3. BẢNG KIỂM TRA TIẾN ĐỘ CHI TIẾT (CHECKLIST NGHIÊN CỨU & TRIỂN KHAI)
 
 ### Nhóm A: Đã hoàn thành 100% trong MVP (Đã có sản phẩm thật)
+
 Những tính năng này đã được lập trình, kiểm thử tự động, huấn luyện trên GPU và xuất file kết quả thật:
 
 - [x] **A.1. Tiền xử lý 3 Cửa sổ CT (Brain, Subdural, Bone):**
@@ -93,6 +99,7 @@ Những tính năng này đã được lập trình, kiểm thử tự động, 
 ---
 
 ### Nhóm B: Đang xem xét đưa vào giai đoạn tiếp theo (Roadmap tối ưu)
+
 Những phương pháp nâng cao để tiếp tục đẩy mạnh độ chính xác sau buổi họp báo cáo tiến độ:
 
 - [ ] **B.1. Tối ưu hóa ngưỡng động theo từng Subtype (Per-class Optimal Threshold):**
@@ -111,6 +118,7 @@ Những phương pháp nâng cao để tiếp tục đẩy mạnh độ chính x
 ---
 
 ### Nhóm C: Đã thử nghiệm, đối chứng và loại bỏ (Ablation Study)
+
 Những phương pháp đã được nhóm đưa vào nghiên cứu thực nghiệm nhưng quyết định loại bỏ vì có nhược điểm khoa học rõ rệt:
 
 - [-] **C.1. Kiến trúc Phân tầng Rời rạc Hai Giai đoạn (Cascaded 2-Stage):**

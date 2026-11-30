@@ -38,6 +38,7 @@ Nhằm chống hiện tượng học vẹt (overfitting) trên tập dữ liệu
 #### Thảo luận Kiến trúc: Học Đa nhiệm Đồng thời (Multi-task) vs Phân tầng Hai Giai đoạn (Cascaded 2-Stage)
 
 Trong quá trình thiết kế, nhóm đã phân tích sâu hai hướng tiếp cận:
+
 1. **Kiến trúc Phân tầng Hai Giai đoạn (Cascaded 2-Stage):** Dùng Model 1 để sàng lọc sơ bộ `Any_ICH`. Nếu dương tính mới chuyển tiếp sang Model 2 để định danh 5 subtype. Mặc dù trực quan theo tư duy phân luồng cấp cứu, hướng tiếp cận này có nhược điểm chí mạng là **Sai số dây chuyền (Error Propagation)**: Nếu Model 1 bỏ sót một dải máu mỏng rãnh não (SAH), Model 2 hoàn toàn không có cơ hội tiếp cận ca bệnh, dẫn đến suy giảm độ nhạy tổng thể ($\text{Sensitivity}_{\text{hệ thống}} \le \text{Sensitivity}_{\text{Model 1}}$).
 2. **Kiến trúc Học Đa nhiệm Đồng thời (Multi-task Joint Learning — Lựa chọn của nhóm):** Kế thừa từ công trình kinh điển Qure.ai (Chilamkurthy et al., *The Lancet* 2018, arXiv:1803.05854) và Quán quân RSNA 2019 (SeuTao). Việc dùng chung một backbone biểu diễn đặc trưng giúp các nhánh subtype chi tiết bổ trợ ngược lại cho nhánh `Any_ICH` tổng quát (Mutual Representation Sharing), tăng độ tin cậy và tối ưu thời gian suy luận trên phần cứng thực tế. Hướng 2-Stage được lưu trữ làm bài toán đối chứng thực nghiệm (Ablation Study) trong giai đoạn mở rộng.
 
@@ -77,7 +78,7 @@ Khắc phục hoàn toàn thiên lệch đánh giá: Quét ngưỡng cắt xác 
 
   Với $\Delta x, \Delta y, \Delta z$ trích xuất trực tiếp từ header NIfTI (`pixdim`). Block 4 nhận mask nguyên bản có thể tính ngay thể tích mL, so sánh với công thức kinh điển ABC/2 và xác định độ lệch đường giữa (Midline Shift) mà không bị sai số nội suy.
 
-_Chi tiết danh mục bài báo gốc, giải đấu quốc tế và mã trích dẫn BibTeX được tổng hợp tại [CITATIONS.md](CITATIONS.md)._
+*Chi tiết danh mục bài báo gốc, giải đấu quốc tế và mã trích dẫn BibTeX được tổng hợp tại [CITATIONS.md](CITATIONS.md).*
 
 ## Benchmark cần báo cáo
 
