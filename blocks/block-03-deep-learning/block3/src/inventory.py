@@ -1,7 +1,7 @@
 """Generate complete dataset inventory (CSV + JSON) from verified facts and headers."""
 import csv
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -9,7 +9,7 @@ INV_DIR = ROOT / "block3" / "data" / "inventory"
 
 
 def build_inventory() -> list[dict]:
-    now_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now_date = datetime.now(UTC).strftime("%Y-%m-%d")
     return [
         {
             "dataset_id": "rsna_ich",

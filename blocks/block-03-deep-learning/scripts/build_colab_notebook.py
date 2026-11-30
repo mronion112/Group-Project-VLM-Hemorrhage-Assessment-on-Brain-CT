@@ -1,5 +1,5 @@
-import json
 import csv
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -83,23 +83,31 @@ add_md("""# 🏆 BLOCK 3 — DEEP LEARNING: INTRACRANIAL HEMORRHAGE (ICH) ASSESS
 add_md("## 1. Cài đặt Thư viện & Kiểm tra Phần cứng GPU")
 add_code("""!pip install -q nibabel pydicom scikit-learn jsonschema segmentation-models-pytorch tqdm matplotlib scipy torchvision
 
-import os, sys, time, json, math, random, hashlib, shutil
+import gc
+import hashlib
+import json
+import math
+import os
+import random
+import shutil
+import sys
+import time
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
+import matplotlib.pyplot as plt
+import nibabel as nib
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import Dataset, DataLoader
-from torchvision import models
 import torchvision.transforms.functional as TF
-from scipy.ndimage import zoom, label
-from tqdm.auto import tqdm
-import nibabel as nib
-import matplotlib.pyplot as plt
-from sklearn.metrics import roc_auc_score, average_precision_score
 from jsonschema import Draft202012Validator
+from scipy.ndimage import label, zoom
+from sklearn.metrics import average_precision_score, roc_auc_score
+from torch.utils.data import DataLoader, Dataset
+from torchvision import models
+from tqdm.auto import tqdm
 
 SEED = 2026
 random.seed(SEED)
@@ -224,7 +232,6 @@ def process_case_data(case_id, target_hw=(512, 512)):
     return slices_x, slices_y, masks_bin, masks_sub, slices_hu
 
 print("⚡ Đang tiền xử lý và lưu cache 512x512 vào SSD (Chống tràn RAM - Zero OOM)...")
-import gc
 
 CACHE_DIR = DATA_ROOT / "cache_512"
 CASE_DIR = CACHE_DIR / "cases"
@@ -313,10 +320,10 @@ if not is_cache_valid:
     }
     MANIFEST_FILE.write_text(json.dumps(manifest))
 
-print(f"✅ Sẵn sàng huấn luyện:")
+print("✅ Sẵn sàng huấn luyện:")
 print(f"   - Phân loại 3D: {len(valid_cases['train'])} ca Train | {len(valid_cases['validation'])} ca Val")
 print(f"   - Phân đoạn U-Net 512x512: {len(train_slice_files)} lát Train ({len(slice_files.get('train_pos', []))} pos) | {len(val_slice_files)} lát Val")
-print(f"   - RAM sử dụng: Cực kỳ tiết kiệm (< 1 GB / 12.7 GB), an toàn tuyệt đối chống OOM!")
+print("   - RAM sử dụng: Cực kỳ tiết kiệm (< 1 GB / 12.7 GB), an toàn tuyệt đối chống OOM!")
 """)
 
 # --- CELL 6: Medical Augmentation & Balanced Dataset ---
@@ -512,6 +519,7 @@ Tích hợp trực tiếp kinh nghiệm từ **Đội Quán Quân NVIDIA tại M
 3. **PyTorch AMP fp16:** Tăng tốc gấp 2x và tiết kiệm bộ nhớ trên Tesla T4.""")
 add_code("""import segmentation_models_pytorch as smp
 
+
 class FocalTverskyLoss(nn.Module):
     def __init__(self, alpha=0.7, beta=0.3, gamma=1.33, smooth=1e-6):
         super().__init__()
@@ -582,7 +590,7 @@ for epoch in range(1, NUM_EPOCHS_SEG + 1):
             with torch.cuda.amp.autocast():
                 preds = torch.sigmoid(unet_model(x.to(device))).cpu().numpy()
             targets = mask_bin.numpy()
-            for p, t in zip(preds, targets):
+            for p, t in zip(preds, targets, strict=True):
                 if np.sum(t) > 0:
                     val_dices.append(compute_dice_score((p[0] > 0.5).astype(np.float32), (t[0] > 0.5).astype(np.float32)))
                     
@@ -624,11 +632,11 @@ threshold_dices = {th: [] for th in candidate_thresholds}
 threshold_fprs = {th: [] for th in candidate_thresholds}
 
 with torch.no_grad():
-    for x, _, mask_bin, hu in val_seg_loader:
+    for x, _, mask_bin, _hu in val_seg_loader:
         with torch.cuda.amp.autocast():
             preds = torch.sigmoid(unet_model(x.to(device))).cpu().numpy()
         targets = mask_bin.numpy()
-        for p, t in zip(preds, targets):
+        for p, t in zip(preds, targets, strict=True):
             is_pos = (np.sum(t) > 0)
             t_bin = (t[0] > 0.5).astype(np.float32)
             for th in candidate_thresholds:
@@ -676,7 +684,7 @@ Hiển thị trực quan trực tiếp 3 kênh màu đa cửa sổ CT:
 add_code("""plt.figure(figsize=(16, 6))
 shown = 0
 
-for x, _, mask_bin, hu in val_seg_loader:
+for x, _, mask_bin, _hu in val_seg_loader:
     with torch.no_grad():
         with torch.cuda.amp.autocast():
             preds = torch.sigmoid(unet_model(x.to(device))).cpu().numpy()
@@ -754,13 +762,13 @@ total_voxels = int(np.sum(pred_mask_xyz > 0))
 total_volume_ml = round((total_voxels * voxel_vol_mm3) / 1000.0, 3)
 
 print("="*65)
-print(f"📊 ĐO ĐẠC HÌNH HỌC VÀ THỂ TÍCH (BÀN GIAO CHO BLOCK 4):")
+print("📊 ĐO ĐẠC HÌNH HỌC VÀ THỂ TÍCH (BÀN GIAO CHO BLOCK 4):")
 print(f"   - Ma trận ảnh CT gốc: {orig_shape[0]}x{orig_shape[1]}x{orig_shape[2]}")
 print(f"   - Độ phân giải voxel: dx={voxel_dims[0]:.3f}mm, dy={voxel_dims[1]:.3f}mm, dz={voxel_dims[2]:.3f}mm")
 print(f"   - Thể tích 1 voxel: {voxel_vol_mm3:.3f} mm3")
 print(f"   - Tổng số voxel tổn thương: {total_voxels}")
 print(f"   - Thể tích xuất huyết tính toán (Voxel-counting): {total_volume_ml} mL")
-print(f"   - Định dạng Mask: 512x512xZ NIfTI (bảo toàn affine gốc)")
+print("   - Định dạng Mask: 512x512xZ NIfTI (bảo toàn affine gốc)")
 print("="*65)
 
 # Xác định vị trí bán cầu (Side localization) có kiểm tra chiều trục Affine (RAS+ vs LAS+)
@@ -801,7 +809,7 @@ findings = {
     "schema_version": "1.0",
     "case_id": sample_case,
     "status": "partial" if warnings_list else "ok",
-    "created_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+    "created_at_utc": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
     "source_artifact_ids": [f"bhsd:{sample_case}"],
     "model_name": "resnet34_bigru_classifier+scse_unet_focaltversky",
     "model_version": "v2.0-champion-colab",

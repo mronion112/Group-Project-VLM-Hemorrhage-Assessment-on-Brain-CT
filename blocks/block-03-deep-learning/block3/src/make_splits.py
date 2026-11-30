@@ -11,7 +11,7 @@ import json
 import random
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -332,7 +332,7 @@ def main() -> int:
         return 1
 
     checksums = {sp: f"sha256:{sha256_file(p)}" for sp, p in split_paths.items()}
-    now_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now_utc = datetime.now(UTC).isoformat(timespec="seconds")
 
     split_config = {
         "schema_version": "1.0",

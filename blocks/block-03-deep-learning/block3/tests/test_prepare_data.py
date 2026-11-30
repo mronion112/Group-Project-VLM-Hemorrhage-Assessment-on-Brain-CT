@@ -83,6 +83,7 @@ def test_storage_budget_raises_when_min_free_exceeds_disk(tmp_path):
 def test_load_bhsd_zip_map_remote_fallback(tmp_path):
     import io
     import zipfile
+
     from prepare_data import load_bhsd_zip_map
 
     buf = io.BytesIO()

@@ -5,8 +5,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 from validate_output import validate_findings  # noqa: E402
@@ -84,7 +82,13 @@ def test_cli_smoke(tmp_path):
     good, bad = tmp_path / "good.json", tmp_path / "bad.json"
     good.write_text(json.dumps(VALID), encoding="utf-8")
     bad.write_text(json.dumps(make(status="nope")), encoding="utf-8")
-    run = lambda p: subprocess.run([sys.executable, str(SRC / "validate_output.py"), str(p)],
-                                   capture_output=True, text=True)
+    def run(path):
+        return subprocess.run(
+            [sys.executable, str(SRC / "validate_output.py"), str(path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
     assert run(good).returncode == 0
     assert run(bad).returncode == 1

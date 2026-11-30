@@ -14,9 +14,8 @@ Rules enforced:
 from __future__ import annotations
 
 import numpy as np
-from scipy.ndimage import binary_erosion, distance_transform_edt
-
 from prepare_data import dicom_bytes_to_hu_and_meta, restore_mask_to_orig_grid, verify_preconverted_hu_array
+from scipy.ndimage import binary_erosion, distance_transform_edt
 
 CT_WINDOWS: dict[str, tuple[float, float]] = {
     "brain": (40.0, 80.0),       # [0, 80] HU

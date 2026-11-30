@@ -52,12 +52,15 @@ def make_deflate_zip(payloads: dict) -> bytes:
 
 
 def test_fetch_member_roundtrip_without_central_directory():
-    from remote_zip import fetch_member
     import random
+
+    from remote_zip import fetch_member
     rng = random.Random(0)
     payloads = {f"d/f{i}.bin": bytes(rng.randrange(256) for _ in range(3000)) * 3 for i in range(4)}
     blob = make_deflate_zip(payloads)
-    fetch = lambda s, e: blob[s:e + 1]
+    def fetch(start, end):
+        return blob[start:end + 1]
+
     for info in zipfile.ZipFile(io.BytesIO(blob)).infolist():
         got = fetch_member(fetch, info.header_offset, info.compress_size, len(info.filename))
         assert got == payloads[info.filename]
@@ -68,7 +71,9 @@ def test_fetch_member_head_is_prefix_of_full_data():
     data = b"HEADER" + bytes(range(256)) * 500
     blob = make_deflate_zip({"x.bin": data})
     info = zipfile.ZipFile(io.BytesIO(blob)).infolist()[0]
-    fetch = lambda s, e: blob[s:e + 1]
+    def fetch(start, end):
+        return blob[start:end + 1]
+
     head = fetch_member(fetch, info.header_offset, info.compress_size, len(info.filename), head_only_bytes=200)
     assert head and data.startswith(head)
 

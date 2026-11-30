@@ -8,7 +8,7 @@ import os
 import platform
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -55,7 +55,7 @@ def folder_size_gb(path: Path) -> float:
 def collect() -> dict:
     disk = shutil.disk_usage(PROJECT_ROOT)
     info = {
-        "measured_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "measured_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "project_root": PROJECT_ROOT.name,
         "os": platform.platform(),
         "cpu_name": platform.processor(),

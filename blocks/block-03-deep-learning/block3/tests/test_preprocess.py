@@ -9,8 +9,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from preprocess import (  # noqa: E402
      apply_window,
     apply_window_mode,
-    compute_binary_dice,
-    compute_hd95_mm,
     evaluate_mask_on_orig_grid,
     order_slices_by_z,
 )

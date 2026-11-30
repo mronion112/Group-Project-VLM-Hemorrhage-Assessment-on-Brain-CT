@@ -8,7 +8,7 @@ import io
 import struct
 import urllib.request
 import zlib
-from typing import Callable
+from collections.abc import Callable
 
 Fetch = Callable[[int, int], bytes]
 

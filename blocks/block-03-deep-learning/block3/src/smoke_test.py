@@ -10,13 +10,13 @@ from __future__ import annotations
 
 import argparse
 import ctypes
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
 import sys
 import tempfile
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import nibabel as nib
@@ -28,11 +28,11 @@ from torchvision.models import mobilenet_v3_small, resnet18
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "block3" / "src"))
 from check_splits import check_split_files, validate_split_rows  # noqa: E402
+from prepare_data import resize_volume_2d, save_and_verify_npz  # noqa: E402
 from preprocess import (  # noqa: E402
     apply_window_mode,
     evaluate_mask_on_orig_grid,
 )
-from prepare_data import resize_volume_2d, save_and_verify_npz  # noqa: E402
 from validate_output import validate_findings  # noqa: E402
 
 if os.name == "nt":
@@ -733,7 +733,7 @@ def run_synthetic_pipeline_smoke(
             "schema_version": "1.0",
             "case_id": "synthetic-smoke-001",
             "status": "ok",
-            "created_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "created_at_utc": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "source_artifact_ids": [npz_sha],
             "model_name": "mobilenet_v3_small+tiny_unet2d",
             "model_version": "synthetic-smoke-v0",
