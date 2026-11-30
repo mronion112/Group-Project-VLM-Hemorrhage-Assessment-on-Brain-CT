@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: List blocks that ship a CI environment
+      - name: Collect and validate block CI environments
         id: scan
         run: |
           set -euo pipefail

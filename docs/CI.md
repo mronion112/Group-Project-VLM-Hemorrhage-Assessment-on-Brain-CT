@@ -14,7 +14,7 @@ Phạm vi hiện tại: kiểm tra tài liệu, hợp đồng artifact, run benc
 | Artifact ca tham chiếu | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 scripts/check_case_artifacts.py --case-dir tests/contract/fixtures/case-ok` |
 | Test Python | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 -m pytest tests -q` |
 | ruff cho `scripts/` và `tests/` | Bắt buộc | Mọi push vào `main` và mọi pull request | `ruff check scripts tests` |
-| Code Python của block | Bắt buộc khi block có `requirements-ci.txt` | Mọi push vào `main` và mọi pull request | `python3 scripts/discover_block_ci.py`, sau đó `ruff check` và `pytest` cho từng block |
+| Code Python của block | Bắt buộc khi block có file `.py` | Mọi push vào `main` và mọi pull request | `python3 scripts/discover_block_ci.py`, sau đó `ruff check` và `pytest` cho từng block |
 | Run benchmark và registry | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 scripts/check_benchmark_reports.py --verify-git` |
 | Bất biến run benchmark | Bắt buộc | Mọi pull request | CI so sánh với nhánh đích; không có lệnh local tương đương |
 | actionlint | Bắt buộc | Mọi push vào `main` và mọi pull request | `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12` |
@@ -26,6 +26,7 @@ Không workflow nào lọc `paths`: một gate bắt buộc mà bị lọc theo 
 ## Gate code Python của block
 
 - Workflow `blocks` tự tìm block có `blocks/<block>/requirements-ci.txt`, sau đó chạy `ruff check blocks/<block>`, `pytest blocks/<block>` và kiểm tra notebook sinh tự động nếu block có `scripts/build_colab_notebook.py`.
+- Block có bất kỳ file `.py` nào bắt buộc phải có `requirements-ci.txt`. Nếu thiếu, job `discover` fail và nêu đường dẫn file cần thêm; block chỉ có tài liệu thì không cần file này.
 - File `requirements-ci.txt` của block phải chứa đủ dependency để chạy lint và test, gồm `pytest` và `ruff`. Dependency chỉ dùng cho huấn luyện hoặc dữ liệu thật không đặt ở đây.
 - Nếu block cần wheel từ index riêng, ghi index đó ngay trong `requirements-ci.txt` để runner không cần bước cài riêng.
 - Mọi file Python dùng chung `ruff.toml` ở gốc repo; không thêm cấu hình ruff riêng trong block.

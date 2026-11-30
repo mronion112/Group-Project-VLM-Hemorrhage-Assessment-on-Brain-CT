@@ -13,7 +13,7 @@
 
 ## Gate CI cho code của block
 
-Workflow `blocks` chỉ chạy cho block có `blocks/<block>/requirements-ci.txt`. File này chứa dependency tối thiểu để lint và test, gồm `pytest` và `ruff`; dependency huấn luyện hoặc dữ liệu thật không đặt ở đây. Gate gồm:
+Workflow `blocks` chỉ chạy cho block có `blocks/<block>/requirements-ci.txt`. Block chứa bất kỳ file `.py` nào mà thiếu file này sẽ làm job `discover` fail; block chỉ có tài liệu thì không cần. File này chứa dependency tối thiểu để lint và test, gồm `pytest` và `ruff`; dependency huấn luyện hoặc dữ liệu thật không đặt ở đây. Gate gồm:
 
 - `ruff check blocks/<block>` với cấu hình chung `ruff.toml` ở gốc repo.
 - `pytest blocks/<block>`.
