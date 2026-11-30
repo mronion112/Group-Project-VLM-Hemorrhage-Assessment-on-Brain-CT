@@ -5,3 +5,8 @@ line-length = 120
 
 [lint]
 select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[lint.per-file-ignores]
+# Ruff analyzes notebook cells independently, so imports declared in a setup cell
+# look unused in every later cell.
+"*.ipynb" = ["F401"]
