@@ -72,6 +72,7 @@ Registry: [external_reference.json](../benchmarks/baselines/external_reference.j
 | Bất biến run | `benchmarks` | Từ chối sửa hoặc xoá file trong `benchmarks/runs/` trên pull request |
 | Code Python của block | `blocks` | ruff, pytest và kiểm tra notebook sinh tự động cho từng block có `requirements-ci.txt` |
 | Phát hành | `release` | Chạy toàn bộ gate rồi phát hành checksum artifact và run đã kiểm tra |
+| Inference qua Modal | `benchmark-inference` | Thủ công; chạy inference rồi validate report, không tự commit |
 
 Lệnh local:
 
@@ -81,6 +82,16 @@ python3 scripts/check_benchmark_reports.py --run benchmarks/runs/block3-20261130
 python3 scripts/check_benchmark_reports.py --verify-git
 python3 scripts/discover_block_ci.py
 ~~~
+
+## Inference tự động trên Modal
+
+Benchmark accuracy chỉ chạy inference, không huấn luyện. App [inference_app.py](../infra/modal/inference_app.py) mount Volume dữ liệu và weights, gọi runner của block, rồi trả run report cho CI kiểm định.
+
+- Block cung cấp `blocks/<block>/scripts/run_benchmark.py` theo hợp đồng ở [infra/modal/README.md](../infra/modal/README.md).
+- Workflow `benchmark-inference` (`workflow_dispatch`) chạy `modal run` với `--split`, `--gpu`, `--commit`; bước cuối chạy `check_benchmark_reports.py --run <report> --verify-git` và upload artifact. Report không được commit tự động.
+- Dữ liệu và weights nằm trong Volume `ich-benchmark-data` và `ich-benchmark-weights`; workflow cần secret `MODAL_TOKEN_ID` và `MODAL_TOKEN_SECRET`.
+- Mặc định CPU: 30 ca test khoảng 2–4 phút, dưới 0,01 USD mỗi run. T4 khoảng 0,03–0,05 USD mỗi run.
+- Không dùng Modal để train. Modal Starter không HIPAA-compliant; chỉ dùng khi license/DUA của dataset cho phép xử lý trên cloud bên thứ ba.
 
 ## Bàn giao block
 

@@ -26,6 +26,7 @@ REQUIRED_PATHS = (
     "benchmarks/runs/README.md",
     "benchmarks/baselines/external_reference.json",
     "benchmarks/schema/benchmark_report.schema.json",
+    "infra/modal/README.md",
     "blocks/README.md",
     "blocks/block-01-dataset-split/Guide.md",
     "blocks/block-01-dataset-split/Report.md",

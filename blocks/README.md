@@ -18,5 +18,6 @@ Workflow `blocks` chỉ chạy cho block có `blocks/<block>/requirements-ci.txt
 - `ruff check blocks/<block>` với cấu hình chung `ruff.toml` ở gốc repo.
 - `pytest blocks/<block>`.
 - `python3 blocks/<block>/scripts/build_colab_notebook.py` rồi từ chối diff trong `blocks/<block>/` nếu block có script sinh notebook.
+- Để chạy inference benchmark tự động, block cung cấp `blocks/<block>/scripts/run_benchmark.py` theo hợp đồng ở [infra/modal/README.md](../infra/modal/README.md).
 
 Quy trình benchmark và run report ở [docs/BENCHMARK.md](../docs/BENCHMARK.md).

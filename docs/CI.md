@@ -17,6 +17,7 @@ Phạm vi hiện tại: kiểm tra tài liệu, hợp đồng artifact, run benc
 | Code Python của block | Bắt buộc khi block có file `.py` | Mọi push vào `main` và mọi pull request | `python3 scripts/discover_block_ci.py`, sau đó `ruff check` và `pytest` cho từng block |
 | Run benchmark và registry | Bắt buộc | Mọi push vào `main` và mọi pull request | `python3 scripts/check_benchmark_reports.py --verify-git` |
 | Bất biến run benchmark | Bắt buộc | Mọi pull request | CI so sánh với nhánh đích; không có lệnh local tương đương |
+| Inference benchmark qua Modal | Thủ công | `workflow_dispatch` | Không có; cần `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` và Volume dữ liệu/weights |
 | actionlint | Bắt buộc | Mọi push vào `main` và mọi pull request | `docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12` |
 | Tiêu đề PR theo Conventional Commits | Cảnh báo | Mọi pull request | Không có; chỉ chạy trên GitHub |
 | Phát hành release | Thủ công | Tag `contract-v*` hoặc `workflow_dispatch` | Không có; chỉ chạy trên GitHub |
@@ -39,6 +40,7 @@ Không workflow nào lọc `paths`: một gate bắt buộc mà bị lọc theo 
 - `scripts/check_benchmark_reports.py` kiểm tra schema, ràng buộc chéo (split, đơn vị đánh giá, threshold đã khóa, provenance, tham chiếu ngoài) và tính hợp lệ của registry.
 - Trên pull request, CI từ chối sửa hoặc xoá run đã công bố. Run thay thế dùng `supersedes`.
 - CI không chặn theo ngưỡng chất lượng; ngưỡng nghiệm thu do owner block ký nhận.
+- Inference chạy trên Modal qua workflow `benchmark-inference`; report tải về làm artifact và phải qua validator trước khi commit vào `benchmarks/runs/`.
 - Workflow `release` chạy lại toàn bộ gate rồi phát hành `checksums.sha256` cho artifact và run đã kiểm tra.
 
 ## Phạm vi kiểm tra hợp đồng

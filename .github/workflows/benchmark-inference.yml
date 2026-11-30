@@ -1,0 +1,90 @@
+name: benchmark-inference
+
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: Block directory under blocks/
+        required: true
+        default: block-03-deep-learning
+      split:
+        description: Dataset split to evaluate
+        required: true
+        type: choice
+        default: test
+        options:
+          - test
+          - validation
+      gpu:
+        description: Compute for inference
+        required: true
+        type: choice
+        default: cpu
+        options:
+          - cpu
+          - t4
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-inference-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inference:
+    name: inference benchmark
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      BENCHMARK_BLOCK: ${{ inputs.block }}
+      BENCHMARK_SPLIT: ${{ inputs.split }}
+      BENCHMARK_GPU: ${{ inputs.gpu }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: infra/modal/requirements.txt
+      - name: Install Modal client
+        env:
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+        run: python3 -m pip install -r infra/modal/requirements.txt
+      - name: Require Modal credentials
+        run: |
+          set -euo pipefail
+          if [ -z "${MODAL_TOKEN_ID}" ] || [ -z "${MODAL_TOKEN_SECRET}" ]; then
+            echo "::error::set MODAL_TOKEN_ID and MODAL_TOKEN_SECRET repository secrets"
+            exit 1
+          fi
+      - name: Run inference benchmark
+        run: |
+          set -euo pipefail
+          modal run infra/modal/inference_app.py \
+            --block "$BENCHMARK_BLOCK" \
+            --split "$BENCHMARK_SPLIT" \
+            --gpu "$BENCHMARK_GPU" \
+            --commit "$GITHUB_SHA" \
+            --output "$RUNNER_TEMP/benchmark-run"
+      - name: Validate run report
+        run: |
+          set -euo pipefail
+          report=$(find "$RUNNER_TEMP/benchmark-run" -name '*.json' -type f | head -n 1)
+          if [ -z "$report" ]; then
+            echo "::error::no run report was written"
+            exit 1
+          fi
+          python3 scripts/check_benchmark_reports.py --run "$report" --verify-git
+      - name: Upload run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-run
+          path: ${{ runner.temp }}/benchmark-run/*.json
+          if-no-files-found: ignore
+          retention-days: 30
