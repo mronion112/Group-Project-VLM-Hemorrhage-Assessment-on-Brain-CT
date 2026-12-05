@@ -39,6 +39,8 @@ Block 3 nhận volume_hu.nii.gz hoặc diffusion branch được chọn tường
 
 ## Liên quan
 
+- [Báo cáo hướng dẫn chi tiết simulator](Motion_Simulator_Report.md) — mục tiêu, pipeline, cấu hình, cài CPU, cách chạy, cách đọc outputs/metrics và giới hạn.
+- [CT Motion Artifact Simulator V1](Motion_Simulator_README.md) — hướng dẫn chạy nhanh prototype nghiên cứu; không thay thế canonical volume hoặc nhánh diffusion.
 - [Hợp đồng input/output chung](../../docs/INTERFACE_CONTRACT.md)
 - [Report Block 2](Report.md)
 - [Phân công và bàn giao](../../docs/OWNERSHIP.md)
