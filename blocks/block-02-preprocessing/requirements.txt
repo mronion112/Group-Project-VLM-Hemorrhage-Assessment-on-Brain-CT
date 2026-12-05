@@ -1,0 +1,9 @@
+# Simulator execution is CPU-only (ASTRA linear projector + FBP).
+# ASTRA pip packages may include CUDA runtime dependencies, but this code does
+# not call CUDA. See Motion_Simulator_README.md for the Conda CPU-only option.
+numpy>=1.26
+matplotlib>=3.8
+SimpleITK>=2.3
+astra-toolbox>=2.4
+scikit-image>=0.22
+itk-rtk
