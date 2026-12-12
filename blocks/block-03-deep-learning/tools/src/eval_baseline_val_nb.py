@@ -1,0 +1,382 @@
+"""Evaluate locked baseline (Part 1 + Part 2) and Direction A on 28 BHSD Val + 80 NB Val."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+import sys
+import zipfile
+
+import nibabel as nib
+import numpy as np
+from scipy.ndimage import zoom
+import torch
+from monai.networks.nets import SegResNetDS
+from tqdm.auto import tqdm
+
+SRC = Path(__file__).resolve().parent
+sys.path.insert(0, str(SRC))
+
+from evaluate_block3 import (  # noqa: E402
+    CaseEvalRecord,
+    evaluate_cohort,
+    find_best_f1_threshold,
+)
+from postproc_and_metrics import (  # noqa: E402
+    CLS_LABEL_NAMES,
+    CLS_TO_SEG_IDX,
+    SEG_CLASS_NAMES,
+    aggregate_z_scores,
+    claim_edh_sdh_cc_majority_voting,
+    claim_whole_class_min_voxel_filter,
+    compose_6cls_mask,
+)
+from consistency_check import SUBTYPES  # noqa: E402
+from run_step3a_diagnostics import (  # noqa: E402
+    DEFAULT_RAW_BHSD,
+    P1_ZIP,
+    P2_ZIP,
+    OfficialStage1ResNet34,
+    SeuTaoSequenceModel,
+    _extract_dir_a_mask_prob,
+    _hu_to_3window_uint8,
+    infer_classification_case,
+    infer_segmentation_case,
+    load_split_manifest,
+    preprocess_nifti_case,
+)
+
+BLOCK3_ROOT = Path(__file__).resolve().parents[2]
+NB_VAL_MANIFEST = BLOCK3_ROOT / "manifests" / "splits" / "nb_val_manifest.csv"
+DEFAULT_OUT = BLOCK3_ROOT / "results" / "step3b1_baseline_val_plus_nb80.json"
+
+
+def _restore_mask_hw(mask_512: np.ndarray, target_hw: tuple[int, int]) -> np.ndarray:
+    if mask_512.shape[1:] == target_hw:
+        return mask_512
+    factors = (target_hw[0] / mask_512.shape[1], target_hw[1] / mask_512.shape[2])
+    slices = [zoom(mask_512[z], factors, order=0).astype(np.uint8) for z in range(mask_512.shape[0])]
+    return np.clip(np.stack(slices, axis=0), 0, 5).astype(np.uint8)
+
+
+def _preprocess_normal_nifti(nii_path: Path, cid: str, target_hw: tuple[int, int] = (512, 512)) -> dict:
+    """Load an LAS normal CT volume and build 2.5D uint8 stacks + empty ground-truth labels."""
+    img_nii = nib.load(str(nii_path))
+    ax = "".join(nib.aff2axcodes(img_nii.affine))
+    if ax != "LAS":
+        raise ValueError(f"Normal scan {cid} must be LAS oriented, got {ax}")
+    spacing_xyz = tuple(float(s) for s in img_nii.header.get_zooms()[:3])
+    spacing_zyx = (spacing_xyz[2], spacing_xyz[1], spacing_xyz[0])
+    voxel_vol_mm3 = float(spacing_xyz[0] * spacing_xyz[1] * spacing_xyz[2])
+
+    img_data = np.clip(np.asarray(img_nii.dataobj, dtype=np.float32), -1024.0, 3071.0)
+    img_zyx = np.transpose(img_data, (2, 1, 0))
+    orig_hw = img_zyx.shape[1:]
+    z_len = int(img_zyx.shape[0])
+
+    need_resize = orig_hw != target_hw
+    factors = (target_hw[0] / orig_hw[0], target_hw[1] / orig_hw[1])
+    x_slices = []
+    for z in range(z_len):
+        hu_2d = zoom(img_zyx[z], factors, order=1) if need_resize else img_zyx[z]
+        x_slices.append(_hu_to_3window_uint8(hu_2d))
+    x_3ch = np.stack(x_slices, axis=0)
+
+    slices_9ch = []
+    for z in range(z_len):
+        zp, zn = max(0, z - 1), min(z_len - 1, z + 1)
+        slices_9ch.append(np.concatenate([x_3ch[zp], x_3ch[z], x_3ch[zn]], axis=0))
+    x_9ch = np.stack(slices_9ch, axis=0)
+
+    return {
+        "case_id": cid,
+        "is_normal": True,
+        "x_9ch_u8": x_9ch,
+        "gt_zyx": None,
+        "orig_hw": orig_hw,
+        "y_slice": np.zeros((z_len, 6), dtype=np.float32),
+        "y_case": np.zeros(6, dtype=int),
+        "spacing_zyx": spacing_zyx,
+        "voxel_vol_mm3": voxel_vol_mm3,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluate baseline & Direction A on Val + NB80.")
+    parser.add_argument("--raw-bhsd-dir", type=Path, default=DEFAULT_RAW_BHSD)
+    parser.add_argument("--nb-manifest", type=Path, default=NB_VAL_MANIFEST)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--batch-size", type=int, default=8)
+    args = parser.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+
+    with zipfile.ZipFile(P1_ZIP) as z1:
+        p1_locked = json.loads(z1.read("locked_thresholds.json").decode("utf-8"))
+        s1_state = torch.load(io.BytesIO(z1.read("best_stage1_25d.pth")), map_location=device, weights_only=True)
+        s2_state = torch.load(io.BytesIO(z1.read("best_stage2_seq.pth")), map_location=device, weights_only=True)
+
+    with zipfile.ZipFile(P2_ZIP) as z2:
+        p2_locked = json.loads(z2.read("locked_seg_postproc.json").decode("utf-8"))
+        seg_state = torch.load(io.BytesIO(z2.read("best_segresnet2d_6cls.pth")), map_location=device, weights_only=True)
+
+    s1_model = OfficialStage1ResNet34(in_channels=9, num_classes=6).to(device).eval()
+    s1_model.load_state_dict(s1_state, strict=True)
+    s2_model = SeuTaoSequenceModel(feat_dim=512, hidden_dim=128, num_classes=6).to(device).eval()
+    s2_model.load_state_dict(s2_state, strict=True)
+    seg_model = SegResNetDS(
+        spatial_dims=2,
+        init_filters=32,
+        in_channels=9,
+        out_channels=6,
+        blocks_down=(1, 2, 2, 4, 4),
+        norm="BATCH",
+        dsdepth=3,
+    ).to(device).eval()
+    seg_model.load_state_dict(seg_state, strict=True)
+
+    img_mean = torch.tensor([0.485, 0.456, 0.406] * 3, dtype=torch.float32, device=device).view(1, 9, 1, 1)
+    img_std = torch.tensor([0.229, 0.224, 0.225] * 3, dtype=torch.float32, device=device).view(1, 9, 1, 1)
+
+    dummy = torch.zeros((2, 9, 512, 512), device=device)
+    with torch.no_grad():
+        _ = s1_model(dummy)
+        _ = seg_model(dummy)
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+
+    val_meta = load_split_manifest("validation")
+    with args.nb_manifest.open(encoding="utf-8") as f:
+        nb_meta = list(csv.DictReader(f))
+
+    sel_mode = p1_locked["selected_mode"]
+    sel_agg = p1_locked["selected_agg"]
+    slice_ths = p1_locked["slice_thresholds"]
+    case_ths = p1_locked["case_thresholds"]
+    base_seg_th = float(p2_locked["best_threshold"])
+    base_min_cc = int(p2_locked["best_min_cc_voxels"])
+
+    baseline_records: list[CaseEvalRecord] = []
+    dir_a_raw: list[dict] = []
+    nb_postproc_fp = {
+        "th040_cc0": [],
+        "th040_cc20_baseline": [],
+        "th040_cc20_claim_full": [],
+        "th040_mm3_50_voting": [],
+    }
+
+    all_inputs = [("val", r) for r in val_meta] + [("nb", r) for r in nb_meta]
+    for kind, row in tqdm(all_inputs, desc="Eval Val28 + NB80"):
+        if kind == "val":
+            cid = row["stem"]
+            img_nii = nib.load(str(args.raw_bhsd_dir / "images" / f"{cid}.nii.gz"))
+            if "".join(nib.aff2axcodes(img_nii.affine)) != "LAS":
+                raise ValueError(f"Val {cid} is not LAS")
+            c_data = preprocess_nifti_case(args.raw_bhsd_dir, row)
+            c_data["is_normal"] = False
+            c_data["orig_hw"] = c_data["gt_zyx"].shape[1:]
+        else:
+            cid = row["case_id"]
+            c_data = _preprocess_normal_nifti(BLOCK3_ROOT / row["rel_image_path"], cid)
+
+        p_sl, p_ca, cls_t = infer_classification_case(
+            s1_model, s2_model, c_data["x_9ch_u8"], device, args.batch_size, sel_mode, sel_agg, img_mean, img_std
+        )
+        seg_out = infer_segmentation_case(seg_model, c_data["x_9ch_u8"], device, args.batch_size, compute_dir_a=True)
+        del c_data["x_9ch_u8"]
+
+        mask_512 = compose_6cls_mask(seg_out["ich_prob"], seg_out["best_sub"], base_seg_th, base_min_cc)
+        pred_zyx = _restore_mask_hw(mask_512, c_data["orig_hw"])
+
+        cls_any = bool(p_ca[0] >= case_ths["Any_ICH"])
+        cls_subs = [SUBTYPES[i] for i in range(5) if p_ca[i + 1] >= case_ths[SUBTYPES[i]]]
+        baseline_records.append(
+            CaseEvalRecord(
+                case_id=cid,
+                is_normal=c_data["is_normal"],
+                pred_zyx=pred_zyx,
+                gt_zyx=c_data["gt_zyx"],
+                spacing_zyx=c_data["spacing_zyx"],
+                voxel_vol_mm3=c_data["voxel_vol_mm3"],
+                y_case=c_data["y_case"],
+                cls_case_prob=p_ca,
+                cls_any_pred=cls_any,
+                cls_subtypes_pred=cls_subs,
+                y_slice=c_data["y_slice"],
+                cls_slice_prob=p_sl,
+                latency_s=cls_t + seg_out["latency_s"],
+            )
+        )
+
+        # Save Direction A mask-voted & spatial stats (in native resolution for mask).
+        mask_vote_512 = claim_edh_sdh_cc_majority_voting(mask_512)
+        mask_vote_orig = _restore_mask_hw(mask_vote_512, c_data["orig_hw"])
+        sl_mprob_vote = _extract_dir_a_mask_prob(seg_out["probs_6cls_fp16"], seg_out["ich_prob"], mask_vote_512)
+        del seg_out["probs_6cls_fp16"]
+
+        dir_a_raw.append(
+            {
+                "case_id": cid,
+                "is_normal": c_data["is_normal"],
+                "mask_vote_zyx": mask_vote_orig,
+                "gt_zyx": c_data["gt_zyx"],
+                "spacing_zyx": c_data["spacing_zyx"],
+                "voxel_vol_mm3": c_data["voxel_vol_mm3"],
+                "y_case": c_data["y_case"],
+                "y_slice": c_data["y_slice"],
+                "sl_lp256": seg_out["slice_lp256"],
+                "sl_top20": seg_out["slice_top20"],
+                "sl_mprob_vote": sl_mprob_vote,
+                "ca_lp256_top2": aggregate_z_scores(seg_out["slice_lp256"], "top2_mean"),
+                "ca_top20_top2": aggregate_z_scores(seg_out["slice_top20"], "top2_mean"),
+                "ca_mprob_vote_max": aggregate_z_scores(sl_mprob_vote, "max"),
+                "latency_s": seg_out["latency_s"],
+            }
+        )
+
+        if c_data["is_normal"]:
+            vox_mm3 = c_data["voxel_vol_mm3"]
+            m_cc0 = _restore_mask_hw(compose_6cls_mask(seg_out["ich_prob"], seg_out["best_sub"], base_seg_th, 0), c_data["orig_hw"])
+            m_full = claim_whole_class_min_voxel_filter(mask_vote_orig, 25, (1, 4, 5))
+            m_mm50_512 = claim_edh_sdh_cc_majority_voting(
+                compose_6cls_mask(
+                    seg_out["ich_prob"], seg_out["best_sub"], base_seg_th, min_cc_voxels=0, min_cc_mm3=50.0, voxel_vol_mm3=vox_mm3
+                )
+            )
+            m_mm50 = _restore_mask_hw(m_mm50_512, c_data["orig_hw"])
+            for k_name, m_arr in [
+                ("th040_cc0", m_cc0),
+                ("th040_cc20_baseline", pred_zyx),
+                ("th040_cc20_claim_full", m_full),
+                ("th040_mm3_50_voting", m_mm50),
+            ]:
+                nb_postproc_fp[k_name].append(float(np.count_nonzero(m_arr > 0) * vox_mm3 / 1000.0))
+
+    peak_vram = (torch.cuda.max_memory_allocated() / (1024**3)) if device.type == "cuda" else None
+
+    # 1. Baseline 2-Branch evaluation.
+    baseline_rep = evaluate_cohort(
+        baseline_records,
+        case_thresholds=case_ths,
+        slice_thresholds=slice_ths,
+        peak_vram_gb=peak_vram,
+        model_name="baseline_2branch_resnet34_segresnetds",
+        model_version="v1.0",
+    )
+
+    # 2. Direction A evaluations (pure Seg -> Cls, 0 extra Cls model latency!).
+    # 2a. Mask-derived probability (>0 iff mask contains subtype -> 0% conflict!).
+    mask_gt0_records = []
+    for item in dir_a_raw:
+        ca_p = item["ca_mprob_vote_max"]
+        m_v = item["mask_vote_zyx"]
+        c_any = bool(np.any(m_v > 0))
+        c_subs = [SEG_CLASS_NAMES[c] for c in range(1, 6) if np.any(m_v == c)]
+        mask_gt0_records.append(
+            CaseEvalRecord(
+                case_id=item["case_id"],
+                is_normal=item["is_normal"],
+                pred_zyx=m_v,
+                gt_zyx=item["gt_zyx"],
+                spacing_zyx=item["spacing_zyx"],
+                voxel_vol_mm3=item["voxel_vol_mm3"],
+                y_case=item["y_case"],
+                cls_case_prob=ca_p,
+                cls_any_pred=c_any,
+                cls_subtypes_pred=c_subs,
+                y_slice=item["y_slice"],
+                cls_slice_prob=item["sl_mprob_vote"],
+                latency_s=item["latency_s"],
+            )
+        )
+    gt0_ths = {k: 1e-9 for k in CLS_LABEL_NAMES}
+    dir_a_mask_gt0_rep = evaluate_cohort(
+        mask_gt0_records,
+        case_thresholds=gt0_ths,
+        slice_thresholds=gt0_ths,
+        peak_vram_gb=peak_vram,
+        model_name="direction_a_seg_mask_gt0",
+        model_version="v1.0",
+    )
+
+    # 2b. Spatial L_256 top2_mean with F1-optimal thresholds across the 108 Val+NB80 cohort.
+    y_ca_all = np.stack([item["y_case"] for item in dir_a_raw], axis=0)
+    lp_ca_all = np.stack([item["ca_lp256_top2"] for item in dir_a_raw], axis=0)
+    y_sl_all = np.concatenate([item["y_slice"] for item in dir_a_raw], axis=0)
+    lp_sl_all = np.concatenate([item["sl_lp256"] for item in dir_a_raw], axis=0)
+    lp_ca_ths = {lbl: find_best_f1_threshold(y_ca_all[:, i], lp_ca_all[:, i])["threshold"] for i, lbl in enumerate(CLS_LABEL_NAMES)}
+    lp_sl_ths = {lbl: find_best_f1_threshold(y_sl_all[:, i], lp_sl_all[:, i])["threshold"] for i, lbl in enumerate(CLS_LABEL_NAMES)}
+
+    lp256_records = []
+    for item in dir_a_raw:
+        ca_p = item["ca_lp256_top2"]
+        c_any = bool(ca_p[0] >= lp_ca_ths["Any_ICH"])
+        c_subs = [SUBTYPES[i] for i in range(5) if ca_p[i + 1] >= lp_ca_ths[SUBTYPES[i]]]
+        lp256_records.append(
+            CaseEvalRecord(
+                case_id=item["case_id"],
+                is_normal=item["is_normal"],
+                pred_zyx=item["mask_vote_zyx"],
+                gt_zyx=item["gt_zyx"],
+                spacing_zyx=item["spacing_zyx"],
+                voxel_vol_mm3=item["voxel_vol_mm3"],
+                y_case=item["y_case"],
+                cls_case_prob=ca_p,
+                cls_any_pred=c_any,
+                cls_subtypes_pred=c_subs,
+                y_slice=item["y_slice"],
+                cls_slice_prob=item["sl_lp256"],
+                latency_s=item["latency_s"],
+            )
+        )
+    dir_a_lp256_rep = evaluate_cohort(
+        lp256_records,
+        case_thresholds=lp_ca_ths,
+        slice_thresholds=lp_sl_ths,
+        peak_vram_gb=peak_vram,
+        model_name="direction_a_lp256_top2",
+        model_version="v1.0",
+    )
+
+    # Normal-scan FP sensitivity table across Seg post-processing variants.
+    nb_fp_summary = {}
+    for k_name, vols in nb_postproc_fp.items():
+        arr = np.asarray(vols, dtype=np.float64)
+        n = arr.size
+        nb_fp_summary[k_name] = {
+            "num_cases": int(n),
+            "clean_zero_count": int(np.sum(arr == 0.0)),
+            "seg_specificity": round(float(np.mean(arr == 0.0)), 6),
+            "lt_01ml_rate": round(float(np.mean(arr < 0.1)), 6),
+            "lt_05ml_rate": round(float(np.mean(arr < 0.5)), 6),
+            "fp_mean_ml": round(float(np.mean(arr)), 6),
+            "fp_median_ml": round(float(np.median(arr)), 6),
+            "fp_p95_ml": round(float(np.percentile(arr, 95)), 6),
+            "fp_max_ml": round(float(np.max(arr)), 6),
+        }
+
+    out_payload = {
+        "cohort": {
+            "diseased_source": "manifests/splits/validation.csv (28 cases)",
+            "normal_source": "manifests/splits/nb_val_manifest.csv (80 unique normal patients)",
+            "total_cases": len(baseline_records),
+            "device": str(device),
+        },
+        "baseline_2branch": baseline_rep,
+        "direction_a_mask_gt0": dir_a_mask_gt0_rep,
+        "direction_a_lp256_top2_val_opt": dir_a_lp256_rep,
+        "nb_val_seg_postproc_fp_ablation": nb_fp_summary,
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

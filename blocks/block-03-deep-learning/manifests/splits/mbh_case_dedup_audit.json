@@ -1,0 +1,54 @@
+{
+  "seed": 2026,
+  "overlap_verified_zero": true,
+  "bhsd_counts": {
+    "train": 134,
+    "validation": 28,
+    "test": 30
+  },
+  "bhsd_patient_counts": {
+    "train": 133,
+    "validation": 28,
+    "test": 30
+  },
+  "clean2_stems": [
+    "ID_ed6be50a_ID_5c28e39de3",
+    "ID_f551e132_ID_25d41a6cfd"
+  ],
+  "mbh_val48_count": 48,
+  "mbh_case_raw": {
+    "total": 1980,
+    "diseased": 577,
+    "normal": 1403
+  },
+  "mbh_case_exclusions": {
+    "diseased_excluded_by_protected_group": {
+      "bhsd_test": [
+        "ID_3be7cc35_ID_655eb6ea85",
+        "ID_3be7cc35_ID_cf2643c5a8"
+      ],
+      "mbh_val48": [
+        "ID_0e8ba35b_ID_824b7d5f65",
+        "ID_0ff437c4_ID_c98bb600aa",
+        "ID_3aa50c55_ID_ca6c9a3f50"
+      ]
+    },
+    "normal_excluded_by_protected_group": {},
+    "normal_excluded_shared_with_case_diseased": [
+      "ID_046b584b_ID_1bf1695bb4",
+      "ID_30882090_ID_ba07268f8b",
+      "ID_34c65238_ID_c29df07a48",
+      "ID_4f6681a4_ID_03546b4a35",
+      "ID_ce5f0b6c_ID_c6b5cbf208",
+      "ID_d2708873_ID_698ad82a09",
+      "ID_de24ffce_ID_b5ecd259ca"
+    ]
+  },
+  "mbh_case_clean_pools": {
+    "clean_diseased_scans": 572,
+    "clean_diseased_unique_patients": 564,
+    "pure_normal_unique_patients": 1375,
+    "selected_nb_val_count": 80,
+    "selected_nb_train_count": 250
+  }
+}

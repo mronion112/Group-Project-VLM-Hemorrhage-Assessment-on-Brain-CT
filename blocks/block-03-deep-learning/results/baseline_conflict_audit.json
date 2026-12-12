@@ -1,0 +1,1223 @@
+{
+  "audit_scope": {
+    "num_test_cases": 30,
+    "num_saved_nifti_subtype_masks_parsed": 3,
+    "part1_zip": "results/experiments/Block3_Part1_Classification_Results.zip",
+    "part2_zip": "results/experiments/Block3_Part2_Segmentation_Results.zip",
+    "part1_thresholds": {
+      "selected_mode": "blend",
+      "selected_agg": "top2_mean",
+      "slice_thresholds": {
+        "Any_ICH": 0.42,
+        "EDH": 0.14,
+        "SDH": 0.8,
+        "SAH": 0.56,
+        "IPH": 0.58,
+        "IVH": 0.62
+      },
+      "case_thresholds": {
+        "Any_ICH": 0.42,
+        "EDH": 0.26,
+        "SDH": 0.56,
+        "SAH": 0.36,
+        "IPH": 0.64,
+        "IVH": 0.58
+      }
+    },
+    "part2_postproc": {
+      "best_threshold": 0.4,
+      "best_min_cc_voxels": 20,
+      "val_tta_05_whole_ich_dice": 0.5698513821489989,
+      "val_tta_05_sub_macro_dice": 0.45731530670590725,
+      "val_locked_whole_ich_dice": 0.5759344655420486,
+      "val_locked_sub_macro_dice": 0.4593192949934745
+    },
+    "limitation_note": "All 3 saved NIfTI masks in sample_test_masks/*_mask_subtype.nii.gz inside Part 2 ZIP were parsed directly. For the remaining 27 test cases, test_seg_per_case.csv only records dice_<SUB> on GT-present subtypes, and dice_s == 0.0 proves zero GT overlap rather than zero predicted voxels; full 30-case subtype mismatch enumeration requires .pth re-inference in Step 3A."
+  },
+  "conflict_summary": {
+    "internal_mismatch_any_neg_sub_pos": {
+      "count": 0,
+      "case_ids": []
+    },
+    "internal_mismatch_any_pos_sub_none": {
+      "count": 0,
+      "case_ids": []
+    },
+    "cls_only_cases": {
+      "count": 0,
+      "case_ids": []
+    },
+    "seg_only_cases": {
+      "count": 0,
+      "case_ids": []
+    },
+    "consistent_presence_cases_count": 27,
+    "presence_or_internal_conflict_count": 0,
+    "presence_or_internal_conflict_rate": 0.0,
+    "proven_subtype_mismatch_cases": {
+      "count": 5,
+      "rate_lower_bound": 0.166667,
+      "cases": [
+        {
+          "case_id": "ID_089596a9_ID_ea71b57820",
+          "evidence": [
+            {
+              "source": "csv_positive_gt_dice_with_negative_cls",
+              "subtype": "IPH",
+              "cls_pred": false,
+              "seg_gt_dice": 0.394052,
+              "proof": "dice > 0 strictly implies |Pred_s| > 0"
+            }
+          ]
+        },
+        {
+          "case_id": "ID_6c70bf18_ID_3915fd7d41",
+          "evidence": [
+            {
+              "source": "saved_nifti_mask",
+              "zip_member": "sample_test_masks/ID_6c70bf18_ID_3915fd7d41_mask_subtype.nii.gz",
+              "seg_voxel_counts": {
+                "SAH": 6079,
+                "IPH": 22147,
+                "IVH": 410
+              },
+              "cls_only_subtypes": [
+                "SDH"
+              ],
+              "seg_only_subtypes": [],
+              "shared_subtypes": [
+                "SAH",
+                "IPH",
+                "IVH"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "ID_b1d5d5e8_ID_4cfa36b63f",
+          "evidence": [
+            {
+              "source": "saved_nifti_mask",
+              "zip_member": "sample_test_masks/ID_b1d5d5e8_ID_4cfa36b63f_mask_subtype.nii.gz",
+              "seg_voxel_counts": {
+                "SDH": 124,
+                "SAH": 258,
+                "IPH": 45348,
+                "IVH": 24
+              },
+              "cls_only_subtypes": [
+                "EDH"
+              ],
+              "seg_only_subtypes": [
+                "SDH"
+              ],
+              "shared_subtypes": [
+                "SAH",
+                "IPH",
+                "IVH"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "ID_c9d6fdc6_ID_7f09be285d",
+          "evidence": [
+            {
+              "source": "saved_nifti_mask",
+              "zip_member": "sample_test_masks/ID_c9d6fdc6_ID_7f09be285d_mask_subtype.nii.gz",
+              "seg_voxel_counts": {
+                "SDH": 1142,
+                "SAH": 1408,
+                "IPH": 49942,
+                "IVH": 20635
+              },
+              "cls_only_subtypes": [
+                "EDH"
+              ],
+              "seg_only_subtypes": [],
+              "shared_subtypes": [
+                "SDH",
+                "SAH",
+                "IPH",
+                "IVH"
+              ]
+            }
+          ]
+        },
+        {
+          "case_id": "ID_ea687366_ID_452c5f1f8c",
+          "evidence": [
+            {
+              "source": "csv_positive_gt_dice_with_negative_cls",
+              "subtype": "IPH",
+              "cls_pred": false,
+              "seg_gt_dice": 0.642907,
+              "proof": "dice > 0 strictly implies |Pred_s| > 0"
+            }
+          ]
+        }
+      ]
+    },
+    "suspected_gt_miss_disagreements": {
+      "count": 2,
+      "rate": 0.066667,
+      "cases": [
+        {
+          "case_id": "ID_a2ddcdfe_ID_d7aedfd21f",
+          "flags": [
+            {
+              "source": "csv_seg_gt_overlap_zero",
+              "subtype": "SDH",
+              "cls_pred": true,
+              "seg_gt_dice": 0.0,
+              "status": "seg_gt_overlap_zero",
+              "note": "Seg had zero Dice overlap with GT for this subtype; whether Seg predicted 0 voxels or mislocalized requires .pth re-inference in Step 3A."
+            }
+          ]
+        },
+        {
+          "case_id": "ID_b79a2d4a_ID_710cdb6530",
+          "flags": [
+            {
+              "source": "csv_seg_gt_overlap_zero",
+              "subtype": "SDH",
+              "cls_pred": true,
+              "seg_gt_dice": 0.0,
+              "status": "seg_gt_overlap_zero",
+              "note": "Seg had zero Dice overlap with GT for this subtype; whether Seg predicted 0 voxels or mislocalized requires .pth re-inference in Step 3A."
+            }
+          ]
+        }
+      ]
+    },
+    "any_observed_conflict_or_miss_lower_bound": {
+      "count": 7,
+      "rate": 0.233333,
+      "case_ids": [
+        "ID_089596a9_ID_ea71b57820",
+        "ID_6c70bf18_ID_3915fd7d41",
+        "ID_a2ddcdfe_ID_d7aedfd21f",
+        "ID_b1d5d5e8_ID_4cfa36b63f",
+        "ID_b79a2d4a_ID_710cdb6530",
+        "ID_c9d6fdc6_ID_7f09be285d",
+        "ID_ea687366_ID_452c5f1f8c"
+      ]
+    }
+  },
+  "classification_auroc_auprc_case_level": {
+    "Any_ICH": {
+      "support_pos": 30,
+      "support_total": 30,
+      "case_auroc_csv": null,
+      "case_auprc_csv": null,
+      "case_auroc_summary_json": null,
+      "case_auprc_summary_json": null
+    },
+    "EDH": {
+      "support_pos": 4,
+      "support_total": 30,
+      "case_auroc_csv": 0.3269230769230769,
+      "case_auprc_csv": 0.1392948717948718,
+      "case_auroc_summary_json": 0.3269230769230769,
+      "case_auprc_summary_json": 0.1392948717948718
+    },
+    "SDH": {
+      "support_pos": 12,
+      "support_total": 30,
+      "case_auroc_csv": 0.8101851851851852,
+      "case_auprc_csv": 0.7584846826226137,
+      "case_auroc_summary_json": 0.8101851851851852,
+      "case_auprc_summary_json": 0.7584846826226137
+    },
+    "SAH": {
+      "support_pos": 14,
+      "support_total": 30,
+      "case_auroc_csv": 0.8526785714285714,
+      "case_auprc_csv": 0.8274472376363132,
+      "case_auroc_summary_json": 0.8526785714285714,
+      "case_auprc_summary_json": 0.8274472376363132
+    },
+    "IPH": {
+      "support_pos": 18,
+      "support_total": 30,
+      "case_auroc_csv": 0.9027777777777778,
+      "case_auprc_csv": 0.9492915499533148,
+      "case_auroc_summary_json": 0.9027777777777777,
+      "case_auprc_summary_json": 0.9492915499533148
+    },
+    "IVH": {
+      "support_pos": 14,
+      "support_total": 30,
+      "case_auroc_csv": 0.9151785714285714,
+      "case_auprc_csv": 0.9014463379512031,
+      "case_auroc_summary_json": 0.9151785714285714,
+      "case_auprc_summary_json": 0.901446337951203
+    }
+  },
+  "segmentation_legacy_summary": {
+    "num_cases": 30,
+    "whole_ich_mean_dice": 0.6202155333333333,
+    "whole_ich_median_dice": 0.698361,
+    "whole_ich_std_dice": 0.2525276785158059,
+    "whole_ich_q25_dice": 0.52218575,
+    "whole_ich_q75_dice": 0.78903475,
+    "mean_hd95_mm": 26.856999999999996,
+    "median_hd95_mm": 11.361,
+    "hd95_valid_cases": 30,
+    "volume_mae_ml": 6.357833333333333,
+    "volume_pearson_r": 0.9794642367031557,
+    "subtype_macro_global_dice": 0.4869890037164678,
+    "subtype_macro_present_dice": 0.40091686269841265,
+    "by_size": {
+      "Small (<5 mL)": {
+        "count": 10,
+        "mean_dice": 0.4009401,
+        "median_dice": 0.5085185
+      },
+      "Medium (5-25 mL)": {
+        "count": 8,
+        "mean_dice": 0.655975875,
+        "median_dice": 0.70167
+      },
+      "Large (>25 mL)": {
+        "count": 12,
+        "mean_dice": 0.7791048333333332,
+        "median_dice": 0.7648395
+      }
+    },
+    "per_subtype": {
+      "EDH": {
+        "present_cases": 4,
+        "global_3d_dice": 0.06239168110918544,
+        "mean_present_dice": 0.06082625,
+        "median_present_dice": 0.0,
+        "vol_mae_present_ml": 3.216
+      },
+      "IPH": {
+        "present_cases": 18,
+        "global_3d_dice": 0.763562603254387,
+        "mean_present_dice": 0.6081714444444444,
+        "median_present_dice": 0.6764465,
+        "vol_mae_present_ml": 7.761888888888889
+      },
+      "IVH": {
+        "present_cases": 14,
+        "global_3d_dice": 0.5530759066216414,
+        "mean_present_dice": 0.6007589999999999,
+        "median_present_dice": 0.665251,
+        "vol_mae_present_ml": 5.941142857142857
+      },
+      "SAH": {
+        "present_cases": 14,
+        "global_3d_dice": 0.39653008490217795,
+        "mean_present_dice": 0.3501722857142857,
+        "median_present_dice": 0.374687,
+        "vol_mae_present_ml": 5.677785714285714
+      },
+      "SDH": {
+        "present_cases": 12,
+        "global_3d_dice": 0.6593847426949475,
+        "mean_present_dice": 0.38465533333333335,
+        "median_present_dice": 0.337861,
+        "vol_mae_present_ml": 9.727500000000001
+      }
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "ID_029ebbea_ID_563afa0901",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "SAH",
+        "IPH"
+      ],
+      "seg_pred_vol_ml": 42.009,
+      "seg_whole_ich_dice": 0.819056,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "EDH",
+          "SDH",
+          "SAH",
+          "IPH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_0492041f_ID_b4fcf2f799",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 13.777,
+      "seg_whole_ich_dice": 0.847143,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_05331dc6_ID_47213b7e2e",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH"
+      ],
+      "seg_pred_vol_ml": 101.484,
+      "seg_whole_ich_dice": 0.65981,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_089596a9_ID_ea71b57820",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 0.532,
+      "seg_whole_ich_dice": 0.630749,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [
+        {
+          "source": "csv_positive_gt_dice_with_negative_cls",
+          "subtype": "IPH",
+          "cls_pred": false,
+          "seg_gt_dice": 0.394052,
+          "proof": "dice > 0 strictly implies |Pred_s| > 0"
+        }
+      ],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_2e21c3f3_ID_bc8f99a0cc",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "SAH"
+      ],
+      "seg_pred_vol_ml": 13.711,
+      "seg_whole_ich_dice": 0.619296,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "EDH",
+          "SDH",
+          "SAH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_30d19531_ID_cf607a5cd7",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 242.956,
+      "seg_whole_ich_dice": 0.750626,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "EDH",
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_3be7cc35_ID_cf2643c5a8",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 14.788,
+      "seg_whole_ich_dice": 0.514083,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_5f53ab26_ID_f1c7d54a53",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH"
+      ],
+      "seg_pred_vol_ml": 36.502,
+      "seg_whole_ich_dice": 0.442649,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_6874ab42_ID_209e53bf66",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 79.612,
+      "seg_whole_ich_dice": 0.88356,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_6a6976ae_ID_97ae10a424",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH"
+      ],
+      "seg_pred_vol_ml": 0.245,
+      "seg_whole_ich_dice": 0.0,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_6c70bf18_ID_3915fd7d41",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 25.719,
+      "seg_whole_ich_dice": 0.691903,
+      "saved_mask_subtypes": [
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "saved_mask_voxel_counts": {
+        "SAH": 6079,
+        "IPH": 22147,
+        "IVH": 410
+      },
+      "consistency_status": "subtype_mismatch",
+      "consistency_details": {
+        "cls_only_subtypes": [
+          "SDH"
+        ],
+        "seg_only_subtypes": [],
+        "shared_subtypes": [
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [
+        {
+          "source": "saved_nifti_mask",
+          "zip_member": "sample_test_masks/ID_6c70bf18_ID_3915fd7d41_mask_subtype.nii.gz",
+          "seg_voxel_counts": {
+            "SAH": 6079,
+            "IPH": 22147,
+            "IVH": 410
+          },
+          "cls_only_subtypes": [
+            "SDH"
+          ],
+          "seg_only_subtypes": [],
+          "shared_subtypes": [
+            "SAH",
+            "IPH",
+            "IVH"
+          ]
+        }
+      ],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_6c85adda_ID_86bc0ab248",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 3.55,
+      "seg_whole_ich_dice": 0.115108,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_6caf8d60_ID_3634a47122",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 0.029,
+      "seg_whole_ich_dice": 0.0,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "EDH",
+          "SDH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_6fcd55db_ID_9ed6724906",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 12.175,
+      "seg_whole_ich_dice": 0.792362,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_83a07ec6_ID_ef148a90ed",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 78.08,
+      "seg_whole_ich_dice": 0.779053,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_98450f26_ID_8d66ffdc94",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 4.757,
+      "seg_whole_ich_dice": 0.215855,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "EDH",
+          "SDH",
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_a2ddcdfe_ID_d7aedfd21f",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 124.066,
+      "seg_whole_ich_dice": 0.874781,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": [
+        {
+          "source": "csv_seg_gt_overlap_zero",
+          "subtype": "SDH",
+          "cls_pred": true,
+          "seg_gt_dice": 0.0,
+          "status": "seg_gt_overlap_zero",
+          "note": "Seg had zero Dice overlap with GT for this subtype; whether Seg predicted 0 voxels or mislocalized requires .pth re-inference in Step 3A."
+        }
+      ]
+    },
+    {
+      "case_id": "ID_a554892c_ID_7d5bccea0e",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 16.51,
+      "seg_whole_ich_dice": 0.404813,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_a72de500_ID_87b2b4fc60",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 0.454,
+      "seg_whole_ich_dice": 0.704819,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_a9fe41fd_ID_ba000cea10",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 0.762,
+      "seg_whole_ich_dice": 0.546494,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_acaa9bd1_ID_02fe96388e",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 0.681,
+      "seg_whole_ich_dice": 0.549938,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_b1d5d5e8_ID_4cfa36b63f",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 55.998,
+      "seg_whole_ich_dice": 0.930314,
+      "saved_mask_subtypes": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "saved_mask_voxel_counts": {
+        "SDH": 124,
+        "SAH": 258,
+        "IPH": 45348,
+        "IVH": 24
+      },
+      "consistency_status": "subtype_mismatch",
+      "consistency_details": {
+        "cls_only_subtypes": [
+          "EDH"
+        ],
+        "seg_only_subtypes": [
+          "SDH"
+        ],
+        "shared_subtypes": [
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [
+        {
+          "source": "saved_nifti_mask",
+          "zip_member": "sample_test_masks/ID_b1d5d5e8_ID_4cfa36b63f_mask_subtype.nii.gz",
+          "seg_voxel_counts": {
+            "SDH": 124,
+            "SAH": 258,
+            "IPH": 45348,
+            "IVH": 24
+          },
+          "cls_only_subtypes": [
+            "EDH"
+          ],
+          "seg_only_subtypes": [
+            "SDH"
+          ],
+          "shared_subtypes": [
+            "SAH",
+            "IPH",
+            "IVH"
+          ]
+        }
+      ],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_b3a33085_ID_175a5c4119",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 13.784,
+      "seg_whole_ich_dice": 0.711437,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_b79a2d4a_ID_710cdb6530",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH"
+      ],
+      "seg_pred_vol_ml": 6.521,
+      "seg_whole_ich_dice": 0.843417,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": [
+        {
+          "source": "csv_seg_gt_overlap_zero",
+          "subtype": "SDH",
+          "cls_pred": true,
+          "seg_gt_dice": 0.0,
+          "status": "seg_gt_overlap_zero",
+          "note": "Seg had zero Dice overlap with GT for this subtype; whether Seg predicted 0 voxels or mislocalized requires .pth re-inference in Step 3A."
+        }
+      ]
+    },
+    {
+      "case_id": "ID_c9d6fdc6_ID_7f09be285d",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 89.54,
+      "seg_whole_ich_dice": 0.912773,
+      "saved_mask_subtypes": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "saved_mask_voxel_counts": {
+        "SDH": 1142,
+        "SAH": 1408,
+        "IPH": 49942,
+        "IVH": 20635
+      },
+      "consistency_status": "subtype_mismatch",
+      "consistency_details": {
+        "cls_only_subtypes": [
+          "EDH"
+        ],
+        "seg_only_subtypes": [],
+        "shared_subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [
+        {
+          "source": "saved_nifti_mask",
+          "zip_member": "sample_test_masks/ID_c9d6fdc6_ID_7f09be285d_mask_subtype.nii.gz",
+          "seg_voxel_counts": {
+            "SDH": 1142,
+            "SAH": 1408,
+            "IPH": 49942,
+            "IVH": 20635
+          },
+          "cls_only_subtypes": [
+            "EDH"
+          ],
+          "seg_only_subtypes": [],
+          "shared_subtypes": [
+            "SDH",
+            "SAH",
+            "IPH",
+            "IVH"
+          ]
+        }
+      ],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_d039497d_ID_da6cc2290f",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH"
+      ],
+      "seg_pred_vol_ml": 1.034,
+      "seg_whole_ich_dice": 0.470543,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_d2deede6_ID_799247e354",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 1.136,
+      "seg_whole_ich_dice": 0.775895,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_e1d9fe9d_ID_f73aea5186",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH",
+        "SAH",
+        "IPH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 29.458,
+      "seg_whole_ich_dice": 0.646274,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH",
+          "SAH",
+          "IPH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_ea687366_ID_452c5f1f8c",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "EDH",
+        "SDH",
+        "SAH",
+        "IVH"
+      ],
+      "seg_pred_vol_ml": 49.779,
+      "seg_whole_ich_dice": 0.729382,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "EDH",
+          "SDH",
+          "SAH",
+          "IVH"
+        ]
+      },
+      "proven_subtype_mismatch": [
+        {
+          "source": "csv_positive_gt_dice_with_negative_cls",
+          "subtype": "IPH",
+          "cls_pred": false,
+          "seg_gt_dice": 0.642907,
+          "proof": "dice > 0 strictly implies |Pred_s| > 0"
+        }
+      ],
+      "suspected_gt_miss_disagreements": []
+    },
+    {
+      "case_id": "ID_f335b6db_ID_d180629430",
+      "cls_any_ich": true,
+      "cls_subtypes_pred": [
+        "SDH"
+      ],
+      "seg_pred_vol_ml": 35.848,
+      "seg_whole_ich_dice": 0.744333,
+      "saved_mask_subtypes": null,
+      "saved_mask_voxel_counts": null,
+      "consistency_status": "consistent",
+      "consistency_details": {
+        "cls_any_ich": true,
+        "seg_has_mask": true,
+        "subtypes": [
+          "SDH"
+        ]
+      },
+      "proven_subtype_mismatch": [],
+      "suspected_gt_miss_disagreements": []
+    }
+  ]
+}

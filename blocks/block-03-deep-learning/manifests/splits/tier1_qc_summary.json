@@ -1,0 +1,85 @@
+{
+  "total_tier1_train": 434,
+  "total_tier1_diseased": 184,
+  "total_tier1_normal": 250,
+  "total_nb_val": 80,
+  "bhsd_train_subtype_counts": {
+    "EDH": 16,
+    "SDH": 48,
+    "SAH": 75,
+    "IPH": 89,
+    "IVH": 74
+  },
+  "tier1_diseased_train_subtype_counts": {
+    "EDH": 19,
+    "SDH": 70,
+    "SAH": 91,
+    "IPH": 111,
+    "IVH": 94
+  },
+  "mbh_val48_qc": {
+    "count": 48,
+    "axcodes": {
+      "LAS": 48
+    },
+    "inplane_shapes": {
+      "512x512": 48
+    },
+    "non_512_cases": [],
+    "rater_vs_consensus_whole_dice_mean": {
+      "annot_1": 0.8863,
+      "annot_3": 0.8868,
+      "annot_5": 0.8502
+    },
+    "subtype_case_counts": {
+      "EDH": 3,
+      "SDH": 20,
+      "SAH": 14,
+      "IPH": 20,
+      "IVH": 18
+    }
+  },
+  "clean2_qc": {
+    "count": 2,
+    "axcodes": {
+      "LAS": 2
+    },
+    "subtype_case_counts": {
+      "EDH": 0,
+      "SDH": 2,
+      "SAH": 2,
+      "IPH": 2,
+      "IVH": 2
+    }
+  },
+  "nb_val80_qc": {
+    "count": 80,
+    "axcodes": {
+      "LAS": 80
+    },
+    "inplane_shapes": {
+      "512x512": 80
+    },
+    "non_512_cases": [],
+    "dz_mm_min_median_max": [
+      3.114,
+      5.0,
+      5.395
+    ]
+  },
+  "nb_train250_qc": {
+    "count": 250,
+    "axcodes": {
+      "LAS": 250
+    },
+    "inplane_shapes": {
+      "512x512": 250
+    },
+    "non_512_cases": [],
+    "dz_mm_min_median_max": [
+      3.488,
+      5.0,
+      6.352
+    ]
+  }
+}

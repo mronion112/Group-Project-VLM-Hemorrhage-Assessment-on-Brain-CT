@@ -1,0 +1,435 @@
+case_id,patient_id,source_dataset,is_normal,has_voxel_mask,EDH,SDH,SAH,IPH,IVH,rel_image_path,rel_mask_path
+ID_0237f3c9_ID_40015688b9,ID_0237f3c9,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_0237f3c9_ID_40015688b9.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_0237f3c9_ID_40015688b9.nii.gz
+ID_02b882cc_ID_a4892e60ae,ID_02b882cc,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_02b882cc_ID_a4892e60ae.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_02b882cc_ID_a4892e60ae.nii.gz
+ID_02f779fb_ID_c4d7f33559,ID_02f779fb,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_02f779fb_ID_c4d7f33559.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_02f779fb_ID_c4d7f33559.nii.gz
+ID_041e6601_ID_1fa1d20bba,ID_041e6601,bhsd_train,0,1,1,1,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_041e6601_ID_1fa1d20bba.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_041e6601_ID_1fa1d20bba.nii.gz
+ID_09b33fc4_ID_bcd322d4ed,ID_09b33fc4,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_09b33fc4_ID_bcd322d4ed.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_09b33fc4_ID_bcd322d4ed.nii.gz
+ID_0b10cbee_ID_f91d6a7cd2,ID_0b10cbee,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_0b10cbee_ID_f91d6a7cd2.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_0b10cbee_ID_f91d6a7cd2.nii.gz
+ID_10beb45f_ID_7184e80f09,ID_10beb45f,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_10beb45f_ID_7184e80f09.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_10beb45f_ID_7184e80f09.nii.gz
+ID_14058625_ID_527c581583,ID_14058625,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_14058625_ID_527c581583.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_14058625_ID_527c581583.nii.gz
+ID_1653b22b_ID_c35cd0de73,ID_1653b22b,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_1653b22b_ID_c35cd0de73.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_1653b22b_ID_c35cd0de73.nii.gz
+ID_16ed917a_ID_145f184354,ID_16ed917a,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_16ed917a_ID_145f184354.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_16ed917a_ID_145f184354.nii.gz
+ID_181aab15_ID_062634d043,ID_181aab15,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_181aab15_ID_062634d043.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_181aab15_ID_062634d043.nii.gz
+ID_18747540_ID_1eb1de9633,ID_18747540,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_18747540_ID_1eb1de9633.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_18747540_ID_1eb1de9633.nii.gz
+ID_196704db_ID_4eb6296376,ID_196704db,bhsd_train,0,1,0,0,0,0,1,.data_raw/raw_bhsd/label_192/images/ID_196704db_ID_4eb6296376.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_196704db_ID_4eb6296376.nii.gz
+ID_199b0a56_ID_09e623e993,ID_199b0a56,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_199b0a56_ID_09e623e993.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_199b0a56_ID_09e623e993.nii.gz
+ID_19d26713_ID_9f54cdc920,ID_19d26713,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_19d26713_ID_9f54cdc920.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_19d26713_ID_9f54cdc920.nii.gz
+ID_1cbe2853_ID_37afefdc7c,ID_1cbe2853,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_1cbe2853_ID_37afefdc7c.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_1cbe2853_ID_37afefdc7c.nii.gz
+ID_2334b45f_ID_9f31e831ac,ID_2334b45f,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_2334b45f_ID_9f31e831ac.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_2334b45f_ID_9f31e831ac.nii.gz
+ID_253e809f_ID_095d8c391f,ID_253e809f,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_253e809f_ID_095d8c391f.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_253e809f_ID_095d8c391f.nii.gz
+ID_268b38fe_ID_d747ae3ffb,ID_268b38fe,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_268b38fe_ID_d747ae3ffb.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_268b38fe_ID_d747ae3ffb.nii.gz
+ID_2872834a_ID_542e9d00da,ID_2872834a,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_2872834a_ID_542e9d00da.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_2872834a_ID_542e9d00da.nii.gz
+ID_2949cdc6_ID_dcb864c93f,ID_2949cdc6,bhsd_train,0,1,1,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_2949cdc6_ID_dcb864c93f.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_2949cdc6_ID_dcb864c93f.nii.gz
+ID_2a42d0a0_ID_5fdc3fb915,ID_2a42d0a0,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_2a42d0a0_ID_5fdc3fb915.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_2a42d0a0_ID_5fdc3fb915.nii.gz
+ID_2db7ee14_ID_2591d00dfc,ID_2db7ee14,bhsd_train,0,1,1,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_2db7ee14_ID_2591d00dfc.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_2db7ee14_ID_2591d00dfc.nii.gz
+ID_2db7ee14_ID_f27e38fdfd,ID_2db7ee14,bhsd_train,0,1,1,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_2db7ee14_ID_f27e38fdfd.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_2db7ee14_ID_f27e38fdfd.nii.gz
+ID_3343ddf2_ID_fddff2e9c1,ID_3343ddf2,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_3343ddf2_ID_fddff2e9c1.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_3343ddf2_ID_fddff2e9c1.nii.gz
+ID_338738e7_ID_0808281b2a,ID_338738e7,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_338738e7_ID_0808281b2a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_338738e7_ID_0808281b2a.nii.gz
+ID_346de481_ID_2e8fea0d9a,ID_346de481,bhsd_train,0,1,1,1,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_346de481_ID_2e8fea0d9a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_346de481_ID_2e8fea0d9a.nii.gz
+ID_39702b69_ID_167ab8c629,ID_39702b69,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_39702b69_ID_167ab8c629.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_39702b69_ID_167ab8c629.nii.gz
+ID_39bdd84b_ID_a318f304e4,ID_39bdd84b,bhsd_train,0,1,0,0,0,0,1,.data_raw/raw_bhsd/label_192/images/ID_39bdd84b_ID_a318f304e4.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_39bdd84b_ID_a318f304e4.nii.gz
+ID_39e94772_ID_f1a5ef6a24,ID_39e94772,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_39e94772_ID_f1a5ef6a24.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_39e94772_ID_f1a5ef6a24.nii.gz
+ID_3bda60be_ID_067209cc9a,ID_3bda60be,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_3bda60be_ID_067209cc9a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_3bda60be_ID_067209cc9a.nii.gz
+ID_3dab46e7_ID_e837f87e46,ID_3dab46e7,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_3dab46e7_ID_e837f87e46.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_3dab46e7_ID_e837f87e46.nii.gz
+ID_3e481fc5_ID_750530c215,ID_3e481fc5,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_3e481fc5_ID_750530c215.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_3e481fc5_ID_750530c215.nii.gz
+ID_41a55df8_ID_ca0abe844a,ID_41a55df8,bhsd_train,0,1,0,1,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_41a55df8_ID_ca0abe844a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_41a55df8_ID_ca0abe844a.nii.gz
+ID_46cd34ad_ID_3003623499,ID_46cd34ad,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_46cd34ad_ID_3003623499.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_46cd34ad_ID_3003623499.nii.gz
+ID_47aa2b3a_ID_95a9953aba,ID_47aa2b3a,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_47aa2b3a_ID_95a9953aba.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_47aa2b3a_ID_95a9953aba.nii.gz
+ID_495ac92a_ID_4daa7b9cc7,ID_495ac92a,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_495ac92a_ID_4daa7b9cc7.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_495ac92a_ID_4daa7b9cc7.nii.gz
+ID_4a16396b_ID_1f3e0c2c5c,ID_4a16396b,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_4a16396b_ID_1f3e0c2c5c.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_4a16396b_ID_1f3e0c2c5c.nii.gz
+ID_4e227c9c_ID_d8607fa88e,ID_4e227c9c,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_4e227c9c_ID_d8607fa88e.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_4e227c9c_ID_d8607fa88e.nii.gz
+ID_4e25e744_ID_b0275c19cd,ID_4e25e744,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_4e25e744_ID_b0275c19cd.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_4e25e744_ID_b0275c19cd.nii.gz
+ID_4ec93c83_ID_b76a4106f8,ID_4ec93c83,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_4ec93c83_ID_b76a4106f8.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_4ec93c83_ID_b76a4106f8.nii.gz
+ID_50b54af0_ID_fbeeed4370,ID_50b54af0,bhsd_train,0,1,0,0,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_50b54af0_ID_fbeeed4370.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_50b54af0_ID_fbeeed4370.nii.gz
+ID_5117f9bf_ID_14d96feecf,ID_5117f9bf,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_5117f9bf_ID_14d96feecf.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_5117f9bf_ID_14d96feecf.nii.gz
+ID_552aabb9_ID_152fdcf86e,ID_552aabb9,bhsd_train,0,1,0,1,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_552aabb9_ID_152fdcf86e.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_552aabb9_ID_152fdcf86e.nii.gz
+ID_56983eda_ID_a1eb0918d6,ID_56983eda,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_56983eda_ID_a1eb0918d6.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_56983eda_ID_a1eb0918d6.nii.gz
+ID_56faaf6f_ID_dd8f688dff,ID_56faaf6f,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_56faaf6f_ID_dd8f688dff.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_56faaf6f_ID_dd8f688dff.nii.gz
+ID_58d2ebfa_ID_76487f508f,ID_58d2ebfa,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_58d2ebfa_ID_76487f508f.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_58d2ebfa_ID_76487f508f.nii.gz
+ID_5910d129_ID_094eb98167,ID_5910d129,bhsd_train,0,1,1,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_5910d129_ID_094eb98167.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_5910d129_ID_094eb98167.nii.gz
+ID_596dfbc1_ID_fe7dab2602,ID_596dfbc1,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_596dfbc1_ID_fe7dab2602.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_596dfbc1_ID_fe7dab2602.nii.gz
+ID_5adb32dc_ID_35dd6d3d56,ID_5adb32dc,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_5adb32dc_ID_35dd6d3d56.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_5adb32dc_ID_35dd6d3d56.nii.gz
+ID_5ca2154a_ID_d4984e0dcc,ID_5ca2154a,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_5ca2154a_ID_d4984e0dcc.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_5ca2154a_ID_d4984e0dcc.nii.gz
+ID_5e405f44_ID_7a773f615f,ID_5e405f44,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_5e405f44_ID_7a773f615f.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_5e405f44_ID_7a773f615f.nii.gz
+ID_66a9a60e_ID_3a4f389a07,ID_66a9a60e,bhsd_train,0,1,0,0,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_66a9a60e_ID_3a4f389a07.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_66a9a60e_ID_3a4f389a07.nii.gz
+ID_693f2d48_ID_06a88c0e8b,ID_693f2d48,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_693f2d48_ID_06a88c0e8b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_693f2d48_ID_06a88c0e8b.nii.gz
+ID_69b19057_ID_44d0da38f2,ID_69b19057,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_69b19057_ID_44d0da38f2.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_69b19057_ID_44d0da38f2.nii.gz
+ID_6bb6dd02_ID_dd6370b417,ID_6bb6dd02,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_6bb6dd02_ID_dd6370b417.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_6bb6dd02_ID_dd6370b417.nii.gz
+ID_727c946e_ID_e1fd84171a,ID_727c946e,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_727c946e_ID_e1fd84171a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_727c946e_ID_e1fd84171a.nii.gz
+ID_73cae446_ID_852cb06998,ID_73cae446,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_73cae446_ID_852cb06998.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_73cae446_ID_852cb06998.nii.gz
+ID_751df220_ID_4c26128a8d,ID_751df220,bhsd_train,0,1,0,1,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_751df220_ID_4c26128a8d.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_751df220_ID_4c26128a8d.nii.gz
+ID_75448f16_ID_780b14c9d7,ID_75448f16,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_75448f16_ID_780b14c9d7.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_75448f16_ID_780b14c9d7.nii.gz
+ID_77cd921b_ID_e0d0a5f299,ID_77cd921b,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_77cd921b_ID_e0d0a5f299.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_77cd921b_ID_e0d0a5f299.nii.gz
+ID_7860208e_ID_f68c193b69,ID_7860208e,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_7860208e_ID_f68c193b69.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_7860208e_ID_f68c193b69.nii.gz
+ID_790acb3f_ID_c294f81468,ID_790acb3f,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_790acb3f_ID_c294f81468.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_790acb3f_ID_c294f81468.nii.gz
+ID_7d5594ff_ID_cb535d3e8b,ID_7d5594ff,bhsd_train,0,1,0,0,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_7d5594ff_ID_cb535d3e8b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_7d5594ff_ID_cb535d3e8b.nii.gz
+ID_7db5845a_ID_0c7cd6982b,ID_7db5845a,bhsd_train,0,1,0,1,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_7db5845a_ID_0c7cd6982b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_7db5845a_ID_0c7cd6982b.nii.gz
+ID_7e8279ce_ID_75522ba124,ID_7e8279ce,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_7e8279ce_ID_75522ba124.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_7e8279ce_ID_75522ba124.nii.gz
+ID_7f065b1e_ID_4c02f6eaaf,ID_7f065b1e,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_7f065b1e_ID_4c02f6eaaf.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_7f065b1e_ID_4c02f6eaaf.nii.gz
+ID_80b8d734_ID_f599f2d14b,ID_80b8d734,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_80b8d734_ID_f599f2d14b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_80b8d734_ID_f599f2d14b.nii.gz
+ID_811a274b_ID_fa1c9402fb,ID_811a274b,bhsd_train,0,1,0,1,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_811a274b_ID_fa1c9402fb.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_811a274b_ID_fa1c9402fb.nii.gz
+ID_82cfc6a8_ID_da93401499,ID_82cfc6a8,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_82cfc6a8_ID_da93401499.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_82cfc6a8_ID_da93401499.nii.gz
+ID_87385103_ID_684afaed55,ID_87385103,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_87385103_ID_684afaed55.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_87385103_ID_684afaed55.nii.gz
+ID_87e60d98_ID_0c2d2758ae,ID_87e60d98,bhsd_train,0,1,1,0,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_87e60d98_ID_0c2d2758ae.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_87e60d98_ID_0c2d2758ae.nii.gz
+ID_88dbe13f_ID_01c5078fbf,ID_88dbe13f,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_88dbe13f_ID_01c5078fbf.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_88dbe13f_ID_01c5078fbf.nii.gz
+ID_8d326f80_ID_87b6843dde,ID_8d326f80,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_8d326f80_ID_87b6843dde.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_8d326f80_ID_87b6843dde.nii.gz
+ID_8d914da6_ID_b4eb9c8234,ID_8d914da6,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_8d914da6_ID_b4eb9c8234.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_8d914da6_ID_b4eb9c8234.nii.gz
+ID_90233c1a_ID_51c49c9abf,ID_90233c1a,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_90233c1a_ID_51c49c9abf.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_90233c1a_ID_51c49c9abf.nii.gz
+ID_92ef7cc4_ID_b0c4006e93,ID_92ef7cc4,bhsd_train,0,1,1,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_92ef7cc4_ID_b0c4006e93.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_92ef7cc4_ID_b0c4006e93.nii.gz
+ID_94271e7f_ID_50fb725eb8,ID_94271e7f,bhsd_train,0,1,0,1,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_94271e7f_ID_50fb725eb8.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_94271e7f_ID_50fb725eb8.nii.gz
+ID_95c4a59c_ID_47aa7ea02b,ID_95c4a59c,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_95c4a59c_ID_47aa7ea02b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_95c4a59c_ID_47aa7ea02b.nii.gz
+ID_9631ec18_ID_c205d02b10,ID_9631ec18,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_9631ec18_ID_c205d02b10.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_9631ec18_ID_c205d02b10.nii.gz
+ID_96967deb_ID_5d782e9379,ID_96967deb,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_96967deb_ID_5d782e9379.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_96967deb_ID_5d782e9379.nii.gz
+ID_96cd5341_ID_41b80bd3ec,ID_96cd5341,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_96cd5341_ID_41b80bd3ec.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_96cd5341_ID_41b80bd3ec.nii.gz
+ID_977da27d_ID_7ca7e2a2e4,ID_977da27d,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_977da27d_ID_7ca7e2a2e4.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_977da27d_ID_7ca7e2a2e4.nii.gz
+ID_981d95a4_ID_ec08553ddc,ID_981d95a4,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_981d95a4_ID_ec08553ddc.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_981d95a4_ID_ec08553ddc.nii.gz
+ID_98fcfe52_ID_a8bbf4336d,ID_98fcfe52,bhsd_train,0,1,0,0,0,0,1,.data_raw/raw_bhsd/label_192/images/ID_98fcfe52_ID_a8bbf4336d.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_98fcfe52_ID_a8bbf4336d.nii.gz
+ID_9a8ad2df_ID_0ec627c99a,ID_9a8ad2df,bhsd_train,0,1,0,1,0,0,1,.data_raw/raw_bhsd/label_192/images/ID_9a8ad2df_ID_0ec627c99a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_9a8ad2df_ID_0ec627c99a.nii.gz
+ID_9cc1c1a0_ID_8fb44d82d0,ID_9cc1c1a0,bhsd_train,0,1,0,0,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_9cc1c1a0_ID_8fb44d82d0.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_9cc1c1a0_ID_8fb44d82d0.nii.gz
+ID_9dce269b_ID_4191982e02,ID_9dce269b,bhsd_train,0,1,0,1,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_9dce269b_ID_4191982e02.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_9dce269b_ID_4191982e02.nii.gz
+ID_9e0eaeeb_ID_be5b5b11eb,ID_9e0eaeeb,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_9e0eaeeb_ID_be5b5b11eb.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_9e0eaeeb_ID_be5b5b11eb.nii.gz
+ID_9ed18606_ID_8cfe740d83,ID_9ed18606,bhsd_train,0,1,0,1,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_9ed18606_ID_8cfe740d83.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_9ed18606_ID_8cfe740d83.nii.gz
+ID_a1703be5_ID_d0e02f0443,ID_a1703be5,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_a1703be5_ID_d0e02f0443.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_a1703be5_ID_d0e02f0443.nii.gz
+ID_a429fd9a_ID_2eabc43f3d,ID_a429fd9a,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_a429fd9a_ID_2eabc43f3d.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_a429fd9a_ID_2eabc43f3d.nii.gz
+ID_a768755c_ID_3541b002ac,ID_a768755c,bhsd_train,0,1,0,1,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_a768755c_ID_3541b002ac.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_a768755c_ID_3541b002ac.nii.gz
+ID_a84354a5_ID_6699da85bb,ID_a84354a5,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_a84354a5_ID_6699da85bb.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_a84354a5_ID_6699da85bb.nii.gz
+ID_a9b3fedc_ID_3850bef0a3,ID_a9b3fedc,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_a9b3fedc_ID_3850bef0a3.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_a9b3fedc_ID_3850bef0a3.nii.gz
+ID_aaf2973d_ID_4002bc3ced,ID_aaf2973d,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_aaf2973d_ID_4002bc3ced.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_aaf2973d_ID_4002bc3ced.nii.gz
+ID_ab1ba874_ID_0c1c9bf0ae,ID_ab1ba874,bhsd_train,0,1,1,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_ab1ba874_ID_0c1c9bf0ae.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_ab1ba874_ID_0c1c9bf0ae.nii.gz
+ID_ad252872_ID_74f728bfad,ID_ad252872,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_ad252872_ID_74f728bfad.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_ad252872_ID_74f728bfad.nii.gz
+ID_af8ac3ec_ID_81a154bf08,ID_af8ac3ec,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_af8ac3ec_ID_81a154bf08.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_af8ac3ec_ID_81a154bf08.nii.gz
+ID_b367130b_ID_debc60a9ba,ID_b367130b,bhsd_train,0,1,0,0,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_b367130b_ID_debc60a9ba.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_b367130b_ID_debc60a9ba.nii.gz
+ID_b92014da_ID_a9310805a0,ID_b92014da,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_b92014da_ID_a9310805a0.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_b92014da_ID_a9310805a0.nii.gz
+ID_c08a7b51_ID_b98f437f69,ID_c08a7b51,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_c08a7b51_ID_b98f437f69.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_c08a7b51_ID_b98f437f69.nii.gz
+ID_c1e1c4ef_ID_521bc36497,ID_c1e1c4ef,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_c1e1c4ef_ID_521bc36497.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_c1e1c4ef_ID_521bc36497.nii.gz
+ID_c3769f3a_ID_32fc557515,ID_c3769f3a,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_c3769f3a_ID_32fc557515.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_c3769f3a_ID_32fc557515.nii.gz
+ID_ca7bbeab_ID_228e9cbe5c,ID_ca7bbeab,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_ca7bbeab_ID_228e9cbe5c.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_ca7bbeab_ID_228e9cbe5c.nii.gz
+ID_cb4c887c_ID_ec2a4643f3,ID_cb4c887c,bhsd_train,0,1,0,1,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_cb4c887c_ID_ec2a4643f3.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_cb4c887c_ID_ec2a4643f3.nii.gz
+ID_ccbe16e6_ID_706deb5ba2,ID_ccbe16e6,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_ccbe16e6_ID_706deb5ba2.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_ccbe16e6_ID_706deb5ba2.nii.gz
+ID_cdaa21cb_ID_a5f7ae30f1,ID_cdaa21cb,bhsd_train,0,1,0,0,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_cdaa21cb_ID_a5f7ae30f1.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_cdaa21cb_ID_a5f7ae30f1.nii.gz
+ID_cf8f428f_ID_61ec5a3e22,ID_cf8f428f,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_cf8f428f_ID_61ec5a3e22.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_cf8f428f_ID_61ec5a3e22.nii.gz
+ID_d29d246b_ID_6121b401e7,ID_d29d246b,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_d29d246b_ID_6121b401e7.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_d29d246b_ID_6121b401e7.nii.gz
+ID_d3d99dce_ID_cd10b6aba1,ID_d3d99dce,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_d3d99dce_ID_cd10b6aba1.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_d3d99dce_ID_cd10b6aba1.nii.gz
+ID_d79fa3ff_ID_90d02c54ba,ID_d79fa3ff,bhsd_train,0,1,0,1,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_d79fa3ff_ID_90d02c54ba.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_d79fa3ff_ID_90d02c54ba.nii.gz
+ID_d8e67d7d_ID_c182bd8176,ID_d8e67d7d,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_d8e67d7d_ID_c182bd8176.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_d8e67d7d_ID_c182bd8176.nii.gz
+ID_d9675573_ID_02237f7694,ID_d9675573,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_d9675573_ID_02237f7694.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_d9675573_ID_02237f7694.nii.gz
+ID_daf22e49_ID_bf76e84f8d,ID_daf22e49,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_daf22e49_ID_bf76e84f8d.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_daf22e49_ID_bf76e84f8d.nii.gz
+ID_dd3d7720_ID_6a88b9c0eb,ID_dd3d7720,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_dd3d7720_ID_6a88b9c0eb.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_dd3d7720_ID_6a88b9c0eb.nii.gz
+ID_df3f0a7d_ID_fbcdf807a8,ID_df3f0a7d,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_df3f0a7d_ID_fbcdf807a8.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_df3f0a7d_ID_fbcdf807a8.nii.gz
+ID_e05b3047_ID_3d78428b2d,ID_e05b3047,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_e05b3047_ID_3d78428b2d.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e05b3047_ID_3d78428b2d.nii.gz
+ID_e2e2e522_ID_7b7b5543dc,ID_e2e2e522,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_e2e2e522_ID_7b7b5543dc.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e2e2e522_ID_7b7b5543dc.nii.gz
+ID_e393f193_ID_c81bf5f45d,ID_e393f193,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_e393f193_ID_c81bf5f45d.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e393f193_ID_c81bf5f45d.nii.gz
+ID_e3db11e0_ID_1863688c5b,ID_e3db11e0,bhsd_train,0,1,0,0,0,1,1,.data_raw/raw_bhsd/label_192/images/ID_e3db11e0_ID_1863688c5b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e3db11e0_ID_1863688c5b.nii.gz
+ID_e566ef9b_ID_439ce9720b,ID_e566ef9b,bhsd_train,0,1,0,1,0,0,0,.data_raw/raw_bhsd/label_192/images/ID_e566ef9b_ID_439ce9720b.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e566ef9b_ID_439ce9720b.nii.gz
+ID_e714812a_ID_11a3b1afdc,ID_e714812a,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_e714812a_ID_11a3b1afdc.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e714812a_ID_11a3b1afdc.nii.gz
+ID_e8691c40_ID_4e6812b21a,ID_e8691c40,bhsd_train,0,1,0,0,0,1,0,.data_raw/raw_bhsd/label_192/images/ID_e8691c40_ID_4e6812b21a.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_e8691c40_ID_4e6812b21a.nii.gz
+ID_eac5718d_ID_5a2b7690df,ID_eac5718d,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_eac5718d_ID_5a2b7690df.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_eac5718d_ID_5a2b7690df.nii.gz
+ID_eb093f57_ID_0e2b33b4c9,ID_eb093f57,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_eb093f57_ID_0e2b33b4c9.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_eb093f57_ID_0e2b33b4c9.nii.gz
+ID_eb39f236_ID_d7edccdb08,ID_eb39f236,bhsd_train,0,1,0,0,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_eb39f236_ID_d7edccdb08.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_eb39f236_ID_d7edccdb08.nii.gz
+ID_ec8a7bf0_ID_c853ba89ce,ID_ec8a7bf0,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_ec8a7bf0_ID_c853ba89ce.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_ec8a7bf0_ID_c853ba89ce.nii.gz
+ID_ed6dfff7_ID_f54a5fd2c8,ID_ed6dfff7,bhsd_train,0,1,0,0,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_ed6dfff7_ID_f54a5fd2c8.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_ed6dfff7_ID_f54a5fd2c8.nii.gz
+ID_f1a342da_ID_13d6f969d2,ID_f1a342da,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_f1a342da_ID_13d6f969d2.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_f1a342da_ID_13d6f969d2.nii.gz
+ID_f4795940_ID_6317a06429,ID_f4795940,bhsd_train,0,1,0,1,1,1,1,.data_raw/raw_bhsd/label_192/images/ID_f4795940_ID_6317a06429.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_f4795940_ID_6317a06429.nii.gz
+ID_faa3c13d_ID_c31106b8dc,ID_faa3c13d,bhsd_train,0,1,0,1,1,1,0,.data_raw/raw_bhsd/label_192/images/ID_faa3c13d_ID_c31106b8dc.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_faa3c13d_ID_c31106b8dc.nii.gz
+ID_fb6d0135_ID_497840f16e,ID_fb6d0135,bhsd_train,0,1,0,1,1,0,1,.data_raw/raw_bhsd/label_192/images/ID_fb6d0135_ID_497840f16e.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_fb6d0135_ID_497840f16e.nii.gz
+ID_fcbe7eda_ID_5726e1c630,ID_fcbe7eda,bhsd_train,0,1,0,0,1,0,0,.data_raw/raw_bhsd/label_192/images/ID_fcbe7eda_ID_5726e1c630.nii.gz,.data_raw/raw_bhsd/label_192/ground truths/ID_fcbe7eda_ID_5726e1c630.nii.gz
+ID_0219ef88_ID_e5c1a31210,ID_0219ef88,mbh_val48,0,1,0,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_0219ef88_ID_e5c1a31210/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0219ef88_ID_e5c1a31210/mask.nii.gz
+ID_066b1fc2_ID_f937d7bff0,ID_066b1fc2,mbh_val48,0,1,0,0,0,0,1,.data_raw/tier1_las/mbh_val48/ID_066b1fc2_ID_f937d7bff0/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_066b1fc2_ID_f937d7bff0/mask.nii.gz
+ID_095c522a_ID_19cfefdccb,ID_095c522a,mbh_val48,0,1,0,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_095c522a_ID_19cfefdccb/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_095c522a_ID_19cfefdccb/mask.nii.gz
+ID_0a040036_ID_44cc017f8a,ID_0a040036,mbh_val48,0,1,0,1,0,1,0,.data_raw/tier1_las/mbh_val48/ID_0a040036_ID_44cc017f8a/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0a040036_ID_44cc017f8a/mask.nii.gz
+ID_0a0e8fbe_ID_7f6c5ed050,ID_0a0e8fbe,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_0a0e8fbe_ID_7f6c5ed050/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0a0e8fbe_ID_7f6c5ed050/mask.nii.gz
+ID_0bee00a2_ID_0b9e78b135,ID_0bee00a2,mbh_val48,0,1,0,1,1,1,1,.data_raw/tier1_las/mbh_val48/ID_0bee00a2_ID_0b9e78b135/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0bee00a2_ID_0b9e78b135/mask.nii.gz
+ID_0c45b337_ID_8fd676c7ac,ID_0c45b337,mbh_val48,0,1,1,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_0c45b337_ID_8fd676c7ac/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0c45b337_ID_8fd676c7ac/mask.nii.gz
+ID_0cdd2365_ID_bcc6fbef0d,ID_0cdd2365,mbh_val48,0,1,0,0,0,1,0,.data_raw/tier1_las/mbh_val48/ID_0cdd2365_ID_bcc6fbef0d/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0cdd2365_ID_bcc6fbef0d/mask.nii.gz
+ID_0d0f361b_ID_17542973dc,ID_0d0f361b,mbh_val48,0,1,0,1,1,1,1,.data_raw/tier1_las/mbh_val48/ID_0d0f361b_ID_17542973dc/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0d0f361b_ID_17542973dc/mask.nii.gz
+ID_0df4e645_ID_d14c8c9b99,ID_0df4e645,mbh_val48,0,1,0,0,1,0,1,.data_raw/tier1_las/mbh_val48/ID_0df4e645_ID_d14c8c9b99/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0df4e645_ID_d14c8c9b99/mask.nii.gz
+ID_0e8ba35b_ID_d60ed297ea,ID_0e8ba35b,mbh_val48,0,1,0,0,0,1,1,.data_raw/tier1_las/mbh_val48/ID_0e8ba35b_ID_d60ed297ea/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0e8ba35b_ID_d60ed297ea/mask.nii.gz
+ID_0f320c56_ID_27f2bce652,ID_0f320c56,mbh_val48,0,1,0,1,1,1,0,.data_raw/tier1_las/mbh_val48/ID_0f320c56_ID_27f2bce652/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0f320c56_ID_27f2bce652/mask.nii.gz
+ID_0faab8a8_ID_df9d49e5e6,ID_0faab8a8,mbh_val48,0,1,0,1,1,1,1,.data_raw/tier1_las/mbh_val48/ID_0faab8a8_ID_df9d49e5e6/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0faab8a8_ID_df9d49e5e6/mask.nii.gz
+ID_0fb0d3d2_ID_6270e85cb5,ID_0fb0d3d2,mbh_val48,0,1,0,0,0,0,1,.data_raw/tier1_las/mbh_val48/ID_0fb0d3d2_ID_6270e85cb5/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0fb0d3d2_ID_6270e85cb5/mask.nii.gz
+ID_0ff437c4_ID_0c9a06814c,ID_0ff437c4,mbh_val48,0,1,0,0,0,1,0,.data_raw/tier1_las/mbh_val48/ID_0ff437c4_ID_0c9a06814c/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_0ff437c4_ID_0c9a06814c/mask.nii.gz
+ID_1aff4c26_ID_94bbe7f6cc,ID_1aff4c26,mbh_val48,0,1,0,0,1,1,1,.data_raw/tier1_las/mbh_val48/ID_1aff4c26_ID_94bbe7f6cc/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1aff4c26_ID_94bbe7f6cc/mask.nii.gz
+ID_1b5a3933_ID_856868cbfd,ID_1b5a3933,mbh_val48,0,1,0,0,0,1,1,.data_raw/tier1_las/mbh_val48/ID_1b5a3933_ID_856868cbfd/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1b5a3933_ID_856868cbfd/mask.nii.gz
+ID_1b5cfeda_ID_6e06ec9a1f,ID_1b5cfeda,mbh_val48,0,1,0,1,1,1,0,.data_raw/tier1_las/mbh_val48/ID_1b5cfeda_ID_6e06ec9a1f/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1b5cfeda_ID_6e06ec9a1f/mask.nii.gz
+ID_1bd90426_ID_44493c1d26,ID_1bd90426,mbh_val48,0,1,0,0,1,0,0,.data_raw/tier1_las/mbh_val48/ID_1bd90426_ID_44493c1d26/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1bd90426_ID_44493c1d26/mask.nii.gz
+ID_1c3da1cd_ID_cbb8a2936b,ID_1c3da1cd,mbh_val48,0,1,0,1,1,0,1,.data_raw/tier1_las/mbh_val48/ID_1c3da1cd_ID_cbb8a2936b/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1c3da1cd_ID_cbb8a2936b/mask.nii.gz
+ID_1dfa5b21_ID_02cd74218f,ID_1dfa5b21,mbh_val48,0,1,0,0,0,1,0,.data_raw/tier1_las/mbh_val48/ID_1dfa5b21_ID_02cd74218f/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1dfa5b21_ID_02cd74218f/mask.nii.gz
+ID_1ea1a5cd_ID_f7ffcd3292,ID_1ea1a5cd,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_1ea1a5cd_ID_f7ffcd3292/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1ea1a5cd_ID_f7ffcd3292/mask.nii.gz
+ID_1ea8a377_ID_38c12664cf,ID_1ea8a377,mbh_val48,0,1,0,1,1,0,0,.data_raw/tier1_las/mbh_val48/ID_1ea8a377_ID_38c12664cf/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1ea8a377_ID_38c12664cf/mask.nii.gz
+ID_1f2017cd_ID_bfab570858,ID_1f2017cd,mbh_val48,0,1,0,1,0,1,0,.data_raw/tier1_las/mbh_val48/ID_1f2017cd_ID_bfab570858/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1f2017cd_ID_bfab570858/mask.nii.gz
+ID_1fcb892c_ID_908ec8ac6e,ID_1fcb892c,mbh_val48,0,1,0,0,0,1,1,.data_raw/tier1_las/mbh_val48/ID_1fcb892c_ID_908ec8ac6e/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_1fcb892c_ID_908ec8ac6e/mask.nii.gz
+ID_26aa5747_ID_da121424ef,ID_26aa5747,mbh_val48,0,1,0,0,0,1,1,.data_raw/tier1_las/mbh_val48/ID_26aa5747_ID_da121424ef/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_26aa5747_ID_da121424ef/mask.nii.gz
+ID_28e80c22_ID_bf9876ebdd,ID_28e80c22,mbh_val48,0,1,0,1,0,1,0,.data_raw/tier1_las/mbh_val48/ID_28e80c22_ID_bf9876ebdd/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_28e80c22_ID_bf9876ebdd/mask.nii.gz
+ID_2a712323_ID_7ef0ade00a,ID_2a712323,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_2a712323_ID_7ef0ade00a/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_2a712323_ID_7ef0ade00a/mask.nii.gz
+ID_2b7cc24e_ID_6fea1c1fb3,ID_2b7cc24e,mbh_val48,0,1,1,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_2b7cc24e_ID_6fea1c1fb3/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_2b7cc24e_ID_6fea1c1fb3/mask.nii.gz
+ID_3aa50c55_ID_9bed05390d,ID_3aa50c55,mbh_val48,0,1,0,0,1,0,1,.data_raw/tier1_las/mbh_val48/ID_3aa50c55_ID_9bed05390d/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_3aa50c55_ID_9bed05390d/mask.nii.gz
+ID_3fa11bf9_ID_9a7a61f482,ID_3fa11bf9,mbh_val48,0,1,0,0,0,0,1,.data_raw/tier1_las/mbh_val48/ID_3fa11bf9_ID_9a7a61f482/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_3fa11bf9_ID_9a7a61f482/mask.nii.gz
+ID_3fd996e7_ID_3d4c47c7a4,ID_3fd996e7,mbh_val48,0,1,0,1,0,1,1,.data_raw/tier1_las/mbh_val48/ID_3fd996e7_ID_3d4c47c7a4/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_3fd996e7_ID_3d4c47c7a4/mask.nii.gz
+ID_4c27e050_ID_4148891184,ID_4c27e050,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_4c27e050_ID_4148891184/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_4c27e050_ID_4148891184/mask.nii.gz
+ID_4df69bae_ID_e5bd3504d8,ID_4df69bae,mbh_val48,0,1,0,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_4df69bae_ID_e5bd3504d8/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_4df69bae_ID_e5bd3504d8/mask.nii.gz
+ID_4e970d93_ID_2713bc273b,ID_4e970d93,mbh_val48,0,1,0,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_4e970d93_ID_2713bc273b/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_4e970d93_ID_2713bc273b/mask.nii.gz
+ID_5ae36db5_ID_17014b11f1,ID_5ae36db5,mbh_val48,0,1,0,0,0,1,0,.data_raw/tier1_las/mbh_val48/ID_5ae36db5_ID_17014b11f1/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_5ae36db5_ID_17014b11f1/mask.nii.gz
+ID_5e61b52f_ID_0f080d4194,ID_5e61b52f,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_5e61b52f_ID_0f080d4194/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_5e61b52f_ID_0f080d4194/mask.nii.gz
+ID_5fe1b289_ID_0f30dec3b3,ID_5fe1b289,mbh_val48,0,1,1,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_5fe1b289_ID_0f30dec3b3/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_5fe1b289_ID_0f30dec3b3/mask.nii.gz
+ID_6f5384b7_ID_1dae254908,ID_6f5384b7,mbh_val48,0,1,0,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_6f5384b7_ID_1dae254908/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_6f5384b7_ID_1dae254908/mask.nii.gz
+ID_75e616a8_ID_8ce0debeb1,ID_75e616a8,mbh_val48,0,1,0,1,0,0,0,.data_raw/tier1_las/mbh_val48/ID_75e616a8_ID_8ce0debeb1/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_75e616a8_ID_8ce0debeb1/mask.nii.gz
+ID_7742a473_ID_9f006ce4ef,ID_7742a473,mbh_val48,0,1,0,0,0,0,1,.data_raw/tier1_las/mbh_val48/ID_7742a473_ID_9f006ce4ef/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_7742a473_ID_9f006ce4ef/mask.nii.gz
+ID_7b1f4a51_ID_0b4e0df673,ID_7b1f4a51,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_7b1f4a51_ID_0b4e0df673/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_7b1f4a51_ID_0b4e0df673/mask.nii.gz
+ID_7eeb6638_ID_02d57cd50b,ID_7eeb6638,mbh_val48,0,1,0,0,0,1,0,.data_raw/tier1_las/mbh_val48/ID_7eeb6638_ID_02d57cd50b/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_7eeb6638_ID_02d57cd50b/mask.nii.gz
+ID_8bb2daac_ID_f1994421cc,ID_8bb2daac,mbh_val48,0,1,0,0,0,0,1,.data_raw/tier1_las/mbh_val48/ID_8bb2daac_ID_f1994421cc/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_8bb2daac_ID_f1994421cc/mask.nii.gz
+ID_90ae3af3_ID_8d77fcb5d2,ID_90ae3af3,mbh_val48,0,1,0,1,1,1,0,.data_raw/tier1_las/mbh_val48/ID_90ae3af3_ID_8d77fcb5d2/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_90ae3af3_ID_8d77fcb5d2/mask.nii.gz
+ID_93e3cc83_ID_c0e899cc25,ID_93e3cc83,mbh_val48,0,1,0,0,1,0,0,.data_raw/tier1_las/mbh_val48/ID_93e3cc83_ID_c0e899cc25/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_93e3cc83_ID_c0e899cc25/mask.nii.gz
+ID_96bb7e1d_ID_4b827bde69,ID_96bb7e1d,mbh_val48,0,1,0,1,1,0,1,.data_raw/tier1_las/mbh_val48/ID_96bb7e1d_ID_4b827bde69/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_96bb7e1d_ID_4b827bde69/mask.nii.gz
+ID_fd77bee7_ID_60083050a8,ID_fd77bee7,mbh_val48,0,1,0,0,0,0,0,.data_raw/tier1_las/mbh_val48/ID_fd77bee7_ID_60083050a8/image.nii.gz,.data_raw/tier1_las/mbh_val48/ID_fd77bee7_ID_60083050a8/mask.nii.gz
+ID_ed6be50a_ID_5c28e39de3,ID_ed6be50a,mbh_train_clean2,0,1,0,1,1,1,1,.data_raw/tier1_las/clean2/ID_ed6be50a_ID_5c28e39de3/image.nii.gz,.data_raw/tier1_las/clean2/ID_ed6be50a_ID_5c28e39de3/mask.nii.gz
+ID_f551e132_ID_25d41a6cfd,ID_f551e132,mbh_train_clean2,0,1,0,1,1,1,1,.data_raw/tier1_las/clean2/ID_f551e132_ID_25d41a6cfd/image.nii.gz,.data_raw/tier1_las/clean2/ID_f551e132_ID_25d41a6cfd/mask.nii.gz
+ID_00d96858_ID_866f5de809,ID_00d96858,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_00d96858_ID_866f5de809.nii.gz,
+ID_012fa4af_ID_c04324fe2f,ID_012fa4af,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_012fa4af_ID_c04324fe2f.nii.gz,
+ID_04b11efa_ID_2af7c50caa,ID_04b11efa,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_04b11efa_ID_2af7c50caa.nii.gz,
+ID_04e7e369_ID_2b510af334,ID_04e7e369,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_04e7e369_ID_2b510af334.nii.gz,
+ID_05ce4615_ID_04ffdfca54,ID_05ce4615,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_05ce4615_ID_04ffdfca54.nii.gz,
+ID_05ceb8b7_ID_daf491f545,ID_05ceb8b7,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_05ceb8b7_ID_daf491f545.nii.gz,
+ID_067ef904_ID_a968d47f6e,ID_067ef904,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_067ef904_ID_a968d47f6e.nii.gz,
+ID_071d53cb_ID_37e236dabd,ID_071d53cb,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_071d53cb_ID_37e236dabd.nii.gz,
+ID_0755aa24_ID_7bd3475a7f,ID_0755aa24,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0755aa24_ID_7bd3475a7f.nii.gz,
+ID_08039d3e_ID_bec9ead70a,ID_08039d3e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_08039d3e_ID_bec9ead70a.nii.gz,
+ID_08faadaf_ID_f99d28b84b,ID_08faadaf,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_08faadaf_ID_f99d28b84b.nii.gz,
+ID_0b6d61be_ID_3c0098d9ef,ID_0b6d61be,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0b6d61be_ID_3c0098d9ef.nii.gz,
+ID_0bc03355_ID_ff5515bbf7,ID_0bc03355,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0bc03355_ID_ff5515bbf7.nii.gz,
+ID_0bce43c4_ID_35bd908687,ID_0bce43c4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0bce43c4_ID_35bd908687.nii.gz,
+ID_0d97ff2c_ID_cda613973a,ID_0d97ff2c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0d97ff2c_ID_cda613973a.nii.gz,
+ID_0ead008d_ID_ecef2edb6b,ID_0ead008d,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0ead008d_ID_ecef2edb6b.nii.gz,
+ID_0eadcf3c_ID_160907d8c4,ID_0eadcf3c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0eadcf3c_ID_160907d8c4.nii.gz,
+ID_0eb6c16d_ID_0f54897783,ID_0eb6c16d,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0eb6c16d_ID_0f54897783.nii.gz,
+ID_0fc5c7dd_ID_42366fa8e7,ID_0fc5c7dd,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_0fc5c7dd_ID_42366fa8e7.nii.gz,
+ID_126c8a54_ID_1701cc0d2b,ID_126c8a54,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_126c8a54_ID_1701cc0d2b.nii.gz,
+ID_12a642b1_ID_5393febf10,ID_12a642b1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_12a642b1_ID_5393febf10.nii.gz,
+ID_14402092_ID_e193814d70,ID_14402092,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_14402092_ID_e193814d70.nii.gz,
+ID_16029f4f_ID_59ccd83a97,ID_16029f4f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_16029f4f_ID_59ccd83a97.nii.gz,
+ID_1641eca5_ID_cc08ea712f,ID_1641eca5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_1641eca5_ID_cc08ea712f.nii.gz,
+ID_175f88fe_ID_ea9d811bdb,ID_175f88fe,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_175f88fe_ID_ea9d811bdb.nii.gz,
+ID_19684210_ID_c3d60df2ce,ID_19684210,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_19684210_ID_c3d60df2ce.nii.gz,
+ID_199d937d_ID_0ecdcfab6a,ID_199d937d,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_199d937d_ID_0ecdcfab6a.nii.gz,
+ID_1a7d3cc1_ID_702089d0cd,ID_1a7d3cc1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_1a7d3cc1_ID_702089d0cd.nii.gz,
+ID_1c1a4856_ID_6196b78242,ID_1c1a4856,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_1c1a4856_ID_6196b78242.nii.gz,
+ID_1c5c056e_ID_ca05c35dd2,ID_1c5c056e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_1c5c056e_ID_ca05c35dd2.nii.gz,
+ID_1fda961c_ID_841fdb546b,ID_1fda961c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_1fda961c_ID_841fdb546b.nii.gz,
+ID_203ed793_ID_83c5de3197,ID_203ed793,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_203ed793_ID_83c5de3197.nii.gz,
+ID_2089c089_ID_a89c28b233,ID_2089c089,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_2089c089_ID_a89c28b233.nii.gz,
+ID_21b955cb_ID_f7c5fc5f83,ID_21b955cb,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_21b955cb_ID_f7c5fc5f83.nii.gz,
+ID_23552de5_ID_d85ef326c5,ID_23552de5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_23552de5_ID_d85ef326c5.nii.gz,
+ID_24b38db7_ID_faf76e43b8,ID_24b38db7,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_24b38db7_ID_faf76e43b8.nii.gz,
+ID_253ff756_ID_47bbf9b2d5,ID_253ff756,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_253ff756_ID_47bbf9b2d5.nii.gz,
+ID_256d9683_ID_efd97c3c12,ID_256d9683,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_256d9683_ID_efd97c3c12.nii.gz,
+ID_2598ed5f_ID_2da4eb9033,ID_2598ed5f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_2598ed5f_ID_2da4eb9033.nii.gz,
+ID_25ac1eca_ID_f7313d95da,ID_25ac1eca,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_25ac1eca_ID_f7313d95da.nii.gz,
+ID_2639bab6_ID_5d626bac2c,ID_2639bab6,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_2639bab6_ID_5d626bac2c.nii.gz,
+ID_2839ab23_ID_70b733d610,ID_2839ab23,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_2839ab23_ID_70b733d610.nii.gz,
+ID_28cc5cf5_ID_02ab088a4a,ID_28cc5cf5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_28cc5cf5_ID_02ab088a4a.nii.gz,
+ID_29d04bb4_ID_da2a1d2e68,ID_29d04bb4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_29d04bb4_ID_da2a1d2e68.nii.gz,
+ID_2c6a0f21_ID_4aa90cee16,ID_2c6a0f21,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_2c6a0f21_ID_4aa90cee16.nii.gz,
+ID_2df3deb9_ID_2d3a4bebc3,ID_2df3deb9,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_2df3deb9_ID_2d3a4bebc3.nii.gz,
+ID_31825982_ID_78ee2c31d4,ID_31825982,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_31825982_ID_78ee2c31d4.nii.gz,
+ID_328b8c7c_ID_400f322beb,ID_328b8c7c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_328b8c7c_ID_400f322beb.nii.gz,
+ID_3428feb1_ID_cae1bd43eb,ID_3428feb1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_3428feb1_ID_cae1bd43eb.nii.gz,
+ID_34505f63_ID_38e58dbfd7,ID_34505f63,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_34505f63_ID_38e58dbfd7.nii.gz,
+ID_34a05815_ID_4c8c399a49,ID_34a05815,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_34a05815_ID_4c8c399a49.nii.gz,
+ID_34ac4fd9_ID_ede49c8622,ID_34ac4fd9,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_34ac4fd9_ID_ede49c8622.nii.gz,
+ID_3532df14_ID_76f7be6b5d,ID_3532df14,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_3532df14_ID_76f7be6b5d.nii.gz,
+ID_37769d99_ID_c2e9a4e347,ID_37769d99,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_37769d99_ID_c2e9a4e347.nii.gz,
+ID_379fc1bd_ID_22d023535c,ID_379fc1bd,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_379fc1bd_ID_22d023535c.nii.gz,
+ID_37a9613c_ID_9a6e22f8bf,ID_37a9613c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_37a9613c_ID_9a6e22f8bf.nii.gz,
+ID_39aaf6f9_ID_53ac7e2628,ID_39aaf6f9,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_39aaf6f9_ID_53ac7e2628.nii.gz,
+ID_3a4469bf_ID_d270f544bd,ID_3a4469bf,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_3a4469bf_ID_d270f544bd.nii.gz,
+ID_3b2d06c0_ID_91fdbeec5f,ID_3b2d06c0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_3b2d06c0_ID_91fdbeec5f.nii.gz,
+ID_3cf464d3_ID_79d6bb6b4b,ID_3cf464d3,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_3cf464d3_ID_79d6bb6b4b.nii.gz,
+ID_3db508bd_ID_edc91f3773,ID_3db508bd,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_3db508bd_ID_edc91f3773.nii.gz,
+ID_420de0ca_ID_429a9cfdbf,ID_420de0ca,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_420de0ca_ID_429a9cfdbf.nii.gz,
+ID_433a7d8c_ID_0a424704e4,ID_433a7d8c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_433a7d8c_ID_0a424704e4.nii.gz,
+ID_440f0c42_ID_2fb3f88352,ID_440f0c42,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_440f0c42_ID_2fb3f88352.nii.gz,
+ID_447a577b_ID_03d8d1adee,ID_447a577b,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_447a577b_ID_03d8d1adee.nii.gz,
+ID_449a42a9_ID_6d6e03b9d3,ID_449a42a9,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_449a42a9_ID_6d6e03b9d3.nii.gz,
+ID_44aa00c6_ID_0f211fb929,ID_44aa00c6,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_44aa00c6_ID_0f211fb929.nii.gz,
+ID_44c0c955_ID_8bdc49ff57,ID_44c0c955,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_44c0c955_ID_8bdc49ff57.nii.gz,
+ID_4519652e_ID_9d291c8ab5,ID_4519652e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4519652e_ID_9d291c8ab5.nii.gz,
+ID_45eb6bea_ID_4626ac82e6,ID_45eb6bea,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_45eb6bea_ID_4626ac82e6.nii.gz,
+ID_463c9ee4_ID_5804ec4683,ID_463c9ee4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_463c9ee4_ID_5804ec4683.nii.gz,
+ID_471bce69_ID_3c91639802,ID_471bce69,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_471bce69_ID_3c91639802.nii.gz,
+ID_474279b7_ID_5a18333653,ID_474279b7,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_474279b7_ID_5a18333653.nii.gz,
+ID_4777e9be_ID_57ef5103a9,ID_4777e9be,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4777e9be_ID_57ef5103a9.nii.gz,
+ID_4852af0b_ID_adca07e078,ID_4852af0b,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4852af0b_ID_adca07e078.nii.gz,
+ID_491bddc0_ID_496d9e5193,ID_491bddc0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_491bddc0_ID_496d9e5193.nii.gz,
+ID_49b72d08_ID_9ba3f6c9de,ID_49b72d08,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_49b72d08_ID_9ba3f6c9de.nii.gz,
+ID_4b658bba_ID_cbf0e27ff4,ID_4b658bba,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4b658bba_ID_cbf0e27ff4.nii.gz,
+ID_4bd01153_ID_6a95f03fb5,ID_4bd01153,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4bd01153_ID_6a95f03fb5.nii.gz,
+ID_4dd4779a_ID_1f762015f3,ID_4dd4779a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4dd4779a_ID_1f762015f3.nii.gz,
+ID_4dda4e1f_ID_a8ed419623,ID_4dda4e1f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4dda4e1f_ID_a8ed419623.nii.gz,
+ID_4dff7413_ID_07cf5b20ae,ID_4dff7413,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4dff7413_ID_07cf5b20ae.nii.gz,
+ID_4e61a745_ID_e3c8e625cf,ID_4e61a745,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4e61a745_ID_e3c8e625cf.nii.gz,
+ID_4f177f8a_ID_2b0db6b1f2,ID_4f177f8a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_4f177f8a_ID_2b0db6b1f2.nii.gz,
+ID_50d795aa_ID_4ffd28acbe,ID_50d795aa,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_50d795aa_ID_4ffd28acbe.nii.gz,
+ID_5110bd46_ID_0cc2cc6245,ID_5110bd46,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5110bd46_ID_0cc2cc6245.nii.gz,
+ID_5189fc3f_ID_29df1654e5,ID_5189fc3f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5189fc3f_ID_29df1654e5.nii.gz,
+ID_51998221_ID_bc69f48543,ID_51998221,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_51998221_ID_bc69f48543.nii.gz,
+ID_52b54119_ID_fadb047030,ID_52b54119,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_52b54119_ID_fadb047030.nii.gz,
+ID_52ebcea0_ID_75d22317ed,ID_52ebcea0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_52ebcea0_ID_75d22317ed.nii.gz,
+ID_5445f064_ID_7ffdf001b6,ID_5445f064,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5445f064_ID_7ffdf001b6.nii.gz,
+ID_55179c9f_ID_7d27f2f04a,ID_55179c9f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_55179c9f_ID_7d27f2f04a.nii.gz,
+ID_55318456_ID_ba65f28ce9,ID_55318456,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_55318456_ID_ba65f28ce9.nii.gz,
+ID_55513c6e_ID_4061e8d2f7,ID_55513c6e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_55513c6e_ID_4061e8d2f7.nii.gz,
+ID_563082d4_ID_3ea7b957e9,ID_563082d4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_563082d4_ID_3ea7b957e9.nii.gz,
+ID_56a1c514_ID_1cb63307f6,ID_56a1c514,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_56a1c514_ID_1cb63307f6.nii.gz,
+ID_579f7265_ID_b82545174d,ID_579f7265,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_579f7265_ID_b82545174d.nii.gz,
+ID_580b0d12_ID_602e929602,ID_580b0d12,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_580b0d12_ID_602e929602.nii.gz,
+ID_5893f5fa_ID_4763d55773,ID_5893f5fa,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5893f5fa_ID_4763d55773.nii.gz,
+ID_599b7c86_ID_f9a146f6b4,ID_599b7c86,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_599b7c86_ID_f9a146f6b4.nii.gz,
+ID_5a1ef7fe_ID_f8bbbfe48f,ID_5a1ef7fe,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5a1ef7fe_ID_f8bbbfe48f.nii.gz,
+ID_5d2e64af_ID_e07005afb0,ID_5d2e64af,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5d2e64af_ID_e07005afb0.nii.gz,
+ID_5dcaecd4_ID_f78dfaf150,ID_5dcaecd4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5dcaecd4_ID_f78dfaf150.nii.gz,
+ID_5e58b174_ID_771a7cc7e2,ID_5e58b174,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5e58b174_ID_771a7cc7e2.nii.gz,
+ID_5fa5470b_ID_2e12084b2e,ID_5fa5470b,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5fa5470b_ID_2e12084b2e.nii.gz,
+ID_5fb909db_ID_f7569f1b17,ID_5fb909db,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_5fb909db_ID_f7569f1b17.nii.gz,
+ID_61ddd730_ID_aa2d25967e,ID_61ddd730,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_61ddd730_ID_aa2d25967e.nii.gz,
+ID_61e02ac0_ID_d53a78afad,ID_61e02ac0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_61e02ac0_ID_d53a78afad.nii.gz,
+ID_62b6b6b5_ID_df5917cdd3,ID_62b6b6b5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_62b6b6b5_ID_df5917cdd3.nii.gz,
+ID_62e9839c_ID_deb302f60c,ID_62e9839c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_62e9839c_ID_deb302f60c.nii.gz,
+ID_6387a24a_ID_5e67ee05b4,ID_6387a24a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_6387a24a_ID_5e67ee05b4.nii.gz,
+ID_65ba7816_ID_a69adf904d,ID_65ba7816,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_65ba7816_ID_a69adf904d.nii.gz,
+ID_6778a329_ID_0d2b8cb763,ID_6778a329,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_6778a329_ID_0d2b8cb763.nii.gz,
+ID_682f37bc_ID_621e6d1806,ID_682f37bc,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_682f37bc_ID_621e6d1806.nii.gz,
+ID_68bfba03_ID_86a0f46da5,ID_68bfba03,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_68bfba03_ID_86a0f46da5.nii.gz,
+ID_68c1b273_ID_6530c711dd,ID_68c1b273,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_68c1b273_ID_6530c711dd.nii.gz,
+ID_6aa08103_ID_30102c4330,ID_6aa08103,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_6aa08103_ID_30102c4330.nii.gz,
+ID_6b149fcb_ID_dab5c3998a,ID_6b149fcb,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_6b149fcb_ID_dab5c3998a.nii.gz,
+ID_6d8b7494_ID_4ad1fd8947,ID_6d8b7494,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_6d8b7494_ID_4ad1fd8947.nii.gz,
+ID_6e825319_ID_f02fba1857,ID_6e825319,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_6e825319_ID_f02fba1857.nii.gz,
+ID_7030fbbe_ID_40c8b14d95,ID_7030fbbe,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7030fbbe_ID_40c8b14d95.nii.gz,
+ID_7252380a_ID_96f0356e8c,ID_7252380a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7252380a_ID_96f0356e8c.nii.gz,
+ID_73198f0e_ID_55a4498615,ID_73198f0e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_73198f0e_ID_55a4498615.nii.gz,
+ID_735d9827_ID_710f257958,ID_735d9827,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_735d9827_ID_710f257958.nii.gz,
+ID_739ffa8c_ID_eedc020bb6,ID_739ffa8c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_739ffa8c_ID_eedc020bb6.nii.gz,
+ID_7510d653_ID_9edf583739,ID_7510d653,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7510d653_ID_9edf583739.nii.gz,
+ID_75feb8ef_ID_7be611239b,ID_75feb8ef,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_75feb8ef_ID_7be611239b.nii.gz,
+ID_76b0e666_ID_fb17d3d16c,ID_76b0e666,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_76b0e666_ID_fb17d3d16c.nii.gz,
+ID_7beb75af_ID_5cc193688e,ID_7beb75af,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7beb75af_ID_5cc193688e.nii.gz,
+ID_7e041eda_ID_a4f3cb7d17,ID_7e041eda,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7e041eda_ID_a4f3cb7d17.nii.gz,
+ID_7e6dfd8e_ID_185305fe43,ID_7e6dfd8e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7e6dfd8e_ID_185305fe43.nii.gz,
+ID_7f2b1706_ID_930b67e49b,ID_7f2b1706,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_7f2b1706_ID_930b67e49b.nii.gz,
+ID_80fead50_ID_dc1adae069,ID_80fead50,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_80fead50_ID_dc1adae069.nii.gz,
+ID_818aba5e_ID_d702b3e876,ID_818aba5e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_818aba5e_ID_d702b3e876.nii.gz,
+ID_81ae9b0a_ID_0b364f11a7,ID_81ae9b0a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_81ae9b0a_ID_0b364f11a7.nii.gz,
+ID_82093f11_ID_d066ba50f4,ID_82093f11,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_82093f11_ID_d066ba50f4.nii.gz,
+ID_8390f4dc_ID_1c47399f2d,ID_8390f4dc,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_8390f4dc_ID_1c47399f2d.nii.gz,
+ID_849c4f42_ID_db8381fa3d,ID_849c4f42,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_849c4f42_ID_db8381fa3d.nii.gz,
+ID_84f31fb1_ID_9c59a87534,ID_84f31fb1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_84f31fb1_ID_9c59a87534.nii.gz,
+ID_888eb868_ID_393575017c,ID_888eb868,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_888eb868_ID_393575017c.nii.gz,
+ID_889b4f95_ID_a02db69b75,ID_889b4f95,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_889b4f95_ID_a02db69b75.nii.gz,
+ID_88e0a5e3_ID_d3f26f6e44,ID_88e0a5e3,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_88e0a5e3_ID_d3f26f6e44.nii.gz,
+ID_88f5d777_ID_16b103068e,ID_88f5d777,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_88f5d777_ID_16b103068e.nii.gz,
+ID_8b2c3fb3_ID_18824ff10d,ID_8b2c3fb3,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_8b2c3fb3_ID_18824ff10d.nii.gz,
+ID_8baaf78c_ID_f1228a4c0e,ID_8baaf78c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_8baaf78c_ID_f1228a4c0e.nii.gz,
+ID_8c9571d6_ID_f8c477932c,ID_8c9571d6,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_8c9571d6_ID_f8c477932c.nii.gz,
+ID_8e34f03e_ID_9a8a0ac977,ID_8e34f03e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_8e34f03e_ID_9a8a0ac977.nii.gz,
+ID_90f77941_ID_75a08cdd2a,ID_90f77941,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_90f77941_ID_75a08cdd2a.nii.gz,
+ID_915e1f71_ID_e52e15c9f7,ID_915e1f71,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_915e1f71_ID_e52e15c9f7.nii.gz,
+ID_9160c388_ID_c025320c46,ID_9160c388,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9160c388_ID_c025320c46.nii.gz,
+ID_9373b82f_ID_84a49b6fd6,ID_9373b82f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9373b82f_ID_84a49b6fd6.nii.gz,
+ID_93e57390_ID_fa7c1f3362,ID_93e57390,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_93e57390_ID_fa7c1f3362.nii.gz,
+ID_94df1786_ID_8e2bc55bb0,ID_94df1786,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_94df1786_ID_8e2bc55bb0.nii.gz,
+ID_96a5c837_ID_1d81f8b02a,ID_96a5c837,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_96a5c837_ID_1d81f8b02a.nii.gz,
+ID_98bad0cd_ID_eb01b43a45,ID_98bad0cd,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_98bad0cd_ID_eb01b43a45.nii.gz,
+ID_9ad64bf1_ID_c4fe4d3854,ID_9ad64bf1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9ad64bf1_ID_c4fe4d3854.nii.gz,
+ID_9b237ffd_ID_243636a425,ID_9b237ffd,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9b237ffd_ID_243636a425.nii.gz,
+ID_9bf183c3_ID_f8aa922b20,ID_9bf183c3,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9bf183c3_ID_f8aa922b20.nii.gz,
+ID_9c138c03_ID_d640907eaa,ID_9c138c03,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9c138c03_ID_d640907eaa.nii.gz,
+ID_9c16e010_ID_b019e3b6be,ID_9c16e010,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9c16e010_ID_b019e3b6be.nii.gz,
+ID_9c38af59_ID_d5b08ee6e0,ID_9c38af59,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9c38af59_ID_d5b08ee6e0.nii.gz,
+ID_9cd154f7_ID_95b83c87e2,ID_9cd154f7,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9cd154f7_ID_95b83c87e2.nii.gz,
+ID_9edcae54_ID_e71c9d2d9a,ID_9edcae54,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9edcae54_ID_e71c9d2d9a.nii.gz,
+ID_9f321a8f_ID_cf0193cb38,ID_9f321a8f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_9f321a8f_ID_cf0193cb38.nii.gz,
+ID_a07da872_ID_1339082b66,ID_a07da872,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a07da872_ID_1339082b66.nii.gz,
+ID_a4479dca_ID_734bc5d960,ID_a4479dca,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a4479dca_ID_734bc5d960.nii.gz,
+ID_a470073a_ID_cb4d65c7c9,ID_a470073a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a470073a_ID_cb4d65c7c9.nii.gz,
+ID_a52fdd2e_ID_3f7d5cf69d,ID_a52fdd2e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a52fdd2e_ID_3f7d5cf69d.nii.gz,
+ID_a56b2f4f_ID_efac5ce942,ID_a56b2f4f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a56b2f4f_ID_efac5ce942.nii.gz,
+ID_a5f5ee65_ID_63375f2408,ID_a5f5ee65,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a5f5ee65_ID_63375f2408.nii.gz,
+ID_a6584b14_ID_bf2618f65d,ID_a6584b14,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a6584b14_ID_bf2618f65d.nii.gz,
+ID_a7a901b4_ID_0cef825cd7,ID_a7a901b4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a7a901b4_ID_0cef825cd7.nii.gz,
+ID_a7bf4b0f_ID_81b185b848,ID_a7bf4b0f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a7bf4b0f_ID_81b185b848.nii.gz,
+ID_a9e21228_ID_9e807634c5,ID_a9e21228,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_a9e21228_ID_9e807634c5.nii.gz,
+ID_aa21c801_ID_3138195805,ID_aa21c801,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_aa21c801_ID_3138195805.nii.gz,
+ID_aa61a050_ID_bd201cca09,ID_aa61a050,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_aa61a050_ID_bd201cca09.nii.gz,
+ID_aac584b9_ID_294acc2499,ID_aac584b9,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_aac584b9_ID_294acc2499.nii.gz,
+ID_abdba136_ID_05f1970bac,ID_abdba136,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_abdba136_ID_05f1970bac.nii.gz,
+ID_ac7026aa_ID_007b25c459,ID_ac7026aa,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ac7026aa_ID_007b25c459.nii.gz,
+ID_ad2d32e6_ID_6b4f31be10,ID_ad2d32e6,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ad2d32e6_ID_6b4f31be10.nii.gz,
+ID_ae88a976_ID_142bebf54a,ID_ae88a976,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ae88a976_ID_142bebf54a.nii.gz,
+ID_b034daf4_ID_79c07b729d,ID_b034daf4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b034daf4_ID_79c07b729d.nii.gz,
+ID_b2f80dc6_ID_91cbf111a0,ID_b2f80dc6,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b2f80dc6_ID_91cbf111a0.nii.gz,
+ID_b3fc748f_ID_7595f1f13f,ID_b3fc748f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b3fc748f_ID_7595f1f13f.nii.gz,
+ID_b4fa0ef0_ID_c690d1701c,ID_b4fa0ef0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b4fa0ef0_ID_c690d1701c.nii.gz,
+ID_b63f8bd3_ID_93af753480,ID_b63f8bd3,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b63f8bd3_ID_93af753480.nii.gz,
+ID_b70e0e35_ID_c7832a1d4f,ID_b70e0e35,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b70e0e35_ID_c7832a1d4f.nii.gz,
+ID_b7bdcea5_ID_f39abb228d,ID_b7bdcea5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b7bdcea5_ID_f39abb228d.nii.gz,
+ID_b8fdf8b0_ID_45204c0d3a,ID_b8fdf8b0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b8fdf8b0_ID_45204c0d3a.nii.gz,
+ID_b90d5697_ID_07d810dcbd,ID_b90d5697,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b90d5697_ID_07d810dcbd.nii.gz,
+ID_b97c6d8e_ID_3d404f1c58,ID_b97c6d8e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_b97c6d8e_ID_3d404f1c58.nii.gz,
+ID_bab0de02_ID_c2644c6552,ID_bab0de02,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bab0de02_ID_c2644c6552.nii.gz,
+ID_bd0e123c_ID_3d326377fd,ID_bd0e123c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bd0e123c_ID_3d326377fd.nii.gz,
+ID_bd4a9bd5_ID_8d1345deb2,ID_bd4a9bd5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bd4a9bd5_ID_8d1345deb2.nii.gz,
+ID_bd6204c8_ID_6d36aa0f94,ID_bd6204c8,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bd6204c8_ID_6d36aa0f94.nii.gz,
+ID_bd66b6b1_ID_55952ff4cf,ID_bd66b6b1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bd66b6b1_ID_55952ff4cf.nii.gz,
+ID_bda8996b_ID_cd5a5322ca,ID_bda8996b,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bda8996b_ID_cd5a5322ca.nii.gz,
+ID_bee9c498_ID_582b716b69,ID_bee9c498,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bee9c498_ID_582b716b69.nii.gz,
+ID_bff44898_ID_5ae32cde18,ID_bff44898,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_bff44898_ID_5ae32cde18.nii.gz,
+ID_c0ef38f6_ID_75a6858f79,ID_c0ef38f6,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c0ef38f6_ID_75a6858f79.nii.gz,
+ID_c2c4df47_ID_fe96d7d76b,ID_c2c4df47,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c2c4df47_ID_fe96d7d76b.nii.gz,
+ID_c51bbae4_ID_c175510ba4,ID_c51bbae4,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c51bbae4_ID_c175510ba4.nii.gz,
+ID_c534919a_ID_27a423b5f6,ID_c534919a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c534919a_ID_27a423b5f6.nii.gz,
+ID_c5d6e627_ID_89a0316702,ID_c5d6e627,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c5d6e627_ID_89a0316702.nii.gz,
+ID_c6757b2a_ID_eb27b6ccc8,ID_c6757b2a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c6757b2a_ID_eb27b6ccc8.nii.gz,
+ID_c7a85260_ID_5684e4607c,ID_c7a85260,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c7a85260_ID_5684e4607c.nii.gz,
+ID_c9f8e3d8_ID_78284f18aa,ID_c9f8e3d8,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_c9f8e3d8_ID_78284f18aa.nii.gz,
+ID_cb029344_ID_dcb408c3cc,ID_cb029344,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_cb029344_ID_dcb408c3cc.nii.gz,
+ID_cce7f2ba_ID_c1c9657be0,ID_cce7f2ba,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_cce7f2ba_ID_c1c9657be0.nii.gz,
+ID_ccf54013_ID_646cb2b0ce,ID_ccf54013,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ccf54013_ID_646cb2b0ce.nii.gz,
+ID_cf834195_ID_a9092a2ad2,ID_cf834195,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_cf834195_ID_a9092a2ad2.nii.gz,
+ID_d10fa9a2_ID_328204fd63,ID_d10fa9a2,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_d10fa9a2_ID_328204fd63.nii.gz,
+ID_d78d6d17_ID_cfd70f47e5,ID_d78d6d17,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_d78d6d17_ID_cfd70f47e5.nii.gz,
+ID_d7ed7d1a_ID_e5e355569c,ID_d7ed7d1a,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_d7ed7d1a_ID_e5e355569c.nii.gz,
+ID_d85afe0f_ID_b781776977,ID_d85afe0f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_d85afe0f_ID_b781776977.nii.gz,
+ID_d89bc4d0_ID_5acbaefd4a,ID_d89bc4d0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_d89bc4d0_ID_5acbaefd4a.nii.gz,
+ID_dbaed7c1_ID_b5c7b94d27,ID_dbaed7c1,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dbaed7c1_ID_b5c7b94d27.nii.gz,
+ID_dbf934d2_ID_acf4346395,ID_dbf934d2,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dbf934d2_ID_acf4346395.nii.gz,
+ID_dc13a6bf_ID_e82a8ce539,ID_dc13a6bf,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dc13a6bf_ID_e82a8ce539.nii.gz,
+ID_dcb9e8da_ID_45091fedb9,ID_dcb9e8da,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dcb9e8da_ID_45091fedb9.nii.gz,
+ID_dced6dfc_ID_85bf129266,ID_dced6dfc,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dced6dfc_ID_85bf129266.nii.gz,
+ID_dd9bff50_ID_0b97443e96,ID_dd9bff50,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dd9bff50_ID_0b97443e96.nii.gz,
+ID_dda2cffe_ID_b3d94a8d32,ID_dda2cffe,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dda2cffe_ID_b3d94a8d32.nii.gz,
+ID_dfbe8859_ID_5e00fd99ea,ID_dfbe8859,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_dfbe8859_ID_5e00fd99ea.nii.gz,
+ID_e1efa560_ID_e5f18d97ab,ID_e1efa560,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_e1efa560_ID_e5f18d97ab.nii.gz,
+ID_e23b01da_ID_af111fd094,ID_e23b01da,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_e23b01da_ID_af111fd094.nii.gz,
+ID_e343634e_ID_f0968c215b,ID_e343634e,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_e343634e_ID_f0968c215b.nii.gz,
+ID_e981fdcd_ID_8b19b18f57,ID_e981fdcd,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_e981fdcd_ID_8b19b18f57.nii.gz,
+ID_ea0673af_ID_d77c537266,ID_ea0673af,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ea0673af_ID_d77c537266.nii.gz,
+ID_ed542793_ID_57a37a2db5,ID_ed542793,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ed542793_ID_57a37a2db5.nii.gz,
+ID_efb37cbf_ID_c18457aed0,ID_efb37cbf,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_efb37cbf_ID_c18457aed0.nii.gz,
+ID_f075f795_ID_8b7efe9d02,ID_f075f795,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f075f795_ID_8b7efe9d02.nii.gz,
+ID_f1397767_ID_21013854da,ID_f1397767,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f1397767_ID_21013854da.nii.gz,
+ID_f2908ee5_ID_b4027876f6,ID_f2908ee5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f2908ee5_ID_b4027876f6.nii.gz,
+ID_f41497e7_ID_4b9d682ee0,ID_f41497e7,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f41497e7_ID_4b9d682ee0.nii.gz,
+ID_f468a47f_ID_caa45584f7,ID_f468a47f,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f468a47f_ID_caa45584f7.nii.gz,
+ID_f4cd0dc7_ID_e415146f53,ID_f4cd0dc7,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f4cd0dc7_ID_e415146f53.nii.gz,
+ID_f6f0e9a5_ID_0d926b4edd,ID_f6f0e9a5,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f6f0e9a5_ID_0d926b4edd.nii.gz,
+ID_f7258f07_ID_14c1864da0,ID_f7258f07,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f7258f07_ID_14c1864da0.nii.gz,
+ID_f978cdd9_ID_7d64dcb465,ID_f978cdd9,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_f978cdd9_ID_7d64dcb465.nii.gz,
+ID_fa79d0d0_ID_ce535e0052,ID_fa79d0d0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_fa79d0d0_ID_ce535e0052.nii.gz,
+ID_faa5d578_ID_505555e4dd,ID_faa5d578,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_faa5d578_ID_505555e4dd.nii.gz,
+ID_fabde9f0_ID_175e8f3736,ID_fabde9f0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_fabde9f0_ID_175e8f3736.nii.gz,
+ID_fc9a318c_ID_f1e093ee0b,ID_fc9a318c,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_fc9a318c_ID_f1e093ee0b.nii.gz,
+ID_fdd13f2d_ID_b40e067c3b,ID_fdd13f2d,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_fdd13f2d_ID_b40e067c3b.nii.gz,
+ID_fea0f137_ID_7947156134,ID_fea0f137,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_fea0f137_ID_7947156134.nii.gz,
+ID_febf4ae2_ID_b6c042fad2,ID_febf4ae2,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_febf4ae2_ID_b6c042fad2.nii.gz,
+ID_fec504bc_ID_20bca194ad,ID_fec504bc,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_fec504bc_ID_20bca194ad.nii.gz,
+ID_ff6613a0_ID_f8ff22047c,ID_ff6613a0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ff6613a0_ID_f8ff22047c.nii.gz,
+ID_ffbddac0_ID_f887a09ec7,ID_ffbddac0,mbh_case_normal,1,0,0,0,0,0,0,.data_raw/tier1_las/nb_train250/ID_ffbddac0_ID_f887a09ec7.nii.gz,

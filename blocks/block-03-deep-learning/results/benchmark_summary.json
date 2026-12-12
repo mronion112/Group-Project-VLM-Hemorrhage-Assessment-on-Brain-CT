@@ -1,0 +1,74 @@
+{
+  "generated_at_utc": "2026-12-05T14:24:36.255786+00:00",
+  "experiments_dir": "/home/hoang-vu/Documents/code/Group-Project-VLM-Hemorrhage-Assessment-on-Brain-CT/blocks/block-03-deep-learning/results/experiments",
+  "classification_runs": [
+    {
+      "zip_name": "Block3_Part1_Classification_Results.zip",
+      "experiment_name": "cls_resnet34_seq_official",
+      "source": "Modal / Official",
+      "backbone": "resnet34",
+      "use_stage2_seq": true,
+      "selected_mode": "blend",
+      "selected_agg": "top2_mean",
+      "num_test_cases": 30,
+      "num_test_slices": 1015,
+      "slice_mean_auroc_6": 0.884022089787062,
+      "slice_any_ich_auroc": 0.9381214024071167,
+      "slice_any_ich_sens": 0.8708791208791209,
+      "slice_any_ich_spec": 0.8463901689708141,
+      "slice_any_ich_f1": 0.8117797695262484,
+      "case_any_ich_sens": 1.0,
+      "case_4sub_mean_auroc": 0.8702050264550264,
+      "case_4sub_macro_f1": 0.723552836052836,
+      "case_5sub_mean_auroc": 0.7615486365486366,
+      "case_5sub_macro_f1": 0.6121756021756022,
+      "slice_sub_auroc": {
+        "EDH": 0.6363922501224033,
+        "SDH": 0.8537906418529256,
+        "SAH": 0.9432740838270792,
+        "IPH": 0.9720389623847191,
+        "IVH": 0.9605151981281279
+      },
+      "case_sub_auroc": {
+        "EDH": 0.3269230769230769,
+        "SDH": 0.8101851851851852,
+        "SAH": 0.8526785714285714,
+        "IPH": 0.9027777777777777,
+        "IVH": 0.9151785714285714
+      }
+    }
+  ],
+  "segmentation_runs": [
+    {
+      "zip_name": "Block3_Part2_Segmentation_Results.zip",
+      "experiment_name": "seg_segresnetds_25d_80ep_official",
+      "source": "Modal A100 / Official",
+      "arch": "segresnetds",
+      "dim_mode": "2.5d (9ch)",
+      "loss_type": "dice_ce",
+      "threshold": 0.4,
+      "min_cc_voxels": 20,
+      "num_cases": 30,
+      "whole_ich_mean_dice": 0.6202155333333333,
+      "whole_ich_median_dice": 0.698361,
+      "whole_ich_q25_dice": 0.52218575,
+      "whole_ich_q75_dice": 0.78903475,
+      "small_dice": 0.4009401,
+      "medium_dice": 0.655975875,
+      "large_dice": 0.7791048333333332,
+      "mean_hd95_mm": 26.856999999999996,
+      "median_hd95_mm": 11.361,
+      "volume_mae_ml": 6.357833333333333,
+      "volume_pearson_r": 0.9794642367031557,
+      "subtype_macro_global_dice": 0.4869890037164678,
+      "subtype_macro_present_dice": 0.40091686269841265,
+      "sub_global_dice": {
+        "IPH": 0.763562603254387,
+        "SDH": 0.6593847426949475,
+        "IVH": 0.5530759066216414,
+        "SAH": 0.39653008490217795,
+        "EDH": 0.06239168110918544
+      }
+    }
+  ]
+}

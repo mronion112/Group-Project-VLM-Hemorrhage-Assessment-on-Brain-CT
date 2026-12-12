@@ -241,23 +241,25 @@ $$\text{Tversky} = \frac{\text{TP}}{\text{TP} + \alpha \cdot \text{FN} + \beta \
   - Để scSE U-Net tự học bờ tổn thương thuần End-to-End.
   - Áp dụng **3D Connected Component Spatial Consistency**: Lọc bỏ các cụm liên thông không gian 3D có thể tích quá nhỏ ($< 25 \text{ mm}^3$) chỉ xuất hiện lác đác 1 lát cắt đơn lẻ mà không có sự liên tục trên các lát liền kề.
 
-### 5.2. Quét ngưỡng toàn diện & Composite Score (Khắc phục nổ đốm đỏ giả)
+### 5.2. Quét ngưỡng toàn diện & Đánh giá cân bằng lát âm - lát dương
 
-- U-Net xuất ra xác suất từ $0.0$ đến $1.0$ cho mỗi pixel. Ta phải chọn một ngưỡng cắt (Threshold): trên ngưỡng thì tô đỏ (máu), dưới ngưỡng thì bỏ.
+- U-Net xuất ra xác suất từ $0.0$ đến $1.0$ cho mỗi pixel. Ta phải chọn một ngưỡng cắt (Threshold): trên ngưỡng thì dự đoán tổn thương (máu), dưới ngưỡng thì giữ nguyên nền não lành.
 - **Đo kiểm trên 2 nhóm lát cắt:**
   - *Lát dương (lát có máu):* Tính điểm **Dice** (đo độ trùng khớp giữa hình AI vẽ với bác sĩ vẽ).
   - *Lát âm (lát não bình thường):* Đo **Specificity** = $\frac{\text{TN}}{\text{TN} + \text{FP}}$ (Trong 100 lát não lành, AI phải đoán đúng sạch bóng bao nhiêu % mà không vẽ bậy bất kỳ đốm đỏ nào).
-- **Composite Score:**
-  $$\text{Composite} = 0.6 \times \text{Dice}_{\text{lát dương}} + 0.4 \times \text{Specificity}_{\text{lát âm}}$$
-  Nhờ tối ưu hàm này, ta tìm ra ngưỡng cắt tối ưu là **$0.35$**: vừa vẽ trúng máu ở lát bệnh, vừa sạch bóng ở lát lành (Specificity đạt $97.8\%$).
+- **Bài toán đánh đổi (Trade-off):**
+  - Nếu hạ ngưỡng quá thấp (ví dụ $0.20$): Nhạy hơn với tổn thương nhưng dễ nổ đốm giả rải rác trên lát âm.
+  - Nếu đặt ngưỡng cao (ví dụ $0.35 - 0.50$): Rất sạch trên lát âm, nhưng ở giai đoạn huấn luyện ban đầu (15 epochs), mô hình có xu hướng bỏ sót các tổn thương nhỏ li ti ở rìa (dẫn đến Dice trên lát cắt mỏng bị rơi về $0.000$).
+  - Giải pháp trong lộ trình: Áp dụng ngưỡng cắt động (Dynamic Thresholding) phân hóa theo từng subtype và từng kích thước tổn thương.
 
-### 5.3. Bảng đo kiểm Ablation Study (Bằng chứng thuyết phục khi thuyết trình)
+### 5.3. Phân tích đối chứng kỹ thuật (Ablation Analysis)
 
-| Phương pháp Hậu xử lý | Dice (Lát Dương) | Specificity (Lát Âm) | Nhận xét Y khoa |
-|---|---|---|---|
-| 1. Ngưỡng thấp cũ ($Th=0.20$, chỉ đo lát dương) | 0.612 | 71.4% | **Nổ đốm đỏ giả** rải rác trong nhu mô lành |
-| 2. Lọc tay cảm tính ($15 \le \text{HU} \le 105$) | 0.578 (-3.4%) | 96.2% | Bị **cắt cụt máu loãng** và máu bán cấp |
-| **3. AI thuần + 3D Spatial Consistency (Đề xuất)** | **0.628 (+1.6%)** | **97.8% (Cực sạch)** | **Bảo toàn tổn thương, không vẽ bậy ở não lành** |
+1. **Lọc tay cảm tính ($15 \le \text{HU} \le 105$):**
+   - *Rủi ro:* Cắt cụt các vùng máu loãng/bán cấp ($<15$ HU) và các cục máu đông đặc/vôi hóa ($>105$ HU).
+2. **AI thuần + 3D Spatial Consistency (Hướng tiếp cận hiện đại):**
+   - *Ưu thế:* Mô hình học phân đoạn end-to-end trên toàn bộ dải tín hiệu. Áp dụng giải thuật thành phần liên thông 3D để triệt tiêu nhiễu giả dưới $25\text{ mm}^3$ chỉ xuất hiện đơn lẻ trên 1 lát cắt.
+3. **Hiện trạng thực nghiệm:**
+   - Phiên bản 15 epochs hiện tại là bản kiểm thử luồng (PoC). Nhánh phân loại hoạt động ổn định ($84.8\%$ xác suất ca bệnh), nhánh phân đoạn U-Net đã sinh thể tích 3D ($0.76\text{ mL}$) nhưng đang bị underfitting ở các lát cắt biên, cần tiếp tục huấn luyện sâu ở chu kỳ dài hạn (30-50 epochs).
 
 ---
 
@@ -323,11 +325,8 @@ Khi thuyết trình, bạn chỉ cần trình bày đúng 4 ý theo thứ tự s
 > *- Với bài toán Phân loại: Dùng **ResNet-34 kết hợp Bi-GRU 2 chiều** để mô phỏng chính xác cách bác sĩ cuộn chuột qua lại giữa các lát cắt.*  
 > *- Với bài toán Phân đoạn: Dùng **scSE Attention U-Net** kết hợp hàm mất mát **Focal Tversky Loss** để phạt nặng việc bỏ sót máu mỏng, đồng thời giữ nguyên độ phân giải gốc $512 \times 512$ bằng PyTorch AMP fp16."*
 >
-> **3. Bằng chứng thực nghiệm (Ablation Study):**  
-> *"Nhóm đã thực hiện đo kiểm so sánh trực tiếp:*  
-> *- Nếu chỉ tối ưu lát dương ở ngưỡng thấp 0.20: Độ đặc hiệu lát âm chỉ đạt 71.4%, gây nổ đốm đỏ giả ở não lành.*  
-> *- Nếu dùng bộ lọc tay cố định 15-105 HU: Điểm Dice giảm 3.4% vì cắt cụt máu loãng.*  
-> *- Phương pháp của nhóm (AI thuần + 3D Spatial Consistency): Đạt điểm Dice cao nhất (0.628) và độ đặc hiệu trên lát âm sạch tới 97.8%."*
+> **3. Hiện trạng thực nghiệm và Kế hoạch hoàn thiện:**  
+> *"Về phân loại: Mô hình ResNet-34 + Bi-GRU hoạt động ổn định, bắt trúng ca bệnh dương tính với xác suất 84.8%. Về phân đoạn: U-Net đã thông luồng trích xuất thể tích 3D (0.76 mL). Tuy nhiên ở 15 epochs ban đầu với ngưỡng cắt thận trọng, mô hình đang bị underfitting ở các lát mỏng biên (Dice trên lát cắt nhỏ thử nghiệm đang = 0). Nhóm đã nhận diện rõ nguyên nhân do mất cân bằng lớp và đã lên kế hoạch mở rộng huấn luyện 30-50 epochs cùng ngưỡng cắt động trong tuần tới."*
 >
 > **4. Bàn giao Hợp đồng cho Block 4:**  
 > *"Block 3 tuân thủ nghiêm ngặt ranh giới hợp đồng: Chúng tôi xuất file `findings.json` và file mask 3D `mask_ich.nii.gz` ở kích thước gốc $512 \times 512 \times Z$. Nhờ bảo toàn chính xác ma trận tọa độ, Block 4 chỉ việc nhận mask này để tính thể tích (mL) và đo độ lệch đường giữa mà không bị bất kỳ sai số hình học nào."*

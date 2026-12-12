@@ -1,0 +1,2 @@
+experiment_name,source,backbone,use_stage2_seq,selected_mode,selected_agg,slice_mean_auroc_6,slice_any_ich_auroc,case_any_ich_sens,case_4sub_mean_auroc,case_4sub_macro_f1,case_5sub_mean_auroc,case_5sub_macro_f1,zip_name
+cls_resnet34_seq_official,Modal / Official,resnet34,True,blend,top2_mean,0.884022089787062,0.9381214024071167,1.0,0.8702050264550264,0.723552836052836,0.7615486365486366,0.6121756021756022,Block3_Part1_Classification_Results.zip
