@@ -20,8 +20,8 @@ Chuẩn đánh giá thống nhất cho Bước 3 và Bước 4, dựa trên *Met
 **Checklist Mục 1:**
 - [x] Khóa `manifests/splits/test.csv`; kiểm tra BHSD `134/28/30` có `overlap = 0`.
 - [x] Đánh dấu trùng `data_raw/MBH_Train_2025_voxel-label` (`190/192`) và `ID_3be7cc35` trong `MBH_case-label`.
-- [ ] Lọc trùng `MBH_Train_2025_case-label` trên cả `train/val/test.csv`; tách cố định `50-100 NB Val` + `~250 NB Train`.
-- [ ] Hợp nhất 3 bác sĩ (`annot_1,3,5`) cho `+48 MBH_Val_2025` và chuẩn hóa `orientation` + nhãn `0..5`.
+- [x] Lọc trùng full `MBH_Train_2025_case-label` trên `train/val/test.csv + clean2 + MBH_Val48` (`overlap = 0`); khóa `80 NB Val` + `250 NB Train` ([mbh_case_dedup_audit.json](../manifests/splits/mbh_case_dedup_audit.json)).
+- [x] Hợp nhất 3 bác sĩ (`annot_1,3,5`, hòa về `annot_3`) cho `+48 MBH_Val_2025` + `2 clean2` -> `100% LAS`, nhãn `0..5` ([tier1_qc_summary.json](../manifests/splits/tier1_qc_summary.json)).
 
 ---
 
@@ -39,7 +39,7 @@ Mọi thí nghiệm ở Bước 3-4 phải xuất đủ **4 nhóm chỉ số** s
 **Checklist Mục 2:**
 - [x] Khóa danh sách chỉ số và trạng thái kiểm tra nhất quán vào hợp đồng.
 - [x] Cài đặt & pass [consistency_check.py](../tools/src/consistency_check.py) (`8/8` test + `11/11` schema test).
-- [ ] Viết **1 script đánh giá chung duy nhất** (Bước 3B.2) xuất đủ 4 nhóm A-D + unit test cho hàm tính metric.
+- [x] Viết **1 script đánh giá chung duy nhất** ([evaluate_block3.py](../tools/src/evaluate_block3.py)) xuất đủ 4 nhóm A-D + cổng Go/No-Go (**`31/31` test pass**).
 
 ---
 
@@ -54,10 +54,11 @@ Nguồn số liệu gốc: `val_metrics_summary.json`, `test_metrics_summary.jso
 | **Cls `Any_ICH`** | Slice AUROC `0.9283` / AUPRC `0.8903`; Log-loss `0.2996`; Case Sens `100%` | Slice AUROC `0.9381` / AUPRC `0.9116`; Log-loss `0.3131`; Case Sens `100%` | BHSD `0` ca lành -> `Any_ICH Case AUROC/AUPRC = null`. |
 | **Cls `5 Subtypes`** | Case Mean `0.7952` / AUPRC `0.7355` (`EDH 0.8667/0.4111`, `SDH 0.5833/0.5165`) | Case `EDH` **`0.3269`** / **`0.1393`** (`4` ca); `SDH 0.8102` (`Spec 5.6%`) | Điểm âm tính `SDH` trên Val có trung vị `0.7697` -> khóa `th=0.56` gây dương giả hàng loạt. |
 | **Xung đột `Cls <-> Seg`** | **`20/28 (71.43%)`** `subtype_mismatch` (`8/28` khớp; `internal/cls_only/seg_only = 0`) | **`22/30 (73.33%)`** `subtype_mismatch` (`8/30` khớp; vượt xa mức cận dưới `7/30` cũ) | Trên Test, lệch nhiều nhất do Cls thừa `SDH` (`11` ca `cls_only`) và Seg thừa `IPH` (`10` ca `seg_only`). |
+| **Kiểm chuẩn `NB Val (80 ca)` + `Val28 (108 ca)`** ([step3b1_baseline...json](../results/step3b1_baseline_val_plus_nb80.json)) | `Cls Case Any_ICH`: `AUROC 0.9067 / AUPRC 0.8436`, **`Spec = 12.5%`**. `Seg`: **`Spec = 7.5%`**, **`FP Mean = 1.4606 mL`** (Max `56.97 mL`). | *(Test giữ đóng băng)* | **Trượt cổng `NB Spec >= 90%`**: `76/80 (95.0%)` xung đột trên ca lành (`96/108 = 88.89%`). Hướng A `Mask GT0` giảm xung đột về `0/108`, `Spec@96.4% Sens = 80.0%` (`Seg Spec` vẫn `7.5%` vì chưa train `NB`). |
 
 **Checklist Mục 3:**
 - [x] Khóa xong số liệu gốc Val/Test và audit cận dưới `7/30`.
-- [x] Chạy tái lập `.pth` cũ ở Bước 3A (`pass`): đo đủ xung đột `20/28` Val (`71.43%`) và `22/30` Test (`73.33%`), bổ sung `NSD`, `RVD`, `Weighted Log-loss` và latency `4.36 s/ca`.
+- [x] Chạy tái lập `.pth` cũ ở Bước 3A (`pass`) và đo đầy đủ trên `28 Val + 80 NB Val = 108` ca ở Bước 3B-1 (xác nhận cả 2 nhánh trượt cổng `NB Spec` khi thiếu dữ liệu lành).
 
 ---
 
@@ -72,7 +73,8 @@ Nguồn số liệu gốc: `val_metrics_summary.json`, `test_metrics_summary.jso
 | **Bước 1** | Xong guardrail `consistency_check.py` (6 trạng thái) + audit `7/30` & `AUPRC` | **`DONE`** | [x] `8/8` unit + `11/11` schema test pass |
 | **Bước 2** | Xong 9 paper reviews, kiểm trùng BHSD/MBH, `U1`-`U4`, tài liệu gọn `3` file + skill | **`DONE`** | [x] `0` link hỏng (`docs/*.md` + `paper_reviews`), `0` em-dash, `skill` GREEN |
 | **Bước 3A** | `0 GPU`: chạy lại `.pth` cũ đo full `28 Val + 30 Test`; test `CC Voting` + `Hướng A probe` trên Val | **`DONE`** | [x] Xung đột thật `20/28` Val & `22/30` Test; `Seg -> Cls` thắng `Part 1` (`+0.12` Case AUROC) |
-| **Bước 3B** | Lọc trùng full `MBH_case-label`, tải `+48 MBH_Val`, khóa `50-100 NB Val`, viết 1 eval script, smoke test 1 fold Tầng 1 (`U1, U2, U4`) | **`PENDING`** | [ ] `overlap=0`, script pass test, vượt cổng `<=60s` & `NB Spec` |
+| **Bước 3B-1** | `0 GPU` cloud: lọc trùng `MBH_case-label`, tải `+48 MBH_Val` (`LAS`), khóa `80 NB Val`, viết `evaluate_block3.py`, đo baseline trên `108` ca | **`DONE`** | [x] `overlap=0`, `100% LAS`, `31/31` test pass, lộ nút thắt `NB Spec 12.5% / 7.5%` |
+| **Bước 3B-2** | GPU Smoke Test 1 fold Tầng 1 (`U1, U2, U4` trên `434` ca `tier1_train_manifest.csv`) | **`PENDING`** | [ ] Vượt cổng `<=60s/ca`, `Dice >=0.5560` & `NB Val Spec >=90%` |
 | **Bước 3C** | `5-fold CV` Tầng 1 cho Top 2 + Tầng 2 (`Pixel-Oracle`/`CPS` & `RSNA` cho `U3` nếu cần) | **`PENDING`** | [ ] Chọn 1 quy trình vô địch + 1 đối chứng mạnh nhất |
 | **Bước 4** | Mở `30` ca `test.csv` **1 lần duy nhất** + Ngoại kiểm (`Seg-CQ500` / `PhysioNet`) | **`PENDING`** | [ ] Báo đủ 4 nhóm chỉ số + `validate_output.py` pass |
 | **Bước 5** | Cập nhật `Report.md`, `Report_Block3_Full.docx`, đồng bộ `Guide.md`, nối `consistency_check.py` vào code xuất thật | **`PENDING`** | [ ] Đồng bộ hoàn chỉnh cho Block 4 & 5 |

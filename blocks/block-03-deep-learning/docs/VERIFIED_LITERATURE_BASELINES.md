@@ -47,8 +47,8 @@ Mọi số liệu và kiến trúc dưới đây được kiểm tra trực ti�
 | :--- | :--- | :--- | :--- |
 | **`BHSD` (`manifests/splits/*.csv`)** | `192` ca 3D mask `0..5` (`16 EDH` Train, `0` lành); `.npz` chưa giải nén sẵn trên đĩa | `134` Train / `28` Val / `30` Test (`0` trùng bệnh nhân) | Dữ liệu xương sống; khóa sạch `test.csv`. |
 | **`data_raw/MBH_Train_2025_voxel-label`** | `192` ca, 4 nhãn bác sĩ `annot_1..4` (`120/115/192/44`) | **Trùng `190/192`** (`134` Train, `27/28` Val, `29/30` Test) + **`2` ca mới sạch** (`ID_ed6be50a`, `ID_f551e132`) | **Không gộp toàn bộ**; chỉ lấy nhãn đa bác sĩ cho phần Train (kèm `2` ca sạch). |
-| **`MBH_Val_2025_voxel-label`** (`mbhseg/mbhseg25` nhánh `valset`) | **`48` ca 3D mới**, mask 5 thể từ 3 bác sĩ (`annot_1,3,5`), `367.8 MB` công khai | **`0` trùng lặp** với Train, Val và Test | **Nguồn mask 5 thể sạch số 1** tăng Train lên **`182-184` ca (`+36%`)**; khi 5-fold CV chỉ đưa vào tập Train. |
-| **`MBH_Train_2025_case-label`** (`mbhseg/mbhseg25` nhánh `main`) | **Trước lọc:** `1,980` ca chỉ nhãn cấp ca (`577` bệnh có `38 EDH` + `1,403` lành), `15.59 GB` | **Trùng `2` file Test `ID_3be7cc35`** (mang `EDH,SDH,SAH`); **Train/Val chưa lọc hết** | **Bắt buộc lọc trùng cả `train/val/test.csv`** trước Bước 3B -> lấy **`50-100 NB Val`** + **`~250 NB Train`** + phần bệnh cho `Pixel-Oracle`/`CPS`. |
+| **`MBH_Val_2025_voxel-label`** (`mbhseg/mbhseg25` nhánh `valset`) | **`48` ca 3D mới** (`+3 EDH`), đồng thuận 3 bác sĩ (`annot_1/3/5`, tie -> `annot_3`; Dice `0.85-0.89`), đã xoay `LAS` | **`0` trùng lặp** với Train, Val và Test | **Đã tải & hợp nhất ([tier1_qc_summary.json](../manifests/splits/tier1_qc_summary.json))**: nâng tập Train bệnh lên **`184` ca (`+37%`, gồm `19 EDH`)**. |
+| **`MBH_Train_2025_case-label`** (`mbhseg/mbhseg25` nhánh `main`) | **Gốc:** `1,980` (`577` bệnh + `1,403` lành). **Sau lọc:** `572` bệnh sạch + **`1,375` BN lành thuần** | Loại `2` Test `ID_3be7cc35`, `3` `MBH_Val48` và `7` BN giao bệnh/lành ([mbh_case_dedup_audit.json](../manifests/splits/mbh_case_dedup_audit.json)) | **Đã tách cố định `0` trùng (đã xoay `LAS`):** **`80 NB Val`** ([nb_val_manifest.csv](../manifests/splits/nb_val_manifest.csv)) + **`250 NB Train`** (nằm trong **`434` ca** [tier1_train_manifest.csv](../manifests/splits/tier1_train_manifest.csv)); `572` bệnh giữ cho Tầng 2. |
 | **`PhysioNet CT-ICH v1.3.1`** | `75` ca (`36` bệnh có `21 EDH` + `39` lành), mask `0/1` + CSV lát | `0` trùng (`raw_external/` chưa có trên đĩa; **Restricted DUA 1.5.0 cấm chia sẻ**) | Ngoại kiểm `Whole-ICH` & `Cls` Bước 4 (nếu tải hợp lệ theo DUA riêng). |
 | **`Seg-CQ500`** (Zenodo `8063220`) | `51` ca 3D mask (2 bác sĩ Karolinska) | `0` trùng BHSD/RSNA | Ngoại kiểm (External Test) Bước 4. |
 | **`HemSeg-200` / `500`** (`3DCT-SD-IVH-ICH`) | `200` benchmark (`222` JSONL) / `525`, **chỉ `IPH + IVH`** | `HemSeg-200`: `0` Test; `HemSeg-500`: `5` trùng Test | Ít ưu tiên vì thiếu `EDH/SAH/SDH`; nếu dùng phải lọc full Train/Val/Test. |
@@ -58,7 +58,7 @@ Mọi số liệu và kiến trúc dưới đây được kiểm tra trực ti�
 
 **Checklist Mục 3:**
 - [x] Kiểm trùng xong `MBH_Train_voxel`, `MBH_Val_2025`, `ID_3be7cc35` trong `MBH_case-label` và `HemSeg`.
-- [ ] Lọc trùng nốt `MBH_case-label` với `train/validation/test.csv`, chốt `50-100 NB Val` + `~250 NB Train`, tải & hợp nhất `48 MBH_Val`.
+- [x] Chạy [prepare_tier1_data.py](../tools/src/prepare_tier1_data.py): khóa `0` trùng bệnh nhân, xoay `100% LAS`, xuất [tier1_train_manifest.csv](../manifests/splits/tier1_train_manifest.csv) (`434` ca = `184` bệnh [`19 EDH`] + `250 NB`) và [nb_val_manifest.csv](../manifests/splits/nb_val_manifest.csv) (`80 NB`).
 
 ---
 
@@ -77,9 +77,14 @@ Thử nghiệm theo **2 Tầng công bằng** (`Tầng 1`: cùng tập `134+48+2
 - **`CLAIM CC Voting EDH/SDH`:** Nâng `5-Sub Macro Global` (`0.4593 -> 0.4626`) và `SDH` (`Global 0.2721 -> 0.2875`, cứu `ID_69e721e0` `EDH 0.7599->0.8008` và `ID_a40e10b0` `SDH 0.3704->0.5487`), nhưng hạ `EDH Present` (`0.3451 -> 0.2669`) do `ID_90b88b8b` có cả `EDH+SDH` dính nhau bị gộp sang `SDH`; lọc `<25 vox` không cải thiện (`0.4626`); `min_cc=20` giữ ổn ổ `<5 mL` hơn `0/5/10`; `Adaptive Fallback` chưa kích hoạt (`0/28` mask rỗng trên Val, cần khóa trên `NB Val` ở Bước 3B). Vì vậy Bước 3B bắt buộc ablate cả có và không có `CC Voting` khi Teacher mạnh hơn.
 - **`Hướng A Probe (Seg -> Cls)` thắng áp đảo Part 1 Cls:** Không cần train thêm mạng phân loại, điểm không gian `Seg A_lp256` từ `SegResNetDS` đạt Slice 5-Sub **`AUROC 0.9225 / AUPRC 0.6566`** (hơn Part 1 `0.8910 / 0.5150`, riêng `EDH AUPRC 0.2637` vs `0.1050` và `SDH AUPRC 0.5114` vs `0.2573`). Ở mức ca, `Seg A_lp256_top2` đạt **`AUROC 0.9160 / AUPRC 0.8267 / F1 0.8218`** (`SDH 0.8667` vs `0.5833` của Part 1 `0.7952 / 0.7355`), còn `Seg A_mask_prob_voting_gt0` đạt **`0/28 (0.0%)` xung đột** mà vẫn thắng Part 1 (`0.8742 / 0.7943`). Kết quả này xác nhận ưu tiên số 1 cho **`U1`** và **`U2`** ở Bước 3B.
 
+**Phát hiện Bước 3B-1 trên `28 BHSD Val + 80 NB Val = 108` ca ([step3b1_baseline_val_plus_nb80.json](../results/step3b1_baseline_val_plus_nb80.json)):**
+- **Cả 2 nhánh Baseline trượt nặng trên não lành `NB Val`:** Part 1 Cls đạt `AUROC 0.9067 / AUPRC 0.8436` nhưng `Specificity = 12.5%` (`Spec@96.4% Sens = 37.5%`). Part 2 Seg đạt **`Seg Spec = 7.5%`** (`74/80` ca lành bị vẽ máu giả, **`Normal-Scan FP Mean = 1.4606 mL`**, Max `56.97 mL`; `SAH 57/80`, `IPH 49/80`), đẩy xung đột trên `80` ca lành lên **`95.0%` (`76/80`)**. Hậu xử lý siết `min_mm3=50` chỉ kéo `Seg Spec` lên `17.5%` (`Mean FP 1.414 mL`) -> chứng minh bắt buộc phải train với `+250 NB` ở Bước 3B-2.
+- **`Hướng A` trước khi train `NB`:** `Direction A Mask GT0` giảm xung đột về **`0/108 (0.0%)`**, nâng `Any_ICH Case AUROC 0.9433 / AUPRC 0.8756`, `Spec@96.4% Sens = 80.0%`; `Seg A_lp256_top2` đạt `Case AUROC 0.9513 / AUPRC 0.9039` (`96.25% Spec` ở `82.1% Sens`), khẳng định `U1`/`U2` cần hợp nhất `Seg -> Cls` cùng dữ liệu `+250 NB`.
+
 **Checklist Mục 4 (Thứ tự Bước 3 -> 5):**
 - [x] **3A (`0 GPU`):** Tái lập chuẩn mô hình gốc; đo đủ xung đột `20/28` Val & `22/30` Test; kiểm chứng `CC Voting`, ngưỡng nhỏ và khẳng định **`Hướng A (Seg -> Cls)` thắng Part 1 `+0.12` Case AUROC** trên `28` Val.
-- [ ] **3B:** Khóa dữ liệu Tầng 1 + `NB Val`, viết 1 eval script chung, chạy Smoke Test 1 fold cho `U1, U2, U4`.
+- [x] **3B-1 (`0 GPU` cloud):** Hoàn tất bộ Tầng 1 `434` Train + `80 NB Val` (`100% LAS`, `overlap=0`), viết [evaluate_block3.py](../tools/src/evaluate_block3.py) (`31/31` test pass) và đo baseline + Hướng A trên `108` ca (`Val+NB80`).
+- [ ] **3B-2 (`GPU Smoke`):** Train 1 fold Tầng 1 cho `U1, U2, U4` (đặt mục tiêu vượt cổng `NB Spec >= 90%`).
 - [ ] **3C:** Chạy `5-fold CV` Tầng 1 cho Top 2 + Tầng 2 (`SSL` / `U3` nếu cần).
 - [ ] **4 & 5:** Mở `30` Test **1 lần**, ngoại kiểm `Seg-CQ500`/`PhysioNet`, cập nhật `Report.md`, `Report_Block3_Full.docx`, `Guide.md`.
 

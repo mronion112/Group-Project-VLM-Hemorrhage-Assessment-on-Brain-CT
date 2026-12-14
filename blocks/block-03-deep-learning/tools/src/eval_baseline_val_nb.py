@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import sys
+import time
 import zipfile
 
 import nibabel as nib
@@ -33,6 +34,8 @@ from postproc_and_metrics import (  # noqa: E402
     claim_edh_sdh_cc_majority_voting,
     claim_whole_class_min_voxel_filter,
     compose_6cls_mask,
+    spatial_lp_norm,
+    spatial_topk_mean,
 )
 from consistency_check import SUBTYPES  # noqa: E402
 from run_step3a_diagnostics import (  # noqa: E402
@@ -44,7 +47,6 @@ from run_step3a_diagnostics import (  # noqa: E402
     _extract_dir_a_mask_prob,
     _hu_to_3window_uint8,
     infer_classification_case,
-    infer_segmentation_case,
     load_split_manifest,
     preprocess_nifti_case,
 )
@@ -60,6 +62,83 @@ def _restore_mask_hw(mask_512: np.ndarray, target_hw: tuple[int, int]) -> np.nda
     factors = (target_hw[0] / mask_512.shape[1], target_hw[1] / mask_512.shape[2])
     slices = [zoom(mask_512[z], factors, order=0).astype(np.uint8) for z in range(mask_512.shape[0])]
     return np.clip(np.stack(slices, axis=0), 0, 5).astype(np.uint8)
+
+
+def _infer_seg_fast_dir_a(
+    seg_model: torch.nn.Module,
+    x_9ch_u8: np.ndarray,
+    device: torch.device,
+    batch_size: int,
+    verify_first_slice: bool = False,
+) -> dict:
+    """Run 2x TTA SegResNetDS and compute Direction A L_256 / top20 directly on device."""
+    x_tensor = torch.from_numpy(x_9ch_u8)
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    t0 = time.perf_counter()
+
+    ich_list, best_sub_list, probs_6cls_list = [], [], []
+    lp_chunks, top20_chunks = [], []
+    seg_order = [CLS_TO_SEG_IDX[c] for c in range(1, 6)]
+
+    with torch.no_grad():
+        for b_idx, start in enumerate(range(0, x_tensor.shape[0], batch_size)):
+            b_u8 = x_tensor[start : start + batch_size].to(device, non_blocking=True)
+            b_x = (b_u8.float().div_(255.0) - 0.5) / 0.5
+            with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+                logits = seg_model(b_x)
+                if isinstance(logits, (list, tuple)):
+                    logits = logits[0]
+            probs = torch.softmax(logits.float(), dim=1)
+            with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+                logits_f = seg_model(torch.flip(b_x, dims=[-1]))
+                if isinstance(logits_f, (list, tuple)):
+                    logits_f = logits_f[0]
+            probs_f = torch.flip(torch.softmax(logits_f.float(), dim=1), dims=[-1])
+            probs = 0.5 * (probs + probs_f)
+
+            any_ich = 1.0 - probs[:, 0]
+            ich_list.append(any_ich.half().cpu().numpy())
+            best_sub_list.append((1 + torch.argmax(probs[:, 1:], dim=1)).to(torch.uint8).cpu().numpy())
+            probs_6cls_list.append(probs.half().cpu().numpy())
+
+            # Vectorized float64 L_256 and top-20 over (B, 6, H*W) in Cls canonical order.
+            cls_ch = torch.cat([any_ich.unsqueeze(1), probs[:, seg_order]], dim=1).to(torch.float64)
+            flat = cls_ch.flatten(2)
+            m = flat.amax(dim=-1)
+            scale = m.clamp_min(1e-30).unsqueeze(-1)
+            lp = torch.where(
+                m > 0.0,
+                m * (flat / scale).pow(256.0).sum(dim=-1).pow(1.0 / 256.0),
+                torch.zeros_like(m),
+            )
+            top20 = torch.topk(flat, k=min(20, flat.shape[-1]), dim=-1).values.mean(dim=-1)
+            lp_np = lp.cpu().numpy()
+            top20_np = top20.cpu().numpy()
+
+            if verify_first_slice and b_idx == 0:
+                p0_cpu = probs[0].float().cpu().numpy()
+                any0 = 1.0 - p0_cpu[0]
+                assert abs(float(lp_np[0, 0]) - spatial_lp_norm(any0, 256.0)) < 1e-5
+                assert abs(float(top20_np[0, 0]) - spatial_topk_mean(any0, 20)) < 1e-5
+                for cls_col, seg_ch in CLS_TO_SEG_IDX.items():
+                    diff_lp = abs(float(lp_np[0, cls_col]) - spatial_lp_norm(p0_cpu[seg_ch], 256.0))
+                    diff_t20 = abs(float(top20_np[0, cls_col]) - spatial_topk_mean(p0_cpu[seg_ch], 20))
+                    assert diff_lp < 1e-5 and diff_t20 < 1e-5, (cls_col, diff_lp, diff_t20)
+
+            lp_chunks.append(lp_np)
+            top20_chunks.append(top20_np)
+
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    return {
+        "ich_prob": np.concatenate(ich_list, axis=0),
+        "best_sub": np.concatenate(best_sub_list, axis=0),
+        "probs_6cls_fp16": np.concatenate(probs_6cls_list, axis=0),
+        "slice_lp256": np.concatenate(lp_chunks, axis=0),
+        "slice_top20": np.concatenate(top20_chunks, axis=0),
+        "latency_s": time.perf_counter() - t0,
+    }
 
 
 def _preprocess_normal_nifti(nii_path: Path, cid: str, target_hw: tuple[int, int] = (512, 512)) -> dict:
@@ -171,7 +250,7 @@ def main() -> int:
     }
 
     all_inputs = [("val", r) for r in val_meta] + [("nb", r) for r in nb_meta]
-    for kind, row in tqdm(all_inputs, desc="Eval Val28 + NB80"):
+    for idx_case, (kind, row) in enumerate(tqdm(all_inputs, desc="Eval Val28 + NB80")):
         if kind == "val":
             cid = row["stem"]
             img_nii = nib.load(str(args.raw_bhsd_dir / "images" / f"{cid}.nii.gz"))
@@ -187,7 +266,9 @@ def main() -> int:
         p_sl, p_ca, cls_t = infer_classification_case(
             s1_model, s2_model, c_data["x_9ch_u8"], device, args.batch_size, sel_mode, sel_agg, img_mean, img_std
         )
-        seg_out = infer_segmentation_case(seg_model, c_data["x_9ch_u8"], device, args.batch_size, compute_dir_a=True)
+        seg_out = _infer_seg_fast_dir_a(
+            seg_model, c_data["x_9ch_u8"], device, args.batch_size, verify_first_slice=(idx_case == 0)
+        )
         del c_data["x_9ch_u8"]
 
         mask_512 = compose_6cls_mask(seg_out["ich_prob"], seg_out["best_sub"], base_seg_th, base_min_cc)

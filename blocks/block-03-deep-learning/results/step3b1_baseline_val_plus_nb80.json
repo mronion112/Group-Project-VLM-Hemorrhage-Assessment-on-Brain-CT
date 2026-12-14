@@ -1,0 +1,1254 @@
+{
+  "cohort": {
+    "diseased_source": "manifests/splits/validation.csv (28 cases)",
+    "normal_source": "manifests/splits/nb_val_manifest.csv (80 unique normal patients)",
+    "total_cases": 108,
+    "device": "cuda"
+  },
+  "baseline_2branch": {
+    "model_name": "baseline_2branch_resnet34_segresnetds",
+    "model_version": "v1.0",
+    "num_total_cases": 108,
+    "group_a_whole_ich": {
+      "diseased": {
+        "num_cases": 28,
+        "dice": {
+          "count": 28,
+          "mean": 0.575951,
+          "median": 0.575805,
+          "q25": 0.393014,
+          "q75": 0.798385,
+          "iqr": 0.405371,
+          "p95": 0.924321,
+          "max": 0.94682
+        },
+        "dice_zero_count": 0,
+        "dice_zero_cases": [],
+        "nsd_2mm": {
+          "count": 28,
+          "mean": 0.660883,
+          "median": 0.654213,
+          "q25": 0.516479,
+          "q75": 0.810505,
+          "iqr": 0.294026,
+          "p95": 0.956688,
+          "max": 0.99009
+        },
+        "nsd_3mm_mean": 0.699124,
+        "nsd_5mm_mean": 0.747321,
+        "hd95_mm": {
+          "count": 28,
+          "mean": 25.150286,
+          "median": 17.2695,
+          "q25": 7.57175,
+          "q75": 33.58875,
+          "iqr": 26.017,
+          "p95": 64.2812,
+          "max": 73.572,
+          "valid_cases": 28
+        },
+        "volume_mae_ml": 6.76085,
+        "volume_pearson_r": 0.92758,
+        "rvd_unsigned": {
+          "count": 28,
+          "mean": 0.44258,
+          "median": 0.356942,
+          "q25": 0.125981,
+          "q75": 0.544746,
+          "iqr": 0.418765,
+          "p95": 1.373042,
+          "max": 1.847068
+        },
+        "rvd_signed": {
+          "count": 28,
+          "mean": 0.095863,
+          "median": -0.008124,
+          "q25": -0.356253,
+          "q75": 0.289426,
+          "iqr": 0.645679,
+          "p95": 1.373042,
+          "max": 1.847068
+        },
+        "by_size": {
+          "Small (<5 mL)": {
+            "count": 10,
+            "mean": 0.428735,
+            "median": 0.420606,
+            "q25": 0.350752,
+            "q75": 0.548768,
+            "iqr": 0.198016,
+            "p95": 0.708682,
+            "max": 0.792145
+          },
+          "Medium (5-25 mL)": {
+            "count": 10,
+            "mean": 0.573857,
+            "median": 0.53381,
+            "q25": 0.402987,
+            "q75": 0.776447,
+            "iqr": 0.373459,
+            "p95": 0.931493,
+            "max": 0.94682
+          },
+          "Large (>25 mL)": {
+            "count": 8,
+            "mean": 0.762588,
+            "median": 0.76274,
+            "q25": 0.658887,
+            "q75": 0.866591,
+            "iqr": 0.207704,
+            "p95": 0.920269,
+            "max": 0.930547
+          }
+        }
+      },
+      "normal_scans": {
+        "num_cases": 80,
+        "fp_vol_ml": {
+          "count": 80,
+          "mean": 1.460614,
+          "median": 0.393501,
+          "q25": 0.107455,
+          "q75": 0.801268,
+          "iqr": 0.693813,
+          "p95": 3.012937,
+          "max": 56.971169
+        },
+        "clean_zero_voxel_count": 6,
+        "seg_any_ich_specificity": 0.075,
+        "lt_01ml_rate": 0.25,
+        "lt_05ml_rate": 0.5875,
+        "fp_gt0_count": 74
+      }
+    },
+    "group_b_5subtype": {
+      "macro_global_dice": 0.459334,
+      "macro_present_dice": 0.413529,
+      "per_subtype": {
+        "EDH": {
+          "present_cases": 3,
+          "global_3d_dice": 0.219764,
+          "mean_present_dice": 0.345118,
+          "median_present_dice": 0.275407,
+          "nsd_2mm_present_mean": 0.477945,
+          "vol_mae_present_ml": 4.4598,
+          "normal_fp_case_count": 9
+        },
+        "IPH": {
+          "present_cases": 20,
+          "global_3d_dice": 0.803639,
+          "mean_present_dice": 0.582898,
+          "median_present_dice": 0.7074,
+          "nsd_2mm_present_mean": 0.600958,
+          "vol_mae_present_ml": 4.231,
+          "normal_fp_case_count": 49
+        },
+        "IVH": {
+          "present_cases": 16,
+          "global_3d_dice": 0.649067,
+          "mean_present_dice": 0.556339,
+          "median_present_dice": 0.662206,
+          "nsd_2mm_present_mean": 0.656241,
+          "vol_mae_present_ml": 1.85,
+          "normal_fp_case_count": 41
+        },
+        "SAH": {
+          "present_cases": 20,
+          "global_3d_dice": 0.352116,
+          "mean_present_dice": 0.262692,
+          "median_present_dice": 0.278181,
+          "nsd_2mm_present_mean": 0.391779,
+          "vol_mae_present_ml": 4.0774,
+          "normal_fp_case_count": 57
+        },
+        "SDH": {
+          "present_cases": 10,
+          "global_3d_dice": 0.272085,
+          "mean_present_dice": 0.320599,
+          "median_present_dice": 0.365958,
+          "nsd_2mm_present_mean": 0.454974,
+          "vol_mae_present_ml": 3.1221,
+          "normal_fp_case_count": 35
+        }
+      }
+    },
+    "group_c_classification": {
+      "slice_weighted_logloss": 0.213748,
+      "case_weighted_logloss": 0.673055,
+      "slice_level": {
+        "Any_ICH": {
+          "auroc": 0.915668,
+          "auprc": 0.707867,
+          "sensitivity": 0.800587,
+          "specificity": 0.846969,
+          "f1": 0.481481,
+          "threshold": 0.42,
+          "support_pos": 341,
+          "support_neg": 3398,
+          "support_total": 3739
+        },
+        "EDH": {
+          "auroc": 0.927943,
+          "auprc": 0.056485,
+          "sensitivity": 0.631579,
+          "specificity": 0.95457,
+          "f1": 0.12,
+          "threshold": 0.14,
+          "support_pos": 19,
+          "support_neg": 3720,
+          "support_total": 3739
+        },
+        "SDH": {
+          "auroc": 0.844542,
+          "auprc": 0.155811,
+          "sensitivity": 0.466667,
+          "specificity": 0.946287,
+          "f1": 0.256098,
+          "threshold": 0.8,
+          "support_pos": 90,
+          "support_neg": 3649,
+          "support_total": 3739
+        },
+        "SAH": {
+          "auroc": 0.899344,
+          "auprc": 0.543537,
+          "sensitivity": 0.639053,
+          "specificity": 0.965826,
+          "f1": 0.541353,
+          "threshold": 0.56,
+          "support_pos": 169,
+          "support_neg": 3570,
+          "support_total": 3739
+        },
+        "IPH": {
+          "auroc": 0.965,
+          "auprc": 0.822396,
+          "sensitivity": 0.747967,
+          "specificity": 0.993916,
+          "f1": 0.776371,
+          "threshold": 0.58,
+          "support_pos": 123,
+          "support_neg": 3616,
+          "support_total": 3739
+        },
+        "IVH": {
+          "auroc": 0.950932,
+          "auprc": 0.563323,
+          "sensitivity": 0.727273,
+          "specificity": 0.971703,
+          "f1": 0.525547,
+          "threshold": 0.62,
+          "support_pos": 99,
+          "support_neg": 3640,
+          "support_total": 3739
+        }
+      },
+      "case_level": {
+        "Any_ICH": {
+          "auroc": 0.906696,
+          "auprc": 0.843626,
+          "sensitivity": 1.0,
+          "specificity": 0.125,
+          "f1": 0.444444,
+          "threshold": 0.42,
+          "support_pos": 28,
+          "support_neg": 80,
+          "support_total": 108
+        },
+        "EDH": {
+          "auroc": 0.939683,
+          "auprc": 0.273016,
+          "sensitivity": 1.0,
+          "specificity": 0.885714,
+          "f1": 0.333333,
+          "threshold": 0.26,
+          "support_pos": 3,
+          "support_neg": 105,
+          "support_total": 108
+        },
+        "SDH": {
+          "auroc": 0.654082,
+          "auprc": 0.341687,
+          "sensitivity": 0.9,
+          "specificity": 0.204082,
+          "f1": 0.185567,
+          "threshold": 0.56,
+          "support_pos": 10,
+          "support_neg": 98,
+          "support_total": 108
+        },
+        "SAH": {
+          "auroc": 0.891477,
+          "auprc": 0.74675,
+          "sensitivity": 1.0,
+          "specificity": 0.511364,
+          "f1": 0.481928,
+          "threshold": 0.36,
+          "support_pos": 20,
+          "support_neg": 88,
+          "support_total": 108
+        },
+        "IPH": {
+          "auroc": 0.889773,
+          "auprc": 0.828716,
+          "sensitivity": 0.75,
+          "specificity": 0.988636,
+          "f1": 0.833333,
+          "threshold": 0.64,
+          "support_pos": 20,
+          "support_neg": 88,
+          "support_total": 108
+        },
+        "IVH": {
+          "auroc": 0.867527,
+          "auprc": 0.648275,
+          "sensitivity": 0.8125,
+          "specificity": 0.695652,
+          "f1": 0.45614,
+          "threshold": 0.58,
+          "support_pos": 16,
+          "support_neg": 92,
+          "support_total": 108
+        }
+      },
+      "any_ich_spec_at_sens95": {
+        "target_sens": 0.95,
+        "threshold": 0.566085,
+        "sensitivity": 0.964286,
+        "specificity": 0.375
+      }
+    },
+    "group_d_consistency_and_system": {
+      "combined": {
+        "total_cases": 108,
+        "status_counts": {
+          "consistent": 12,
+          "uncertain_presence": 0,
+          "internal_mismatch": 7,
+          "cls_only": 4,
+          "seg_only": 4,
+          "subtype_mismatch": 81
+        },
+        "any_conflict_count": 96,
+        "any_conflict_rate": 0.888889
+      },
+      "diseased_only": {
+        "total_cases": 28,
+        "status_counts": {
+          "consistent": 8,
+          "uncertain_presence": 0,
+          "internal_mismatch": 0,
+          "cls_only": 0,
+          "seg_only": 0,
+          "subtype_mismatch": 20
+        },
+        "any_conflict_count": 20,
+        "any_conflict_rate": 0.714286
+      },
+      "normal_only": {
+        "total_cases": 80,
+        "status_counts": {
+          "consistent": 4,
+          "uncertain_presence": 0,
+          "internal_mismatch": 7,
+          "cls_only": 4,
+          "seg_only": 4,
+          "subtype_mismatch": 61
+        },
+        "any_conflict_count": 76,
+        "any_conflict_rate": 0.95
+      },
+      "disagreement_by_subtype": {
+        "EDH": {
+          "cls_only": 7,
+          "seg_only": 9,
+          "total": 16
+        },
+        "SDH": {
+          "cls_only": 35,
+          "seg_only": 5,
+          "total": 40
+        },
+        "SAH": {
+          "cls_only": 4,
+          "seg_only": 21,
+          "total": 25
+        },
+        "IPH": {
+          "cls_only": 0,
+          "seg_only": 52,
+          "total": 52
+        },
+        "IVH": {
+          "cls_only": 6,
+          "seg_only": 29,
+          "total": 35
+        }
+      },
+      "schema_v1_check_passed": true,
+      "schema_v1_errors": [],
+      "latency_mean_s": 3.7236,
+      "latency_max_s": 6.5154,
+      "peak_vram_gb": 1.517
+    },
+    "go_nogo_gates": {
+      "thresholds": {
+        "min_smoke_dice": 0.556,
+        "min_nb_spec": 0.9,
+        "max_latency_s": 60.0
+      },
+      "latency_ok": true,
+      "tier1_smoke_dice_ok": true,
+      "nb_val_cls_specificity_ok": false,
+      "nb_val_seg_specificity_ok": false,
+      "schema_v1_ok": true,
+      "all_required_passed": false
+    }
+  },
+  "direction_a_mask_gt0": {
+    "model_name": "direction_a_seg_mask_gt0",
+    "model_version": "v1.0",
+    "num_total_cases": 108,
+    "group_a_whole_ich": {
+      "diseased": {
+        "num_cases": 28,
+        "dice": {
+          "count": 28,
+          "mean": 0.575951,
+          "median": 0.575805,
+          "q25": 0.393014,
+          "q75": 0.798385,
+          "iqr": 0.405371,
+          "p95": 0.924321,
+          "max": 0.94682
+        },
+        "dice_zero_count": 0,
+        "dice_zero_cases": [],
+        "nsd_2mm": {
+          "count": 28,
+          "mean": 0.660883,
+          "median": 0.654213,
+          "q25": 0.516479,
+          "q75": 0.810505,
+          "iqr": 0.294026,
+          "p95": 0.956688,
+          "max": 0.99009
+        },
+        "nsd_3mm_mean": 0.699124,
+        "nsd_5mm_mean": 0.747321,
+        "hd95_mm": {
+          "count": 28,
+          "mean": 25.150286,
+          "median": 17.2695,
+          "q25": 7.57175,
+          "q75": 33.58875,
+          "iqr": 26.017,
+          "p95": 64.2812,
+          "max": 73.572,
+          "valid_cases": 28
+        },
+        "volume_mae_ml": 6.76085,
+        "volume_pearson_r": 0.92758,
+        "rvd_unsigned": {
+          "count": 28,
+          "mean": 0.44258,
+          "median": 0.356942,
+          "q25": 0.125981,
+          "q75": 0.544746,
+          "iqr": 0.418765,
+          "p95": 1.373042,
+          "max": 1.847068
+        },
+        "rvd_signed": {
+          "count": 28,
+          "mean": 0.095863,
+          "median": -0.008124,
+          "q25": -0.356253,
+          "q75": 0.289426,
+          "iqr": 0.645679,
+          "p95": 1.373042,
+          "max": 1.847068
+        },
+        "by_size": {
+          "Small (<5 mL)": {
+            "count": 10,
+            "mean": 0.428735,
+            "median": 0.420606,
+            "q25": 0.350752,
+            "q75": 0.548768,
+            "iqr": 0.198016,
+            "p95": 0.708682,
+            "max": 0.792145
+          },
+          "Medium (5-25 mL)": {
+            "count": 10,
+            "mean": 0.573857,
+            "median": 0.53381,
+            "q25": 0.402987,
+            "q75": 0.776447,
+            "iqr": 0.373459,
+            "p95": 0.931493,
+            "max": 0.94682
+          },
+          "Large (>25 mL)": {
+            "count": 8,
+            "mean": 0.762588,
+            "median": 0.76274,
+            "q25": 0.658887,
+            "q75": 0.866591,
+            "iqr": 0.207704,
+            "p95": 0.920269,
+            "max": 0.930547
+          }
+        }
+      },
+      "normal_scans": {
+        "num_cases": 80,
+        "fp_vol_ml": {
+          "count": 80,
+          "mean": 1.460614,
+          "median": 0.393501,
+          "q25": 0.107455,
+          "q75": 0.801268,
+          "iqr": 0.693813,
+          "p95": 3.012937,
+          "max": 56.971169
+        },
+        "clean_zero_voxel_count": 6,
+        "seg_any_ich_specificity": 0.075,
+        "lt_01ml_rate": 0.25,
+        "lt_05ml_rate": 0.5875,
+        "fp_gt0_count": 74
+      }
+    },
+    "group_b_5subtype": {
+      "macro_global_dice": 0.462555,
+      "macro_present_dice": 0.399729,
+      "per_subtype": {
+        "EDH": {
+          "present_cases": 3,
+          "global_3d_dice": 0.220469,
+          "mean_present_dice": 0.266928,
+          "median_present_dice": 0.0,
+          "nsd_2mm_present_mean": 0.290088,
+          "vol_mae_present_ml": 4.4342,
+          "normal_fp_case_count": 8
+        },
+        "IPH": {
+          "present_cases": 20,
+          "global_3d_dice": 0.803639,
+          "mean_present_dice": 0.582898,
+          "median_present_dice": 0.7074,
+          "nsd_2mm_present_mean": 0.600958,
+          "vol_mae_present_ml": 4.231,
+          "normal_fp_case_count": 49
+        },
+        "IVH": {
+          "present_cases": 16,
+          "global_3d_dice": 0.649067,
+          "mean_present_dice": 0.556339,
+          "median_present_dice": 0.662206,
+          "nsd_2mm_present_mean": 0.656241,
+          "vol_mae_present_ml": 1.85,
+          "normal_fp_case_count": 41
+        },
+        "SAH": {
+          "present_cases": 20,
+          "global_3d_dice": 0.352116,
+          "mean_present_dice": 0.262692,
+          "median_present_dice": 0.278181,
+          "nsd_2mm_present_mean": 0.391779,
+          "vol_mae_present_ml": 4.0774,
+          "normal_fp_case_count": 57
+        },
+        "SDH": {
+          "present_cases": 10,
+          "global_3d_dice": 0.287482,
+          "mean_present_dice": 0.32979,
+          "median_present_dice": 0.376741,
+          "nsd_2mm_present_mean": 0.460622,
+          "vol_mae_present_ml": 3.0643,
+          "normal_fp_case_count": 34
+        }
+      }
+    },
+    "group_c_classification": {
+      "slice_weighted_logloss": 0.361609,
+      "case_weighted_logloss": 1.287764,
+      "slice_level": {
+        "Any_ICH": {
+          "auroc": 0.913274,
+          "auprc": 0.744933,
+          "sensitivity": 0.8739,
+          "specificity": 0.886109,
+          "f1": 0.580897,
+          "threshold": 1e-09,
+          "support_pos": 341,
+          "support_neg": 3398,
+          "support_total": 3739
+        },
+        "EDH": {
+          "auroc": 0.707088,
+          "auprc": 0.157347,
+          "sensitivity": 0.421053,
+          "specificity": 0.991398,
+          "f1": 0.271186,
+          "threshold": 1e-09,
+          "support_pos": 19,
+          "support_neg": 3720,
+          "support_total": 3739
+        },
+        "SDH": {
+          "auroc": 0.783414,
+          "auprc": 0.19417,
+          "sensitivity": 0.6,
+          "specificity": 0.965744,
+          "f1": 0.401487,
+          "threshold": 1e-09,
+          "support_pos": 90,
+          "support_neg": 3649,
+          "support_total": 3739
+        },
+        "SAH": {
+          "auroc": 0.905882,
+          "auprc": 0.63999,
+          "sensitivity": 0.846154,
+          "specificity": 0.927451,
+          "f1": 0.500876,
+          "threshold": 1e-09,
+          "support_pos": 169,
+          "support_neg": 3570,
+          "support_total": 3739
+        },
+        "IPH": {
+          "auroc": 0.905459,
+          "auprc": 0.780967,
+          "sensitivity": 0.821138,
+          "specificity": 0.964878,
+          "f1": 0.575499,
+          "threshold": 1e-09,
+          "support_pos": 123,
+          "support_neg": 3616,
+          "support_total": 3739
+        },
+        "IVH": {
+          "auroc": 0.919188,
+          "auprc": 0.761144,
+          "sensitivity": 0.848485,
+          "specificity": 0.967033,
+          "f1": 0.554455,
+          "threshold": 1e-09,
+          "support_pos": 99,
+          "support_neg": 3640,
+          "support_total": 3739
+        }
+      },
+      "case_level": {
+        "Any_ICH": {
+          "auroc": 0.943304,
+          "auprc": 0.875638,
+          "sensitivity": 1.0,
+          "specificity": 0.075,
+          "f1": 0.430769,
+          "threshold": 1e-09,
+          "support_pos": 28,
+          "support_neg": 80,
+          "support_total": 108
+        },
+        "EDH": {
+          "auroc": 0.774603,
+          "auprc": 0.227208,
+          "sensitivity": 0.666667,
+          "specificity": 0.87619,
+          "f1": 0.222222,
+          "threshold": 1e-09,
+          "support_pos": 3,
+          "support_neg": 105,
+          "support_total": 108
+        },
+        "SDH": {
+          "auroc": 0.831633,
+          "auprc": 0.280567,
+          "sensitivity": 1.0,
+          "specificity": 0.540816,
+          "f1": 0.307692,
+          "threshold": 1e-09,
+          "support_pos": 10,
+          "support_neg": 98,
+          "support_total": 108
+        },
+        "SAH": {
+          "auroc": 0.926705,
+          "auprc": 0.855087,
+          "sensitivity": 1.0,
+          "specificity": 0.284091,
+          "f1": 0.38835,
+          "threshold": 1e-09,
+          "support_pos": 20,
+          "support_neg": 88,
+          "support_total": 108
+        },
+        "IPH": {
+          "auroc": 0.889205,
+          "auprc": 0.865974,
+          "sensitivity": 0.9,
+          "specificity": 0.397727,
+          "f1": 0.395604,
+          "threshold": 1e-09,
+          "support_pos": 20,
+          "support_neg": 88,
+          "support_total": 108
+        },
+        "IVH": {
+          "auroc": 0.930707,
+          "auprc": 0.868661,
+          "sensitivity": 0.9375,
+          "specificity": 0.467391,
+          "f1": 0.375,
+          "threshold": 1e-09,
+          "support_pos": 16,
+          "support_neg": 92,
+          "support_total": 108
+        }
+      },
+      "any_ich_spec_at_sens95": {
+        "target_sens": 0.95,
+        "threshold": 0.980957,
+        "sensitivity": 0.964286,
+        "specificity": 0.8
+      }
+    },
+    "group_d_consistency_and_system": {
+      "combined": {
+        "total_cases": 108,
+        "status_counts": {
+          "consistent": 108,
+          "uncertain_presence": 0,
+          "internal_mismatch": 0,
+          "cls_only": 0,
+          "seg_only": 0,
+          "subtype_mismatch": 0
+        },
+        "any_conflict_count": 0,
+        "any_conflict_rate": 0.0
+      },
+      "diseased_only": {
+        "total_cases": 28,
+        "status_counts": {
+          "consistent": 28,
+          "uncertain_presence": 0,
+          "internal_mismatch": 0,
+          "cls_only": 0,
+          "seg_only": 0,
+          "subtype_mismatch": 0
+        },
+        "any_conflict_count": 0,
+        "any_conflict_rate": 0.0
+      },
+      "normal_only": {
+        "total_cases": 80,
+        "status_counts": {
+          "consistent": 80,
+          "uncertain_presence": 0,
+          "internal_mismatch": 0,
+          "cls_only": 0,
+          "seg_only": 0,
+          "subtype_mismatch": 0
+        },
+        "any_conflict_count": 0,
+        "any_conflict_rate": 0.0
+      },
+      "disagreement_by_subtype": {
+        "EDH": {
+          "cls_only": 0,
+          "seg_only": 0,
+          "total": 0
+        },
+        "SDH": {
+          "cls_only": 0,
+          "seg_only": 0,
+          "total": 0
+        },
+        "SAH": {
+          "cls_only": 0,
+          "seg_only": 0,
+          "total": 0
+        },
+        "IPH": {
+          "cls_only": 0,
+          "seg_only": 0,
+          "total": 0
+        },
+        "IVH": {
+          "cls_only": 0,
+          "seg_only": 0,
+          "total": 0
+        }
+      },
+      "schema_v1_check_passed": true,
+      "schema_v1_errors": [],
+      "latency_mean_s": 2.8089,
+      "latency_max_s": 5.1784,
+      "peak_vram_gb": 1.517
+    },
+    "go_nogo_gates": {
+      "thresholds": {
+        "min_smoke_dice": 0.556,
+        "min_nb_spec": 0.9,
+        "max_latency_s": 60.0
+      },
+      "latency_ok": true,
+      "tier1_smoke_dice_ok": true,
+      "nb_val_cls_specificity_ok": false,
+      "nb_val_seg_specificity_ok": false,
+      "schema_v1_ok": true,
+      "all_required_passed": false
+    }
+  },
+  "direction_a_lp256_top2_val_opt": {
+    "model_name": "direction_a_lp256_top2",
+    "model_version": "v1.0",
+    "num_total_cases": 108,
+    "group_a_whole_ich": {
+      "diseased": {
+        "num_cases": 28,
+        "dice": {
+          "count": 28,
+          "mean": 0.575951,
+          "median": 0.575805,
+          "q25": 0.393014,
+          "q75": 0.798385,
+          "iqr": 0.405371,
+          "p95": 0.924321,
+          "max": 0.94682
+        },
+        "dice_zero_count": 0,
+        "dice_zero_cases": [],
+        "nsd_2mm": {
+          "count": 28,
+          "mean": 0.660883,
+          "median": 0.654213,
+          "q25": 0.516479,
+          "q75": 0.810505,
+          "iqr": 0.294026,
+          "p95": 0.956688,
+          "max": 0.99009
+        },
+        "nsd_3mm_mean": 0.699124,
+        "nsd_5mm_mean": 0.747321,
+        "hd95_mm": {
+          "count": 28,
+          "mean": 25.150286,
+          "median": 17.2695,
+          "q25": 7.57175,
+          "q75": 33.58875,
+          "iqr": 26.017,
+          "p95": 64.2812,
+          "max": 73.572,
+          "valid_cases": 28
+        },
+        "volume_mae_ml": 6.76085,
+        "volume_pearson_r": 0.92758,
+        "rvd_unsigned": {
+          "count": 28,
+          "mean": 0.44258,
+          "median": 0.356942,
+          "q25": 0.125981,
+          "q75": 0.544746,
+          "iqr": 0.418765,
+          "p95": 1.373042,
+          "max": 1.847068
+        },
+        "rvd_signed": {
+          "count": 28,
+          "mean": 0.095863,
+          "median": -0.008124,
+          "q25": -0.356253,
+          "q75": 0.289426,
+          "iqr": 0.645679,
+          "p95": 1.373042,
+          "max": 1.847068
+        },
+        "by_size": {
+          "Small (<5 mL)": {
+            "count": 10,
+            "mean": 0.428735,
+            "median": 0.420606,
+            "q25": 0.350752,
+            "q75": 0.548768,
+            "iqr": 0.198016,
+            "p95": 0.708682,
+            "max": 0.792145
+          },
+          "Medium (5-25 mL)": {
+            "count": 10,
+            "mean": 0.573857,
+            "median": 0.53381,
+            "q25": 0.402987,
+            "q75": 0.776447,
+            "iqr": 0.373459,
+            "p95": 0.931493,
+            "max": 0.94682
+          },
+          "Large (>25 mL)": {
+            "count": 8,
+            "mean": 0.762588,
+            "median": 0.76274,
+            "q25": 0.658887,
+            "q75": 0.866591,
+            "iqr": 0.207704,
+            "p95": 0.920269,
+            "max": 0.930547
+          }
+        }
+      },
+      "normal_scans": {
+        "num_cases": 80,
+        "fp_vol_ml": {
+          "count": 80,
+          "mean": 1.460614,
+          "median": 0.393501,
+          "q25": 0.107455,
+          "q75": 0.801268,
+          "iqr": 0.693813,
+          "p95": 3.012937,
+          "max": 56.971169
+        },
+        "clean_zero_voxel_count": 6,
+        "seg_any_ich_specificity": 0.075,
+        "lt_01ml_rate": 0.25,
+        "lt_05ml_rate": 0.5875,
+        "fp_gt0_count": 74
+      }
+    },
+    "group_b_5subtype": {
+      "macro_global_dice": 0.462555,
+      "macro_present_dice": 0.399729,
+      "per_subtype": {
+        "EDH": {
+          "present_cases": 3,
+          "global_3d_dice": 0.220469,
+          "mean_present_dice": 0.266928,
+          "median_present_dice": 0.0,
+          "nsd_2mm_present_mean": 0.290088,
+          "vol_mae_present_ml": 4.4342,
+          "normal_fp_case_count": 8
+        },
+        "IPH": {
+          "present_cases": 20,
+          "global_3d_dice": 0.803639,
+          "mean_present_dice": 0.582898,
+          "median_present_dice": 0.7074,
+          "nsd_2mm_present_mean": 0.600958,
+          "vol_mae_present_ml": 4.231,
+          "normal_fp_case_count": 49
+        },
+        "IVH": {
+          "present_cases": 16,
+          "global_3d_dice": 0.649067,
+          "mean_present_dice": 0.556339,
+          "median_present_dice": 0.662206,
+          "nsd_2mm_present_mean": 0.656241,
+          "vol_mae_present_ml": 1.85,
+          "normal_fp_case_count": 41
+        },
+        "SAH": {
+          "present_cases": 20,
+          "global_3d_dice": 0.352116,
+          "mean_present_dice": 0.262692,
+          "median_present_dice": 0.278181,
+          "nsd_2mm_present_mean": 0.391779,
+          "vol_mae_present_ml": 4.0774,
+          "normal_fp_case_count": 57
+        },
+        "SDH": {
+          "present_cases": 10,
+          "global_3d_dice": 0.287482,
+          "mean_present_dice": 0.32979,
+          "median_present_dice": 0.376741,
+          "nsd_2mm_present_mean": 0.460622,
+          "vol_mae_present_ml": 3.0643,
+          "normal_fp_case_count": 34
+        }
+      }
+    },
+    "group_c_classification": {
+      "slice_weighted_logloss": 0.294088,
+      "case_weighted_logloss": 1.301635,
+      "slice_level": {
+        "Any_ICH": {
+          "auroc": 0.934496,
+          "auprc": 0.755693,
+          "sensitivity": 0.607038,
+          "specificity": 0.984108,
+          "f1": 0.687708,
+          "threshold": 0.9765778137723318,
+          "support_pos": 341,
+          "support_neg": 3398,
+          "support_total": 3739
+        },
+        "EDH": {
+          "auroc": 0.921449,
+          "auprc": 0.212291,
+          "sensitivity": 0.473684,
+          "specificity": 0.992204,
+          "f1": 0.315789,
+          "threshold": 0.4377091605947574,
+          "support_pos": 19,
+          "support_neg": 3720,
+          "support_total": 3739
+        },
+        "SDH": {
+          "auroc": 0.910039,
+          "auprc": 0.235956,
+          "sensitivity": 0.577778,
+          "specificity": 0.963004,
+          "f1": 0.375451,
+          "threshold": 0.3942099298527824,
+          "support_pos": 90,
+          "support_neg": 3649,
+          "support_total": 3739
+        },
+        "SAH": {
+          "auroc": 0.939986,
+          "auprc": 0.658236,
+          "sensitivity": 0.668639,
+          "specificity": 0.979272,
+          "f1": 0.634831,
+          "threshold": 0.7844919464175595,
+          "support_pos": 169,
+          "support_neg": 3570,
+          "support_total": 3739
+        },
+        "IPH": {
+          "auroc": 0.954342,
+          "auprc": 0.80763,
+          "sensitivity": 0.723577,
+          "specificity": 0.993639,
+          "f1": 0.757447,
+          "threshold": 0.7834799711008905,
+          "support_pos": 123,
+          "support_neg": 3616,
+          "support_total": 3739
+        },
+        "IVH": {
+          "auroc": 0.985634,
+          "auprc": 0.802226,
+          "sensitivity": 0.767677,
+          "specificity": 0.99011,
+          "f1": 0.720379,
+          "threshold": 0.7761160488048771,
+          "support_pos": 99,
+          "support_neg": 3640,
+          "support_total": 3739
+        }
+      },
+      "case_level": {
+        "Any_ICH": {
+          "auroc": 0.951339,
+          "auprc": 0.903866,
+          "sensitivity": 0.821429,
+          "specificity": 0.9625,
+          "f1": 0.851852,
+          "threshold": 1.0004323499554617,
+          "support_pos": 28,
+          "support_neg": 80,
+          "support_total": 108
+        },
+        "EDH": {
+          "auroc": 0.946032,
+          "auprc": 0.344444,
+          "sensitivity": 0.666667,
+          "specificity": 0.961905,
+          "f1": 0.444444,
+          "threshold": 0.6225798477971156,
+          "support_pos": 3,
+          "support_neg": 105,
+          "support_total": 108
+        },
+        "SDH": {
+          "auroc": 0.918367,
+          "auprc": 0.52404,
+          "sensitivity": 0.7,
+          "specificity": 0.969388,
+          "f1": 0.7,
+          "threshold": 0.8664496613545146,
+          "support_pos": 10,
+          "support_neg": 98,
+          "support_total": 108
+        },
+        "SAH": {
+          "auroc": 0.936364,
+          "auprc": 0.905202,
+          "sensitivity": 0.85,
+          "specificity": 0.977273,
+          "f1": 0.871795,
+          "threshold": 0.8625549816622031,
+          "support_pos": 20,
+          "support_neg": 88,
+          "support_total": 108
+        },
+        "IPH": {
+          "auroc": 0.892045,
+          "auprc": 0.829967,
+          "sensitivity": 0.7,
+          "specificity": 0.988636,
+          "f1": 0.8,
+          "threshold": 0.8366814757366942,
+          "support_pos": 20,
+          "support_neg": 88,
+          "support_total": 108
+        },
+        "IVH": {
+          "auroc": 0.941576,
+          "auprc": 0.860867,
+          "sensitivity": 0.6875,
+          "specificity": 1.0,
+          "f1": 0.814815,
+          "threshold": 1.004883602371632,
+          "support_pos": 16,
+          "support_neg": 92,
+          "support_total": 108
+        }
+      },
+      "any_ich_spec_at_sens95": {
+        "target_sens": 0.95,
+        "threshold": 0.907936,
+        "sensitivity": 0.964286,
+        "specificity": 0.7125
+      }
+    },
+    "group_d_consistency_and_system": {
+      "combined": {
+        "total_cases": 108,
+        "status_counts": {
+          "consistent": 7,
+          "uncertain_presence": 0,
+          "internal_mismatch": 7,
+          "cls_only": 0,
+          "seg_only": 70,
+          "subtype_mismatch": 24
+        },
+        "any_conflict_count": 101,
+        "any_conflict_rate": 0.935185
+      },
+      "diseased_only": {
+        "total_cases": 28,
+        "status_counts": {
+          "consistent": 1,
+          "uncertain_presence": 0,
+          "internal_mismatch": 3,
+          "cls_only": 0,
+          "seg_only": 2,
+          "subtype_mismatch": 22
+        },
+        "any_conflict_count": 27,
+        "any_conflict_rate": 0.964286
+      },
+      "normal_only": {
+        "total_cases": 80,
+        "status_counts": {
+          "consistent": 6,
+          "uncertain_presence": 0,
+          "internal_mismatch": 4,
+          "cls_only": 0,
+          "seg_only": 68,
+          "subtype_mismatch": 2
+        },
+        "any_conflict_count": 74,
+        "any_conflict_rate": 0.925
+      },
+      "disagreement_by_subtype": {
+        "EDH": {
+          "cls_only": 0,
+          "seg_only": 10,
+          "total": 10
+        },
+        "SDH": {
+          "cls_only": 0,
+          "seg_only": 44,
+          "total": 44
+        },
+        "SAH": {
+          "cls_only": 0,
+          "seg_only": 61,
+          "total": 61
+        },
+        "IPH": {
+          "cls_only": 0,
+          "seg_only": 52,
+          "total": 52
+        },
+        "IVH": {
+          "cls_only": 0,
+          "seg_only": 47,
+          "total": 47
+        }
+      },
+      "schema_v1_check_passed": true,
+      "schema_v1_errors": [],
+      "latency_mean_s": 2.8089,
+      "latency_max_s": 5.1784,
+      "peak_vram_gb": 1.517
+    },
+    "go_nogo_gates": {
+      "thresholds": {
+        "min_smoke_dice": 0.556,
+        "min_nb_spec": 0.9,
+        "max_latency_s": 60.0
+      },
+      "latency_ok": true,
+      "tier1_smoke_dice_ok": true,
+      "nb_val_cls_specificity_ok": true,
+      "nb_val_seg_specificity_ok": false,
+      "schema_v1_ok": true,
+      "all_required_passed": true
+    }
+  },
+  "nb_val_seg_postproc_fp_ablation": {
+    "th040_cc0": {
+      "num_cases": 80,
+      "clean_zero_count": 2,
+      "seg_specificity": 0.025,
+      "lt_01ml_rate": 0.225,
+      "lt_05ml_rate": 0.55,
+      "fp_mean_ml": 1.485583,
+      "fp_median_ml": 0.423606,
+      "fp_p95_ml": 3.027909,
+      "fp_max_ml": 57.182637
+    },
+    "th040_cc20_baseline": {
+      "num_cases": 80,
+      "clean_zero_count": 6,
+      "seg_specificity": 0.075,
+      "lt_01ml_rate": 0.25,
+      "lt_05ml_rate": 0.5875,
+      "fp_mean_ml": 1.460614,
+      "fp_median_ml": 0.393501,
+      "fp_p95_ml": 3.012937,
+      "fp_max_ml": 56.971169
+    },
+    "th040_cc20_claim_full": {
+      "num_cases": 80,
+      "clean_zero_count": 6,
+      "seg_specificity": 0.075,
+      "lt_01ml_rate": 0.25,
+      "lt_05ml_rate": 0.6,
+      "fp_mean_ml": 1.459276,
+      "fp_median_ml": 0.393501,
+      "fp_p95_ml": 3.012937,
+      "fp_max_ml": 56.971169
+    },
+    "th040_mm3_50_voting": {
+      "num_cases": 80,
+      "clean_zero_count": 14,
+      "seg_specificity": 0.175,
+      "lt_01ml_rate": 0.3,
+      "lt_05ml_rate": 0.6,
+      "fp_mean_ml": 1.414105,
+      "fp_median_ml": 0.32665,
+      "fp_p95_ml": 2.986567,
+      "fp_max_ml": 56.865906
+    }
+  }
+}
